@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{2em}
+
+% Floating element fraction tuning for clean multi-table layout
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+
+\title{\textbf{Empirical Evaluation of Spatial Grounding, Sample Multiplicity, and Optimizer Exposure in a Continuous-Latent World Model}}
+\author{
+    \textbf{Saran Raj U} \\
+    Department of Artificial Intelligence and Data Science \\
+    Chettinad College of Engineering and Technology, Karur \\
+    Tamil Nadu, India \\
+    \textit{Correspondence:} \texttt{saran17102005@gmail.com}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Learning executable spatial dynamics from observation requires grounding discrete transition operators onto continuous perceptual representations. We investigate the failure of the Neural Event Ontology (NEO) framework to achieve out-of-distribution compositional transfer on the Observation-Transition-Induction Benchmark (OTIB). Forensic auditing identified implementation defects, gradient-routing instabilities, and substantial spatial variation within the pre-trained State Variational Autoencoder ($\text{StateVAE}$) latent manifold, where coordinate translations exhibit substantial departures from translation-consistent latent displacement structure. To test whether isolating transition learning could resolve spatial grounding, Experiment E3 trained a FiLM-MLP executor under direct target supervision on 80 training cells. E3 achieved $100.00\%$ stability on synthetic null transitions but failed its pre-registered spatial grounding benchmark on 20 held-out cells ($75.03\% \pm 8.90\%$ vs. $\ge 98.0\%$). Consequently, Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied. To determine whether this deficit was attributable to finite sample multiplicity or optimizer under-exposure, Experiment E4 executed a pre-registered $2 \times 2$ factorial intervention over empirical pool size ($N \in \{2,500, 10,000\}$) and optimizer step budget ($S \in \{1,000, 4,000\}$) across three authorized seeds. Quadrupling empirical pool size produced modest transfer gains ($+4.20\% \pm 6.24\%$), whereas quadrupling optimizer updates yielded no improvement ($-1.50\% \pm 2.36\%$). Under the maximum tested pool size and optimizer exposure ($N=10,000, S=4,000$), held-out cardinal accuracy reached $78.40\% \pm 4.35\%$, and the deficit remained approximately 20 percentage points relative to the 98\% benchmark. These results provide evidence against insufficient sample multiplicity or optimizer exposure as the primary explanation for the spatial deficit within the tested configuration. The findings constrain exposure-based explanations while preserving causal uncertainty regarding the unique underlying failure mechanism.
+\end{abstract}
+
+\section{Introduction}
+A central aspiration of neurosymbolic reinforcement learning and cognitive system design is the induction of discrete, causal world models directly from high-dimensional observational streams~\cite{ha2018worldmodels,lake2017building,scholkopf2021toward}. In these paradigms, perceptual neural networks extract continuous state representations, over which a symbolic or neurosymbolic program programmer induces transition rules that explain environment dynamics~\cite{asai2018classical,nye2020learning,baek2026learning}. A core requirement of such world models is systematic spatial generalization: once an action's semantic operation is acquired, its directional effect must generalize across all spatial coordinates, including states unseen during rule induction.
+
+In the reproduced NEO configuration, joint training of continuous perceptual models and discrete program executors from observational rollouts exhibited collapse into degenerate equilibria. A primary failure mode is identity collapse, wherein discrete action tokens fail to specialize and continuous executors default to identity mapping ($\hat{s}_{t+1} \approx s_t$). Diagnosing such systems purely through end-to-end task completion or visual reconstruction fidelity can be misleading: a representation may achieve low pixel reconstruction loss while failing to preserve the geometric symmetries required for compositional spatial transfer.
+
+The INTERACT research program was initiated to investigate the causal failure modes of the Neural Event Ontology (NEO) architecture on the Observation-Transition-Induction Benchmark (OTIB)~\cite{baek2026learning}. Rather than relying on observational post-hoc analyses, INTERACT executed a series of prospective, frozen interventional experiments. This paper documents the empirical trajectory of the investigation, focusing on decoupled executor grounding (Experiment E3) and the factorial evaluation of empirical sample multiplicity and optimizer exposure (Experiment E4).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure1_pipeline.pdf}
+\caption{\textbf{INTERACT Experimental Pipeline.} (A) Original joint NEO training pipeline where observational frames $(x, y)$ pass through frozen StateVAE latents to jointly optimize a TheoryProgrammer, a discrete codebook, and a continuous ProgramExecutor. (B) Decoupled Experiment E3 isolating Stage-1 transition grounding under direct target supervision on 80 training cells ($\mathcal{S}_{\text{train}}$) with a strict pre-registered gate ($\ge 98.0\%$). Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied. (C) Experiment E4 evaluating a $2 \times 2$ factorial intervention over sample-pool multiplicity ($N \in \{2,500, 10,000\}$) and optimizer exposure ($S \in \{1,000, 4,000\}$) across three authorized seeds.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{NEO Reproduction and Forensic Investigation}
+Reproduction of the original NEO substrate on a deterministic $10 \times 10$ GridWorld recorded 0.00\% accuracy on the evaluated out-of-distribution compositional-transfer conditions across the authorized seeds. Subsequent forensic audits established the following distinct epistemic tiers:
+
+\subsection{Directly Verified Empirical Phenotypes}
+\begin{enumerate}
+    \item \textbf{Discrete Codebook Inactivation:} Under joint training, the 6-token discrete vector quantizer collapsed to 1--2 active embeddings, failing to differentiate cardinal directions ($\{U, D, L, R\}$).
+    \item \textbf{Executor Identity Collapse:} The continuous \texttt{ProgramExecutor} (a 56,736-parameter FiLM-MLP) converged to an identity mapping, outputting near-zero displacement norms regardless of the conditioning action token.
+    \item \textbf{Implementation and Loss Anomalies:} Concrete implementation defects were uncovered in the baseline code, including an anomalous Gumbel-Softmax temperature schedule that froze exploration prematurely, uncalibrated scaling between reconstruction and transition objectives, and off-by-one indexing errors at partition boundaries.
+    \item \textbf{Local Task Acquisition:} When the FiLM-MLP executor was isolated from joint training and provided with direct target supervision on training coordinates, it learned single-step training transitions with high accuracy ($>95\%$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure2_neo_forensics.pdf}
+\caption{\textbf{NEO Forensic Failure Phenotypes.} (A) Discrete codebook utilization at training endpoint, showing complete collapse into Token 4 ($100.0\%$) and total inactivation of Tokens 0, 1, 2, 3, and 5 ($0.0\%$). (B) Continuous ProgramExecutor displacement norm comparison at endpoint, illustrating near-identity collapse ($\|\Delta s\|_2 = 0.02 \pm 0.01$) relative to expected cardinal displacements ($\|\Delta s\|_2 \approx 20.5$). (C) Evaluation discrepancy between high local training fit and zero out-of-distribution compositional transfer ($0.00\%$), showing that local fitting does not yield spatial transfer under the evaluated configuration.}
+\label{fig:forensics}
+\end{figure}
+
+\subsection{Verified Latent Geometry Phenotypes}
+Auditing the pre-trained continuous representation (\texttt{StateVAE}, $\alpha=0.33$, latent dimension $d=32$) revealed substantial spatial variation in latent displacement geometry across the evaluated coordinates:
+\begin{itemize}
+    \item \textbf{Departures from Translation Equivariance:} Grid coordinate translations do not map to consistent vector displacements in latent space. The mean pairwise cosine similarity between displacement vectors generated by the same cardinal action across different starting cells was approximately $0.00$ (mean $\approx -0.0056$), with pairwise similarities distributed across a broad range (schematically illustrated in Figure~\ref{fig:latent_geometry}A).
+    \item \textbf{Norm Variation:} Displacement vector magnitudes varied substantially across coordinates, exhibiting an empirical coefficient of variation of $\text{CV}_{\text{norm}} \approx 0.33\text{--}0.41$ (Figure~\ref{fig:latent_geometry}B,C).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure3_latent_geometry.pdf}
+\caption{\textbf{StateVAE Latent Geometry Characterization.} (A) Schematic distribution illustrating the dispersion of pairwise displacement cosine similarities for identical cardinal actions across distinct grid cells, parameterized to reflect the diagnostic mean near $0.00$ (mean $\approx -0.0056$) against the equivariant target ($= 1.0$). (B) Empirical coefficient of variation of displacement norms ($\text{CV}_{\text{norm}}$) across vertical and horizontal transitions across Seeds 42, 123, and 456, remaining in the range $0.33\text{--}0.41$. (C) Empirical mean latent displacement norms by direction, documenting substantial scale differences across seeds and spatial axes.}
+\label{fig:latent_geometry}
+\end{figure}
+
+\subsection{Interpretations and Competing Hypotheses}
+While correcting implementation defects eliminated numerical instabilities, it did not restore native OTIB transfer. This motivated two competing hypotheses:
+\begin{itemize}
+    \item \textbf{Hypothesis $H_{\text{exposure}}$:} The spatial transfer deficit is driven by finite sample multiplicity (e.g., stochastic transition omission) or optimizer under-convergence during gradient descent over the complex latent manifold.
+    \item \textbf{Hypothesis $H_{\text{struct}}$:} Spatial variation in the frozen \texttt{StateVAE} latent displacement geometry may constrain the FiLM-MLP executor's ability to extrapolate consistent spatial operations to unseen coordinates.
+\end{itemize}
+
+\section{Diagnostic Controls: RDG and RTEG}
+To evaluate the feasibility of continuous latent grounding, two diagnostic controls were investigated:
+\begin{enumerate}
+    \item \textbf{Relative Displacement Grounding (RDG):} RDG replaced continuous \texttt{StateVAE} latents with ground-truth relative spatial coordinates $(\Delta x, \Delta y)$ as a diagnostic coordinate-bypass control. RDG demonstrated that explicit relative displacement information can support spatial grounding when continuous \texttt{StateVAE} latents are bypassed. However, it did not establish recovery of the full native OTIB theory-induction pipeline and therefore functioned primarily as a diagnostic control rather than evidence of end-to-end substrate recovery.
+    \item \textbf{Regularized Transition and Equilibrium Grounding (RTEG):} RTEG introduced synthetic null transitions ($z_{\text{null}} \mapsto \text{identity}$) and decoupled loss regularizers to prevent total codebook collapse. While RTEG enforced null stability, held-out spatial cardinal transfer remained severely depressed.
+\end{enumerate}
+
+\section{Experiment E3: Direct Executor Grounding Under Frozen Latents}
+Experiment E3 (v3.1) was conducted as a prospective, two-stage intervention to isolate spatial transition grounding from downstream symbolic program induction:
+\begin{itemize}
+    \item \textbf{Stage 1 Protocol:} The \texttt{ProgramExecutor} and codebook were trained under direct target supervision on an 80-cell training partition ($\mathcal{S}_{\text{train}}$) over a finite universe of 320 valid single-step transitions ($N=2,500$ sampled tuples, 25 epochs, 1,000 optimizer updates, batch size 64). \texttt{StateVAE} weights were strictly frozen.
+    \item \textbf{Pre-Registered Grounding Gate:} Transition to Stage 2 required satisfying:
+    \begin{equation}
+        \text{Acc}_{\text{cardinal}} \ge 98.0\% \quad \text{AND} \quad \text{Acc}_{\text{null}} \ge 98.0\%.
+    \end{equation}
+\end{itemize}
+
+Stage 1 failed the pre-registered benchmark gate:
+\begin{itemize}
+    \item $\text{Acc}_{\text{null}} = 100.00\% \pm 0.00\%$ across all seeds (Passed).
+    \item $\text{Acc}_{\text{cardinal}} = 75.03\% \pm 8.90\%$ (Seed 42: $85.30\%$, Seed 123: $70.30\%$, Seed 456: $69.50\%$).
+\end{itemize}
+Under the pre-registered protocol, Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied. E3 established that direct executor supervision on training cells does not yield benchmark-level spatial transfer on held-out cells under frozen \texttt{StateVAE} latents.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figure4_e3_grounding.pdf}
+\caption{\textbf{Experiment E3 Stage-1 Grounding Gate Results.} (A) Evaluative accuracy comparison showing held-out null transition stability ($100.00\% \pm 0.00\%$, passed) versus held-out cardinal spatial transfer accuracy ($75.03\% \pm 8.90\%$, failed) relative to the pre-registered $98.0\%$ gate threshold. (B) Seed-level cardinal accuracy across the three authorized random seeds (Seed 42: $85.30\%$, Seed 123: $70.30\%$, Seed 456: $69.50\%$).}
+\label{fig:e3_grounding}
+\end{figure}
+
+\section{Experiment E4: Factorial Control of Data Multiplicity and Optimizer Exposure}
+Experiment E4 tests whether increasing empirical sample-pool size and optimizer exposure within the finite transition support can substantially improve the observed spatial-transfer deficit. E4 evaluated a prospective $2 \times 2$ factorial matrix across authorized seeds $\{42, 123, 456\}$:
+\begin{itemize}
+    \item \textbf{Factor 1 (Empirical Sample-Pool Size):} $N \in \{2,500, 10,000\}$.
+    \item \textbf{Factor 2 (Optimizer Step Budget):} $S \in \{1,000, 4,000\}$.
+\end{itemize}
+
+DataLoader parameters were locked to \texttt{batch\_size=64}, \texttt{shuffle=True}, \texttt{drop\_last=False}. Datasets were nested: $D_{2,500}$ was generated as the exact ordered initial prefix of $D_{10,000}$. Exact presentation accounting certified:
+\begin{itemize}
+    \item \textbf{C1 ($N=2,500, S=1,000$):} 62,500 presentations.
+    \item \textbf{C2 ($N=2,500, S=4,000$):} 250,000 presentations.
+    \item \textbf{C3 ($N=10,000, S=1,000$):} 63,712 presentations.
+    \item \textbf{C4 ($N=10,000, S=4,000$):} 254,800 presentations.
+\end{itemize}
+
+All 12 authorized runs completed successfully:
+\begin{itemize}
+    \item $\text{C1: } 75.03\% \pm 8.90\%$ (Seed 42: $85.30\%$, Seed 123: $70.30\%$, Seed 456: $69.50\%$).
+    \item $\text{C2: } 73.53\% \pm 8.80\%$ (Seed 42: $83.20\%$, Seed 123: $71.40\%$, Seed 456: $66.00\%$).
+    \item $\text{C3: } 79.23\% \pm 7.54\%$ (Seed 42: $85.80\%$, Seed 123: $71.00\%$, Seed 456: $80.90\%$).
+    \item $\text{C4: } 78.40\% \pm 4.35\%$ (Seed 42: $81.30\%$, Seed 123: $73.40\%$, Seed 456: $80.50\%$).
+\end{itemize}
+
+Descriptive paired contrasts across the three authorized seeds revealed:
+\begin{itemize}
+    \item $C_3 - C_1$ (Pool Multiplicity at $S=1,000$): $+4.20\% \pm 6.24\%$ (Seed 42: $+0.50\%$, Seed 123: $+0.70\%$, Seed 456: $+11.40\%$).
+    \item $C_2 - C_1$ (Optimizer Steps at $N=2,500$): $-1.50\% \pm 2.36\%$ (Seed 42: $-2.10\%$, Seed 123: $+1.10\%$, Seed 456: $-3.50\%$).
+    \item $C_4 - C_2$ (Pool Multiplicity at $S=4,000$): $+4.87\% \pm 8.57\%$ (Seed 42: $-1.90\%$, Seed 123: $+2.00\%$, Seed 456: $+14.50\%$).
+    \item $C_4 - C_3$ (Optimizer Steps at $N=10,000$): $-0.83\% \pm 3.47\%$ (Seed 42: $-4.50\%$, Seed 123: $+2.40\%$, Seed 456: $-0.40\%$).
+    \item Factorial Interaction $((C_4 - C_2) - (C_3 - C_1))$: $+0.67\% \pm 2.80\%$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure5_e4_factorial.pdf}
+\caption{\textbf{Experiment E4 Factorial Results and Descriptive Paired Contrasts.} (A) $2 \times 2$ factorial interaction plot of optimizer update budget ($S=1,000$ vs. $S=4,000$ steps) across empirical pool sizes $N=2,500$ and $N=10,000$, showing approximately parallel condition profiles and a persistent $\sim 20$ percentage point deficit below the $98.0\%$ benchmark. (B) Seed-level accuracy observations across discrete conditions C1--C4. (C) Descriptive paired contrasts across the $N=3$ authorized seeds with error bars showing sample standard deviation.}
+\label{fig:e4_factorial}
+\end{figure}
+
+\section{Scientific Interpretation and Causal Boundaries}
+The central empirical conclusion of Experiment E4 is:
+\begin{quote}
+\textit{E4 provides evidence against insufficient sample multiplicity or optimizer exposure as the primary explanation for the spatial deficit within the tested configuration.}
+\end{quote}
+
+Expanding the empirical training pool from 2,500 to 10,000 transitions produced a modest improvement in held-out spatial transfer ($+4.20\% \pm 6.24\%$). Conversely, increasing optimizer updates from 1,000 to 4,000 steps yielded no improvement ($-1.50\% \pm 2.36\%$), providing evidence against insufficient optimization exposure as the primary explanation within the tested learning rate, architecture, data support, and batch semantics. Under the maximum tested pool size and optimizer exposure ($C_4$), the deficit remained approximately 20 percentage points relative to the 98\% benchmark ($78.40\% \pm 4.35\%$).
+
+\subsection{Negative Epistemic Boundaries}
+The completed experiments do \textbf{NOT} establish:
+\begin{enumerate}
+    \item A unique root cause of overall NEO failure.
+    \item Proof that \texttt{StateVAE} non-equivariance is the sole cause of the grounding deficit.
+    \item An asymptotic mathematical ceiling or formal convergence limit.
+    \item Universal failure of the FiLM-MLP executor architecture across other domains.
+    \item Universal failure of continuous latent representations in neurosymbolic models.
+    \item Universal irrelevance of sample size or optimization budgets.
+    \item A formal topological defect at coordinate $(5, 5)$ or elsewhere.
+    \item Downstream \texttt{TheoryProgrammer} induction performance (Stage 2 was unexecuted).
+    \item Population-level statistical claims beyond the three authorized seeds.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/figure6_evidence_boundary.pdf}
+\caption{\textbf{Scientific Evidence and Epistemic Claim Boundary Map.} Formal four-quadrant partitioning of program findings into: (Top Left) Directly established empirical observations; (Top Right) Conclusions supported within the tested configuration; (Bottom Left) Unsubstantiated extrapolations that are not established; and (Bottom Right) Regimes and questions that were explicitly not tested.}
+\label{fig:evidence_boundary}
+\end{figure}
+
+\section{Evidence Hierarchy and Program Synthesis}
+The findings of the INTERACT program are synthesized across five formal epistemic tiers in Table~\ref{tab:evidence_hierarchy}.
+
+\section{Discussion}
+The INTERACT research program demonstrates that local transition fitting on training coordinates ($>95\%$) can coexist with persistent generalization failure on held-out coordinates ($75\%$). In continuous latent representations, local transition fitting does not guarantee translation-consistent spatial operators. Forensic auditing confirmed that rectifying concrete programming errors, while necessary, did not restore compositional spatial transfer. Methodological auditing must separate surface bugs from deeper substrate constraints.
+
+By factorially separating empirical pool size from gradient updates, E4 tests whether increasing empirical sample-pool size and optimizer exposure within the finite transition support can substantially improve the observed spatial-transfer deficit. Under the maximum tested pool size and optimizer exposure, the deficit remained approximately 20 percentage points relative to the 98\% benchmark. When a neural pipeline exhibits compound representation distortions and architectural inductive biases, eliminating training exposure does not automatically identify a single unique root cause. Preserving this boundary is essential for scientific integrity.
+
+\section{Limitations}
+\begin{itemize}
+    \item \textbf{Sample Size:} Conducted across $N=3$ authorized seeds ($\{42, 123, 456\}$), supporting descriptive paired comparisons but precluding population-level statistical testing.
+    \item \textbf{Domain Scope:} Restricted to a deterministic $10 \times 10$ GridWorld with clamp boundary dynamics and a closed 320-transition support.
+    \item \textbf{Fixed Substrate:} Evaluated on pre-trained \texttt{StateVAE} ($\alpha=0.33$) and FiLM-MLP executor.
+    \item \textbf{Finite Range:} Factorial evaluations conducted at $N \in \{2,500, 10,000\}$ and $S \in \{1,000, 4,000\}$; extrapolation beyond these ranges is unsupported.
+    \item \textbf{Stage 2 Unexamined:} Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied.
+    \item \textbf{Causal Indeterminacy:} Experiments do not separate latent metric distortion from MLP inductive biases.
+\end{itemize}
+
+\section{Conclusion}
+The experiments establish a persistent spatial-transfer limitation under the tested NEO-derived representation/executor configuration. E4 provides evidence against insufficient sample multiplicity or optimizer exposure as the primary explanation within that regime. The experiments do not identify a unique causal mechanism or establish universal limitations of the underlying representation or architecture.
+
+% ==============================================================================
+% PUBLICATION TABLES
+% ==============================================================================
+
+\clearpage
+\input{tables/table1_neo_forensics.tex}
+\vspace{1em}
+\input{tables/table2_e3.tex}
+
+\clearpage
+\input{tables/table3_e4_design.tex}
+\vspace{1em}
+\input{tables/table4_e4_results.tex}
+
+\clearpage
+\input{tables/table5_claim_boundary.tex}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

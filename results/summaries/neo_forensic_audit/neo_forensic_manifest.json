@@ -1,0 +1,1892 @@
+{
+  "checkpoint_integrity": {
+    "42": {
+      "vae_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\state_vae_alpha033_seed42.pt",
+      "neo_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\neo_alpha033_seed42.pt",
+      "vae_sha256": "66cc8bc25e5caaeb791edef86254cc6e1ad7967bb6ced1910636a4926384aa14",
+      "neo_sha256": "57c07dd72c9e54916d27d3df2458d5fcd9cd8ca7372918d92274308c7870849b",
+      "vae_hash_matches_manifest": true,
+      "neo_hash_matches_manifest": true,
+      "vae_missing_keys": 0,
+      "vae_unexpected_keys": 0,
+      "neo_missing_keys": 0,
+      "neo_unexpected_keys": 0,
+      "vae_param_counts": {
+        "encoder": {
+          "total": 268928,
+          "trainable": 268928
+        },
+        "decoder": {
+          "total": 243713,
+          "trainable": 243713
+        },
+        "total": {
+          "total": 512641,
+          "trainable": 512641
+        }
+      },
+      "neo_param_counts": {
+        "programmer": {
+          "total": 55430,
+          "trainable": 55430
+        },
+        "executor": {
+          "total": 56736,
+          "trainable": 56736
+        },
+        "codebook": {
+          "total": 96,
+          "trainable": 96
+        },
+        "total_neo_only": 112262,
+        "total_with_vae": 624903
+      }
+    },
+    "123": {
+      "vae_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\state_vae_alpha033_seed123.pt",
+      "neo_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\neo_alpha033_seed123.pt",
+      "vae_sha256": "10fc9d708a9d3bc29de70c3ec72eed52223e7528c545083cbfc42d9394ee86cf",
+      "neo_sha256": "262e49372473160ee800f1727146edb8ed5506166ef39d841d4ad89f4125f024",
+      "vae_hash_matches_manifest": true,
+      "neo_hash_matches_manifest": true,
+      "vae_missing_keys": 0,
+      "vae_unexpected_keys": 0,
+      "neo_missing_keys": 0,
+      "neo_unexpected_keys": 0,
+      "vae_param_counts": {
+        "encoder": {
+          "total": 268928,
+          "trainable": 268928
+        },
+        "decoder": {
+          "total": 243713,
+          "trainable": 243713
+        },
+        "total": {
+          "total": 512641,
+          "trainable": 512641
+        }
+      },
+      "neo_param_counts": {
+        "programmer": {
+          "total": 55430,
+          "trainable": 55430
+        },
+        "executor": {
+          "total": 56736,
+          "trainable": 56736
+        },
+        "codebook": {
+          "total": 96,
+          "trainable": 96
+        },
+        "total_neo_only": 112262,
+        "total_with_vae": 624903
+      }
+    },
+    "456": {
+      "vae_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\state_vae_alpha033_seed456.pt",
+      "neo_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\neo_alpha033_seed456.pt",
+      "vae_sha256": "dca1f1643ca53a55165932d09469fc05d9c76fdc69f96eede8f91566537d40b4",
+      "neo_sha256": "9deb1a3035a378dfbb2b73bc093c8b4fac57a020c8d979ffdd4fcbc18191a187",
+      "vae_hash_matches_manifest": true,
+      "neo_hash_matches_manifest": true,
+      "vae_missing_keys": 0,
+      "vae_unexpected_keys": 0,
+      "neo_missing_keys": 0,
+      "neo_unexpected_keys": 0,
+      "vae_param_counts": {
+        "encoder": {
+          "total": 268928,
+          "trainable": 268928
+        },
+        "decoder": {
+          "total": 243713,
+          "trainable": 243713
+        },
+        "total": {
+          "total": 512641,
+          "trainable": 512641
+        }
+      },
+      "neo_param_counts": {
+        "programmer": {
+          "total": 55430,
+          "trainable": 55430
+        },
+        "executor": {
+          "total": 56736,
+          "trainable": 56736
+        },
+        "codebook": {
+          "total": 96,
+          "trainable": 96
+        },
+        "total_neo_only": 112262,
+        "total_with_vae": 624903
+      }
+    }
+  },
+  "vae_reconstruction": {
+    "42": {
+      "canonical_100_states": {
+        "accuracy": 1.0,
+        "nll_nats": 0.014953235164284706,
+        "l1_error": 0.0002807112759910524,
+        "correct_count": 100
+      },
+      "primitive_x_states_360": {
+        "accuracy": 1.0,
+        "nll_nats": 0.0121791772544384,
+        "correct_count": 360
+      },
+      "primitive_y_states_360": {
+        "accuracy": 1.0,
+        "nll_nats": 0.01217917911708355,
+        "correct_count": 360
+      }
+    },
+    "123": {
+      "canonical_100_states": {
+        "accuracy": 0.9900000095367432,
+        "nll_nats": 0.018809592351317406,
+        "l1_error": 0.00025223661214113235,
+        "correct_count": 99
+      },
+      "primitive_x_states_360": {
+        "accuracy": 0.9916666746139526,
+        "nll_nats": 0.01568729430437088,
+        "correct_count": 357
+      },
+      "primitive_y_states_360": {
+        "accuracy": 0.9916666746139526,
+        "nll_nats": 0.01568729430437088,
+        "correct_count": 357
+      }
+    },
+    "456": {
+      "canonical_100_states": {
+        "accuracy": 1.0,
+        "nll_nats": 0.0334286168217659,
+        "l1_error": 0.0006004656897857785,
+        "correct_count": 100
+      },
+      "primitive_x_states_360": {
+        "accuracy": 1.0,
+        "nll_nats": 0.025501564145088196,
+        "correct_count": 360
+      },
+      "primitive_y_states_360": {
+        "accuracy": 1.0,
+        "nll_nats": 0.025501564145088196,
+        "correct_count": 360
+      }
+    }
+  },
+  "codebook_collapse": {
+    "42": {
+      "embedding_norms": [
+        0.5058639049530029,
+        0.6630625128746033,
+        0.41297730803489685,
+        0.7051768898963928,
+        0.4397648572921753,
+        0.4328254163265228
+      ],
+      "cosine_similarity_matrix": [
+        [
+          1.0,
+          -0.21655124425888062,
+          0.20273452997207642,
+          0.6683951020240784,
+          -0.1887853741645813,
+          0.278053343296051
+        ],
+        [
+          -0.21655124425888062,
+          0.9999998807907104,
+          0.05664670467376709,
+          -0.26503634452819824,
+          0.39658665657043457,
+          -0.17296279966831207
+        ],
+        [
+          0.20273452997207642,
+          0.05664670467376709,
+          1.0,
+          0.39139658212661743,
+          0.053132399916648865,
+          -0.08087578415870667
+        ],
+        [
+          0.6683951020240784,
+          -0.26503634452819824,
+          0.39139658212661743,
+          1.0,
+          -0.32194241881370544,
+          0.16266906261444092
+        ],
+        [
+          -0.1887853741645813,
+          0.39658665657043457,
+          0.053132399916648865,
+          -0.32194241881370544,
+          0.9999999403953552,
+          -0.3879053294658661
+        ],
+        [
+          0.278053343296051,
+          -0.17296279966831207,
+          -0.08087578415870667,
+          0.16266906261444092,
+          -0.3879053294658661,
+          1.0
+        ]
+      ],
+      "l2_distance_matrix": [
+        [
+          0.0,
+          0.9169629812240601,
+          0.5845869183540344,
+          0.5256503224372864,
+          0.7302645444869995,
+          0.5669887065887451
+        ],
+        [
+          0.9169629812240601,
+          0.0,
+          0.761038064956665,
+          1.0884740352630615,
+          0.6338472366333008,
+          0.8522129654884338
+        ],
+        [
+          0.5845869183540344,
+          0.761038064956665,
+          0.0,
+          0.6632179617881775,
+          0.5870641469955444,
+          0.6219330430030823
+        ],
+        [
+          0.5256503224372864,
+          1.0884740352630615,
+          0.6632179617881775,
+          0.0,
+          0.9435803294181824,
+          0.7650575041770935
+        ],
+        [
+          0.7302645444869995,
+          0.6338472366333008,
+          0.5870641469955444,
+          0.9435803294181824,
+          0.0,
+          0.7269111275672913
+        ],
+        [
+          0.5669887065887451,
+          0.8522129654884338,
+          0.6219330430030823,
+          0.7650575041770935,
+          0.7269111275672913,
+          0.0
+        ]
+      ],
+      "alignment_matrix": [
+        [
+          9,
+          5,
+          4,
+          15
+        ],
+        [
+          12,
+          13,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          5,
+          14
+        ],
+        [
+          10,
+          4,
+          4,
+          15
+        ],
+        [
+          10,
+          9,
+          6,
+          7
+        ],
+        [
+          7,
+          8,
+          5,
+          12
+        ]
+      ],
+      "action_primitiveness": 0.19444444444444445,
+      "code_assignment_counts": [
+        33,
+        37,
+        33,
+        33,
+        32,
+        32
+      ],
+      "code_entropy_bits": 2.583132228050934,
+      "max_possible_entropy_bits": 2.584962500721156,
+      "dead_codes": [],
+      "mapped_codes_M_a": {
+        "U": 1,
+        "R": 1,
+        "D": 4,
+        "L": 0
+      },
+      "mapped_code_accuracies_on_Dprim": {
+        "U": 0.13333333333333333,
+        "R": 0.14444444444444443,
+        "D": 0.06666666666666667,
+        "L": 0.16666666666666666
+      }
+    },
+    "123": {
+      "embedding_norms": [
+        0.6260916590690613,
+        0.47775450348854065,
+        0.7526013851165771,
+        0.5091471076011658,
+        0.5119137763977051,
+        0.551360011100769
+      ],
+      "cosine_similarity_matrix": [
+        [
+          1.0,
+          0.17805522680282593,
+          -0.5678794384002686,
+          0.13018947839736938,
+          0.597226619720459,
+          0.38013261556625366
+        ],
+        [
+          0.17805522680282593,
+          0.9999998807907104,
+          -0.3811088800430298,
+          0.6002985835075378,
+          0.12330032140016556,
+          0.04641617834568024
+        ],
+        [
+          -0.5678794384002686,
+          -0.3811088800430298,
+          0.9999999403953552,
+          -0.2573689818382263,
+          -0.4876251518726349,
+          -0.23009435832500458
+        ],
+        [
+          0.13018947839736938,
+          0.6002985835075378,
+          -0.2573689818382263,
+          0.9999998807907104,
+          0.27564144134521484,
+          0.4537414312362671
+        ],
+        [
+          0.597226619720459,
+          0.12330032140016556,
+          -0.4876251518726349,
+          0.27564144134521484,
+          1.0,
+          0.5373448729515076
+        ],
+        [
+          0.38013261556625366,
+          0.04641617834568024,
+          -0.23009435832500458,
+          0.4537414312362671,
+          0.5373448729515076,
+          1.0000001192092896
+        ]
+      ],
+      "l2_distance_matrix": [
+        [
+          0.0,
+          0.7167433500289917,
+          1.2221155166625977,
+          0.7538036108016968,
+          0.5207863450050354,
+          0.6584402322769165
+        ],
+        [
+          0.7167433500289917,
+          0.0,
+          1.0337892770767212,
+          0.44208380579948425,
+          0.655739426612854,
+          0.7125965356826782
+        ],
+        [
+          1.2221155166625977,
+          1.0337892770767212,
+          0.0,
+          1.0113749504089355,
+          1.0973588228225708,
+          1.030225157737732
+        ],
+        [
+          0.7538036108016968,
+          0.44208380579948425,
+          1.0113749504089355,
+          0.0,
+          0.6144920587539673,
+          0.5554071068763733
+        ],
+        [
+          0.5207863450050354,
+          0.655739426612854,
+          1.0973588228225708,
+          0.6144920587539673,
+          0.0,
+          0.5125658512115479
+        ],
+        [
+          0.6584402322769165,
+          0.7125965356826782,
+          1.030225157737732,
+          0.5554071068763733,
+          0.5125658512115479,
+          0.0
+        ]
+      ],
+      "alignment_matrix": [
+        [
+          12,
+          4,
+          1,
+          3
+        ],
+        [
+          12,
+          4,
+          1,
+          4
+        ],
+        [
+          10,
+          5,
+          1,
+          4
+        ],
+        [
+          12,
+          4,
+          1,
+          4
+        ],
+        [
+          13,
+          4,
+          1,
+          4
+        ],
+        [
+          12,
+          4,
+          1,
+          4
+        ]
+      ],
+      "action_primitiveness": 0.08055555555555556,
+      "code_assignment_counts": [
+        20,
+        21,
+        20,
+        21,
+        22,
+        21
+      ],
+      "code_entropy_bits": 2.584179348337472,
+      "max_possible_entropy_bits": 2.584962500721156,
+      "dead_codes": [],
+      "mapped_codes_M_a": {
+        "U": 4,
+        "R": 2,
+        "D": 0,
+        "L": 1
+      },
+      "mapped_code_accuracies_on_Dprim": {
+        "U": 0.14444444444444443,
+        "R": 0.05555555555555555,
+        "D": 0.011111111111111112,
+        "L": 0.044444444444444446
+      }
+    },
+    "456": {
+      "embedding_norms": [
+        0.49614861607551575,
+        0.3810589909553528,
+        0.4574717581272125,
+        0.5710537433624268,
+        0.581264078617096,
+        0.5727834701538086
+      ],
+      "cosine_similarity_matrix": [
+        [
+          1.0,
+          -0.2898240387439728,
+          -0.156052827835083,
+          0.06155037879943848,
+          0.1874573975801468,
+          -0.3310057818889618
+        ],
+        [
+          -0.2898240387439728,
+          0.9999998807907104,
+          -0.20127806067466736,
+          0.5665526390075684,
+          0.022747285664081573,
+          -0.13703784346580505
+        ],
+        [
+          -0.156052827835083,
+          -0.20127806067466736,
+          1.0000001192092896,
+          -0.20645518600940704,
+          -0.6116987466812134,
+          0.5574358701705933
+        ],
+        [
+          0.06155037879943848,
+          0.5665526390075684,
+          -0.20645518600940704,
+          1.0000001192092896,
+          0.1848265528678894,
+          -0.5508968830108643
+        ],
+        [
+          0.1874573975801468,
+          0.022747285664081573,
+          -0.6116987466812134,
+          0.1848265528678894,
+          1.0,
+          -0.516492486000061
+        ],
+        [
+          -0.3310057818889618,
+          -0.13703784346580505,
+          0.5574358701705933,
+          -0.5508968830108643,
+          -0.516492486000061,
+          0.9999999403953552
+        ]
+      ],
+      "l2_distance_matrix": [
+        [
+          0.0,
+          0.7077843546867371,
+          0.7254540920257568,
+          0.7330675721168518,
+          0.6898611187934875,
+          0.8731429576873779
+        ],
+        [
+          0.7077843546867371,
+          0.0,
+          0.6516605019569397,
+          0.47406622767448425,
+          0.6877477169036865,
+          0.73014235496521
+        ],
+        [
+          0.7254540920257568,
+          0.6516605019569397,
+          0.0,
+          0.8020299077033997,
+          0.9340579509735107,
+          0.49520596861839294
+        ],
+        [
+          0.7330675721168518,
+          0.47406622767448425,
+          0.8020299077033997,
+          0.0,
+          0.7357107400894165,
+          1.0072582960128784
+        ],
+        [
+          0.6898611187934875,
+          0.6877477169036865,
+          0.9340579509735107,
+          0.7357107400894165,
+          0.0,
+          1.0049225091934204
+        ],
+        [
+          0.8731429576873779,
+          0.73014235496521,
+          0.49520596861839294,
+          1.0072582960128784,
+          1.0049225091934204,
+          0.0
+        ]
+      ],
+      "alignment_matrix": [
+        [
+          8,
+          4,
+          12,
+          1
+        ],
+        [
+          9,
+          4,
+          12,
+          2
+        ],
+        [
+          10,
+          4,
+          15,
+          6
+        ],
+        [
+          7,
+          3,
+          13,
+          4
+        ],
+        [
+          7,
+          5,
+          15,
+          2
+        ],
+        [
+          14,
+          2,
+          12,
+          3
+        ]
+      ],
+      "action_primitiveness": 0.14166666666666666,
+      "code_assignment_counts": [
+        25,
+        27,
+        35,
+        27,
+        29,
+        31
+      ],
+      "code_entropy_bits": 2.5760080364523956,
+      "max_possible_entropy_bits": 2.584962500721156,
+      "dead_codes": [],
+      "mapped_codes_M_a": {
+        "U": 5,
+        "R": 4,
+        "D": 2,
+        "L": 2
+      },
+      "mapped_code_accuracies_on_Dprim": {
+        "U": 0.15555555555555556,
+        "R": 0.05555555555555555,
+        "D": 0.16666666666666666,
+        "L": 0.06666666666666667
+      }
+    }
+  },
+  "transition_model_decomposition": {
+    "42": {
+      "Level_A_Oracle_Action_Coverage": {
+        "overall_accuracy": 0.19444444444444445,
+        "per_action_accuracy": {
+          "U": 0.2222222222222222,
+          "R": 0.2111111111111111,
+          "D": 0.12222222222222222,
+          "L": 0.2222222222222222
+        },
+        "interpretation": "Fraction of primitive transitions where at least ONE learned code executed the step correctly"
+      },
+      "Level_B_Optimal_Code_Per_Action": {
+        "overall_accuracy": 0.12777777777777777,
+        "per_action_accuracy": {
+          "U": 0.13333333333333333,
+          "R": 0.14444444444444443,
+          "D": 0.06666666666666667,
+          "L": 0.16666666666666666
+        },
+        "best_code_per_action": {
+          "U": 1,
+          "R": 1,
+          "D": 4,
+          "L": 0
+        },
+        "interpretation": "Accuracy if using the empirically best code for each action"
+      },
+      "Level_C_Mapped_Code_M_a": {
+        "overall_accuracy": 0.12777777777777777,
+        "per_action_accuracy": {
+          "U": 0.13333333333333333,
+          "R": 0.14444444444444443,
+          "D": 0.06666666666666667,
+          "L": 0.16666666666666666
+        },
+        "interpretation": "Accuracy of static mapped code M(a) used in INTERACT single-step rollouts"
+      },
+      "Level_D_Theory_Transferability_Query": {
+        "in_distribution_transfer": 0.07333333333333333,
+        "comp_ood_transfer": 0.03166666666666667,
+        "length_ood_transfer": 0.03666666666666667,
+        "interpretation": "Accuracy of executing inferred theory program tau* on new query x_q"
+      },
+      "Level_E_Self_Explainability_Support": {
+        "in_distribution_self_ex": 0.25333333333333335,
+        "comp_ood_self_ex": 0.16,
+        "length_ood_self_ex": 0.2866666666666667,
+        "interpretation": "Accuracy of executing inferred theory program tau* on support demonstration x_s"
+      }
+    },
+    "123": {
+      "Level_A_Oracle_Action_Coverage": {
+        "overall_accuracy": 0.08055555555555556,
+        "per_action_accuracy": {
+          "U": 0.17777777777777778,
+          "R": 0.06666666666666667,
+          "D": 0.011111111111111112,
+          "L": 0.06666666666666667
+        },
+        "interpretation": "Fraction of primitive transitions where at least ONE learned code executed the step correctly"
+      },
+      "Level_B_Optimal_Code_Per_Action": {
+        "overall_accuracy": 0.06388888888888888,
+        "per_action_accuracy": {
+          "U": 0.14444444444444443,
+          "R": 0.05555555555555555,
+          "D": 0.011111111111111112,
+          "L": 0.044444444444444446
+        },
+        "best_code_per_action": {
+          "U": 4,
+          "R": 2,
+          "D": 0,
+          "L": 1
+        },
+        "interpretation": "Accuracy if using the empirically best code for each action"
+      },
+      "Level_C_Mapped_Code_M_a": {
+        "overall_accuracy": 0.06388888888888888,
+        "per_action_accuracy": {
+          "U": 0.14444444444444443,
+          "R": 0.05555555555555555,
+          "D": 0.011111111111111112,
+          "L": 0.044444444444444446
+        },
+        "interpretation": "Accuracy of static mapped code M(a) used in INTERACT single-step rollouts"
+      },
+      "Level_D_Theory_Transferability_Query": {
+        "in_distribution_transfer": 0.021666666666666667,
+        "comp_ood_transfer": 0.021666666666666667,
+        "length_ood_transfer": 0.03666666666666667,
+        "interpretation": "Accuracy of executing inferred theory program tau* on new query x_q"
+      },
+      "Level_E_Self_Explainability_Support": {
+        "in_distribution_self_ex": 0.04833333333333333,
+        "comp_ood_self_ex": 0.03,
+        "length_ood_self_ex": 0.05333333333333334,
+        "interpretation": "Accuracy of executing inferred theory program tau* on support demonstration x_s"
+      }
+    },
+    "456": {
+      "Level_A_Oracle_Action_Coverage": {
+        "overall_accuracy": 0.14166666666666666,
+        "per_action_accuracy": {
+          "U": 0.18888888888888888,
+          "R": 0.06666666666666667,
+          "D": 0.2222222222222222,
+          "L": 0.08888888888888889
+        },
+        "interpretation": "Fraction of primitive transitions where at least ONE learned code executed the step correctly"
+      },
+      "Level_B_Optimal_Code_Per_Action": {
+        "overall_accuracy": 0.1111111111111111,
+        "per_action_accuracy": {
+          "U": 0.15555555555555556,
+          "R": 0.05555555555555555,
+          "D": 0.16666666666666666,
+          "L": 0.06666666666666667
+        },
+        "best_code_per_action": {
+          "U": 5,
+          "R": 4,
+          "D": 2,
+          "L": 2
+        },
+        "interpretation": "Accuracy if using the empirically best code for each action"
+      },
+      "Level_C_Mapped_Code_M_a": {
+        "overall_accuracy": 0.1111111111111111,
+        "per_action_accuracy": {
+          "U": 0.15555555555555556,
+          "R": 0.05555555555555555,
+          "D": 0.16666666666666666,
+          "L": 0.06666666666666667
+        },
+        "interpretation": "Accuracy of static mapped code M(a) used in INTERACT single-step rollouts"
+      },
+      "Level_D_Theory_Transferability_Query": {
+        "in_distribution_transfer": 0.05,
+        "comp_ood_transfer": 0.02,
+        "length_ood_transfer": 0.06333333333333334,
+        "interpretation": "Accuracy of executing inferred theory program tau* on new query x_q"
+      },
+      "Level_E_Self_Explainability_Support": {
+        "in_distribution_self_ex": 0.2966666666666667,
+        "comp_ood_self_ex": 0.11333333333333333,
+        "length_ood_self_ex": 0.18166666666666667,
+        "interpretation": "Accuracy of executing inferred theory program tau* on support demonstration x_s"
+      }
+    }
+  },
+  "teacher_forced_vs_open_loop": {
+    "42": {
+      "num_trajectories": 100,
+      "teacher_forced": {
+        "1": {
+          "spatial_accuracy": 0.12,
+          "mean_manhattan_error": 1.39
+        },
+        "2": {
+          "spatial_accuracy": 0.14,
+          "mean_manhattan_error": 1.39
+        },
+        "3": {
+          "spatial_accuracy": 0.1,
+          "mean_manhattan_error": 1.31
+        },
+        "4": {
+          "spatial_accuracy": 0.17,
+          "mean_manhattan_error": 1.18
+        },
+        "5": {
+          "spatial_accuracy": 0.13,
+          "mean_manhattan_error": 1.41
+        }
+      },
+      "open_loop": {
+        "1": {
+          "spatial_accuracy": 0.12,
+          "mean_manhattan_error": 1.39
+        },
+        "2": {
+          "spatial_accuracy": 0.13,
+          "mean_manhattan_error": 2.05
+        },
+        "3": {
+          "spatial_accuracy": 0.05,
+          "mean_manhattan_error": 3.0
+        },
+        "4": {
+          "spatial_accuracy": 0.05,
+          "mean_manhattan_error": 3.45
+        },
+        "5": {
+          "spatial_accuracy": 0.05,
+          "mean_manhattan_error": 3.97
+        }
+      }
+    },
+    "123": {
+      "num_trajectories": 100,
+      "teacher_forced": {
+        "1": {
+          "spatial_accuracy": 0.06,
+          "mean_manhattan_error": 1.64
+        },
+        "2": {
+          "spatial_accuracy": 0.07,
+          "mean_manhattan_error": 1.5
+        },
+        "3": {
+          "spatial_accuracy": 0.07,
+          "mean_manhattan_error": 1.35
+        },
+        "4": {
+          "spatial_accuracy": 0.04,
+          "mean_manhattan_error": 1.5
+        },
+        "5": {
+          "spatial_accuracy": 0.06,
+          "mean_manhattan_error": 1.42
+        }
+      },
+      "open_loop": {
+        "1": {
+          "spatial_accuracy": 0.06,
+          "mean_manhattan_error": 1.64
+        },
+        "2": {
+          "spatial_accuracy": 0.15,
+          "mean_manhattan_error": 2.39
+        },
+        "3": {
+          "spatial_accuracy": 0.05,
+          "mean_manhattan_error": 2.73
+        },
+        "4": {
+          "spatial_accuracy": 0.11,
+          "mean_manhattan_error": 2.95
+        },
+        "5": {
+          "spatial_accuracy": 0.02,
+          "mean_manhattan_error": 3.22
+        }
+      }
+    },
+    "456": {
+      "num_trajectories": 100,
+      "teacher_forced": {
+        "1": {
+          "spatial_accuracy": 0.1,
+          "mean_manhattan_error": 1.28
+        },
+        "2": {
+          "spatial_accuracy": 0.12,
+          "mean_manhattan_error": 1.14
+        },
+        "3": {
+          "spatial_accuracy": 0.14,
+          "mean_manhattan_error": 1.26
+        },
+        "4": {
+          "spatial_accuracy": 0.17,
+          "mean_manhattan_error": 1.01
+        },
+        "5": {
+          "spatial_accuracy": 0.1,
+          "mean_manhattan_error": 1.2
+        }
+      },
+      "open_loop": {
+        "1": {
+          "spatial_accuracy": 0.1,
+          "mean_manhattan_error": 1.28
+        },
+        "2": {
+          "spatial_accuracy": 0.11,
+          "mean_manhattan_error": 1.76
+        },
+        "3": {
+          "spatial_accuracy": 0.06,
+          "mean_manhattan_error": 2.68
+        },
+        "4": {
+          "spatial_accuracy": 0.04,
+          "mean_manhattan_error": 3.14
+        },
+        "5": {
+          "spatial_accuracy": 0.03,
+          "mean_manhattan_error": 4.0
+        }
+      }
+    }
+  },
+  "ten_hand_inspectable_examples": [
+    {
+      "seed": 42,
+      "input_coord": [
+        5,
+        5
+      ],
+      "true_primitive": "U",
+      "expected_next_coord": [
+        4,
+        5
+      ],
+      "mapped_code_M_a": 1,
+      "predicted_next_coord": [
+        5,
+        5
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 0.9999656677246094,
+      "prob_at_true": 2.1762830219298947e-15,
+      "prob_at_input": 0.9999656677246094,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9995425939559937
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999656677246094
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999600648880005
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9893261194229126
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999988079071045
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999840259552002
+        }
+      ],
+      "state_latent_norm": 61.68293380737305,
+      "next_latent_norm": 55.7330436706543
+    },
+    {
+      "seed": 42,
+      "input_coord": [
+        5,
+        5
+      ],
+      "true_primitive": "R",
+      "expected_next_coord": [
+        5,
+        6
+      ],
+      "mapped_code_M_a": 1,
+      "predicted_next_coord": [
+        5,
+        5
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 0.9999656677246094,
+      "prob_at_true": 1.366535512101663e-15,
+      "prob_at_input": 0.9999656677246094,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9995425939559937
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999656677246094
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999600648880005
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9893261194229126
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999988079071045
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999840259552002
+        }
+      ],
+      "state_latent_norm": 61.68293380737305,
+      "next_latent_norm": 55.7330436706543
+    },
+    {
+      "seed": 42,
+      "input_coord": [
+        5,
+        5
+      ],
+      "true_primitive": "D",
+      "expected_next_coord": [
+        6,
+        5
+      ],
+      "mapped_code_M_a": 4,
+      "predicted_next_coord": [
+        5,
+        5
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 0.9999988079071045,
+      "prob_at_true": 4.6308684886753326e-07,
+      "prob_at_input": 0.9999988079071045,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9995425939559937
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999656677246094
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999600648880005
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9893261194229126
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999988079071045
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999840259552002
+        }
+      ],
+      "state_latent_norm": 61.68293380737305,
+      "next_latent_norm": 55.03327941894531
+    },
+    {
+      "seed": 42,
+      "input_coord": [
+        5,
+        5
+      ],
+      "true_primitive": "L",
+      "expected_next_coord": [
+        5,
+        4
+      ],
+      "mapped_code_M_a": 0,
+      "predicted_next_coord": [
+        5,
+        5
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 0.9995425939559937,
+      "prob_at_true": 1.5009188906052237e-17,
+      "prob_at_input": 0.9995425939559937,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9995425939559937
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999656677246094
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999600648880005
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9893261194229126
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999988079071045
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            5,
+            5
+          ],
+          "prob": 0.9999840259552002
+        }
+      ],
+      "state_latent_norm": 61.68293380737305,
+      "next_latent_norm": 54.448970794677734
+    },
+    {
+      "seed": 123,
+      "input_coord": [
+        2,
+        3
+      ],
+      "true_primitive": "U",
+      "expected_next_coord": [
+        1,
+        3
+      ],
+      "mapped_code_M_a": 4,
+      "predicted_next_coord": [
+        2,
+        3
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 1.0,
+      "prob_at_true": 5.348881771804082e-15,
+      "prob_at_input": 1.0,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        }
+      ],
+      "state_latent_norm": 110.2328872680664,
+      "next_latent_norm": 110.04212951660156
+    },
+    {
+      "seed": 123,
+      "input_coord": [
+        2,
+        3
+      ],
+      "true_primitive": "R",
+      "expected_next_coord": [
+        2,
+        4
+      ],
+      "mapped_code_M_a": 2,
+      "predicted_next_coord": [
+        2,
+        3
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 1.0,
+      "prob_at_true": 6.384500083440316e-32,
+      "prob_at_input": 1.0,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        }
+      ],
+      "state_latent_norm": 110.2328872680664,
+      "next_latent_norm": 110.80086517333984
+    },
+    {
+      "seed": 123,
+      "input_coord": [
+        2,
+        3
+      ],
+      "true_primitive": "D",
+      "expected_next_coord": [
+        3,
+        3
+      ],
+      "mapped_code_M_a": 0,
+      "predicted_next_coord": [
+        2,
+        3
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 1.0,
+      "prob_at_true": 1.7572966692913639e-10,
+      "prob_at_input": 1.0,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            2,
+            3
+          ],
+          "prob": 1.0
+        }
+      ],
+      "state_latent_norm": 110.2328872680664,
+      "next_latent_norm": 109.92996978759766
+    },
+    {
+      "seed": 456,
+      "input_coord": [
+        7,
+        8
+      ],
+      "true_primitive": "U",
+      "expected_next_coord": [
+        6,
+        8
+      ],
+      "mapped_code_M_a": 5,
+      "predicted_next_coord": [
+        6,
+        8
+      ],
+      "is_correct": true,
+      "is_stay_in_place": false,
+      "prob_at_predicted": 0.6889268159866333,
+      "prob_at_true": 0.6889268159866333,
+      "prob_at_input": 0.30823761224746704,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.48170438408851624
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.6850237250328064
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.9934240579605103
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.8828164339065552
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.584766685962677
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            6,
+            8
+          ],
+          "prob": 0.6889268159866333
+        }
+      ],
+      "state_latent_norm": 28.751346588134766,
+      "next_latent_norm": 24.080337524414062
+    },
+    {
+      "seed": 456,
+      "input_coord": [
+        7,
+        8
+      ],
+      "true_primitive": "R",
+      "expected_next_coord": [
+        7,
+        9
+      ],
+      "mapped_code_M_a": 4,
+      "predicted_next_coord": [
+        8,
+        7
+      ],
+      "is_correct": false,
+      "is_stay_in_place": false,
+      "prob_at_predicted": 0.584766685962677,
+      "prob_at_true": 8.817249909043312e-05,
+      "prob_at_input": 0.08915551006793976,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.48170438408851624
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.6850237250328064
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.9934240579605103
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.8828164339065552
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.584766685962677
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            6,
+            8
+          ],
+          "prob": 0.6889268159866333
+        }
+      ],
+      "state_latent_norm": 28.751346588134766,
+      "next_latent_norm": 24.548280715942383
+    },
+    {
+      "seed": 456,
+      "input_coord": [
+        7,
+        8
+      ],
+      "true_primitive": "D",
+      "expected_next_coord": [
+        8,
+        8
+      ],
+      "mapped_code_M_a": 2,
+      "predicted_next_coord": [
+        7,
+        8
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 0.9934240579605103,
+      "prob_at_true": 6.794606974835915e-07,
+      "prob_at_input": 0.9934240579605103,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.48170438408851624
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.6850237250328064
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.9934240579605103
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.8828164339065552
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.584766685962677
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            6,
+            8
+          ],
+          "prob": 0.6889268159866333
+        }
+      ],
+      "state_latent_norm": 28.751346588134766,
+      "next_latent_norm": 23.55476951599121
+    },
+    {
+      "seed": 456,
+      "input_coord": [
+        7,
+        8
+      ],
+      "true_primitive": "L",
+      "expected_next_coord": [
+        7,
+        7
+      ],
+      "mapped_code_M_a": 2,
+      "predicted_next_coord": [
+        7,
+        8
+      ],
+      "is_correct": false,
+      "is_stay_in_place": true,
+      "prob_at_predicted": 0.9934240579605103,
+      "prob_at_true": 0.0016118227504193783,
+      "prob_at_input": 0.9934240579605103,
+      "all_codebook_predictions_from_state": [
+        {
+          "code": 0,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.48170438408851624
+        },
+        {
+          "code": 1,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.6850237250328064
+        },
+        {
+          "code": 2,
+          "pred_coord": [
+            7,
+            8
+          ],
+          "prob": 0.9934240579605103
+        },
+        {
+          "code": 3,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.8828164339065552
+        },
+        {
+          "code": 4,
+          "pred_coord": [
+            8,
+            7
+          ],
+          "prob": 0.584766685962677
+        },
+        {
+          "code": 5,
+          "pred_coord": [
+            6,
+            8
+          ],
+          "prob": 0.6889268159866333
+        }
+      ],
+      "state_latent_norm": 28.751346588134766,
+      "next_latent_norm": 23.55476951599121
+    }
+  ],
+  "gradient_flow_audit": {
+    "42": {
+      "forward_losses": {
+        "total_loss": 6.578495979309082,
+        "rec_loss": 5.115882873535156,
+        "vq_loss": 0.0,
+        "grounding_loss": 14.626129150390625
+      },
+      "gradient_norms": {
+        "programmer": 41.33646774291992,
+        "executor": 159.1163330078125,
+        "codebook": 4.357212543487549,
+        "state_vae": 144.22894287109375
+      },
+      "ratio_exec_to_prog_norm": 3.8492968000408263,
+      "num_nonzero_params": {
+        "programmer": 28,
+        "executor": 28,
+        "codebook": 1,
+        "state_vae": 18
+      },
+      "optimizer_learning_rates": {
+        "policy_group_0": 0.000125,
+        "transition_group_1": 0.0005
+      }
+    },
+    "123": {
+      "forward_losses": {
+        "total_loss": 12.435078620910645,
+        "rec_loss": 10.547445297241211,
+        "vq_loss": 0.0,
+        "grounding_loss": 18.87633514404297
+      },
+      "gradient_norms": {
+        "programmer": 0.34755444526672363,
+        "executor": 51.081932067871094,
+        "codebook": 1.0540279150009155,
+        "state_vae": 36.44029235839844
+      },
+      "ratio_exec_to_prog_norm": 146.9753380040048,
+      "num_nonzero_params": {
+        "programmer": 28,
+        "executor": 28,
+        "codebook": 1,
+        "state_vae": 18
+      },
+      "optimizer_learning_rates": {
+        "policy_group_0": 0.000125,
+        "transition_group_1": 0.0005
+      }
+    },
+    "456": {
+      "forward_losses": {
+        "total_loss": 5.769327640533447,
+        "rec_loss": 4.011425018310547,
+        "vq_loss": 0.0,
+        "grounding_loss": 17.579025268554688
+      },
+      "gradient_norms": {
+        "programmer": 1.1018486022949219,
+        "executor": 28.939884185791016,
+        "codebook": 0.968550980091095,
+        "state_vae": 20.53312110900879
+      },
+      "ratio_exec_to_prog_norm": 26.26484630058544,
+      "num_nonzero_params": {
+        "programmer": 28,
+        "executor": 28,
+        "codebook": 1,
+        "state_vae": 18
+      },
+      "optimizer_learning_rates": {
+        "policy_group_0": 0.000125,
+        "transition_group_1": 0.0005
+      }
+    }
+  }
+}

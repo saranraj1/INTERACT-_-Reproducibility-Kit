@@ -1,0 +1,48 @@
+experiment_name: "gridworld_alpha100"
+seed: 42
+domain: "gridworld"
+alpha: 1.00
+
+# Environment
+grid_size: 10
+state_dim: 32
+action_dim: 16
+hidden_dim: 32
+ff_dim: 128
+dropout: 0.1
+
+# Architecture
+codebook_size: 6
+k_train: 4
+k_eval_id: 4
+k_eval_comp: 4
+k_eval_length: 10
+
+# Hyperparameters (Table 15)
+learning_rate: 0.0005
+policy_lr_scale: 0.25
+transition_lr_scale: 1.0
+weight_decay: 0.01
+batch_size: 128
+max_epochs: 50
+warmup_ratio: 0.05
+min_lr_ratio: 0.1
+
+# VQ and Loss Weights
+commitment_cost: 0.25
+gumbel_tau_start: 0.3
+gumbel_tau_end: 0.1
+lambda_rec: 1.0
+lambda_grounding: 0.1
+lambda_vq: 1.0
+lambda_mdl: 1.00
+
+# Datasets
+num_train: 10000
+num_id_test: 1000
+num_comp_test: 0
+num_length_test: 2000
+
+# Test-Time Scaling
+tts_budget: 64
+tts_temperature: 1.0

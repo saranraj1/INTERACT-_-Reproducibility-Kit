@@ -1,0 +1,149 @@
+[
+  {
+    "seed": 42,
+    "vae_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\state_vae_alpha033_seed42.pt",
+    "neo_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\neo_alpha033_seed42.pt",
+    "vae_sha256": "66cc8bc25e5caaeb791edef86254cc6e1ad7967bb6ced1910636a4926384aa14",
+    "neo_sha256": "57c07dd72c9e54916d27d3df2458d5fcd9cd8ca7372918d92274308c7870849b",
+    "id_transf": 0.045,
+    "comp_transf": 0.035,
+    "len_transf": 0.03333333333333333,
+    "primitiveness": 0.19444444444444445,
+    "alignment_matrix": [
+      [
+        9,
+        5,
+        4,
+        15
+      ],
+      [
+        12,
+        13,
+        5,
+        7
+      ],
+      [
+        8,
+        6,
+        5,
+        14
+      ],
+      [
+        10,
+        4,
+        4,
+        15
+      ],
+      [
+        10,
+        9,
+        6,
+        7
+      ],
+      [
+        7,
+        8,
+        5,
+        12
+      ]
+    ]
+  },
+  {
+    "seed": 123,
+    "vae_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\state_vae_alpha033_seed123.pt",
+    "neo_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\neo_alpha033_seed123.pt",
+    "vae_sha256": "10fc9d708a9d3bc29de70c3ec72eed52223e7528c545083cbfc42d9394ee86cf",
+    "neo_sha256": "262e49372473160ee800f1727146edb8ed5506166ef39d841d4ad89f4125f024",
+    "id_transf": 0.02,
+    "comp_transf": 0.015,
+    "len_transf": 0.03666666666666667,
+    "primitiveness": 0.08055555555555556,
+    "alignment_matrix": [
+      [
+        12,
+        4,
+        1,
+        3
+      ],
+      [
+        12,
+        4,
+        1,
+        4
+      ],
+      [
+        10,
+        5,
+        1,
+        4
+      ],
+      [
+        12,
+        4,
+        1,
+        4
+      ],
+      [
+        13,
+        4,
+        1,
+        4
+      ],
+      [
+        12,
+        4,
+        1,
+        4
+      ]
+    ]
+  },
+  {
+    "seed": 456,
+    "vae_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\state_vae_alpha033_seed456.pt",
+    "neo_path": "C:\\Researches\\Interact\\reproduction\\checkpoints\\neo_alpha033_seed456.pt",
+    "vae_sha256": "dca1f1643ca53a55165932d09469fc05d9c76fdc69f96eede8f91566537d40b4",
+    "neo_sha256": "9deb1a3035a378dfbb2b73bc093c8b4fac57a020c8d979ffdd4fcbc18191a187",
+    "id_transf": 0.058333333333333334,
+    "comp_transf": 0.023333333333333334,
+    "len_transf": 0.06833333333333333,
+    "primitiveness": 0.14166666666666666,
+    "alignment_matrix": [
+      [
+        8,
+        4,
+        12,
+        1
+      ],
+      [
+        9,
+        4,
+        12,
+        2
+      ],
+      [
+        10,
+        4,
+        15,
+        6
+      ],
+      [
+        7,
+        3,
+        13,
+        4
+      ],
+      [
+        7,
+        5,
+        15,
+        2
+      ],
+      [
+        14,
+        2,
+        12,
+        3
+      ]
+    ]
+  }
+]

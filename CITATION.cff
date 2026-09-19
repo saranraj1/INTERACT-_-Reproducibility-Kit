@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or experimental artifacts in your research, please cite the paper as below."
+authors:
+  - family-names: "U"
+    given-names: "Saran Raj"
+    affiliation: "Department of Artificial Intelligence and Data Science, Chettinad College of Engineering and Technology, Karur, Tamil Nadu, India"
+title: "Empirical Evaluation of Spatial Grounding, Sample Multiplicity, and Optimizer Exposure in a Continuous-Latent World Model"
+type: article
+year: 2026
+url: "https://github.com/saranraj1/interact-world-model"
+keywords:
+  - "world models"
+  - "continuous latent representations"
+  - "spatial grounding"
+  - "translation equivariance"
+  - "sample multiplicity"
+  - "optimizer exposure"
+  - "reinforcement learning"

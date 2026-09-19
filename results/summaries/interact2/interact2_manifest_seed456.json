@@ -1,0 +1,279 @@
+{
+  "experiment_id": "INTERACT2_SEED_456",
+  "protocol_version": "1.0 (Approved Formal Specification)",
+  "framework": "AGM Hierarchical Theory Revision",
+  "seed": 456,
+  "scenario": "scenarios_1_and_2",
+  "checkpoint_hashes": {
+    "neo_seed456": "9deb1a3035a378dfbb2b73bc093c8b4fac57a020c8d979ffdd4fcbc18191a187",
+    "vae_seed456": "dca1f1643ca53a55165932d09469fc05d9c76fdc69f96eede8f91566537d40b4"
+  },
+  "calibration_metadata": {
+    "num_calibration_trajectories": 600,
+    "mean_residual": 2.581735178710652,
+    "std_residual": 1.3170864093074843,
+    "k_ref": 3.2402783833643944,
+    "tau_detect": 2.2986080831780287,
+    "quantile_target": 0.999,
+    "max_calibration_cusum": 2.2986080831780287
+  },
+  "hyperparameters": {
+    "alpha_disc": 0.7,
+    "gamma_loc": 0.8,
+    "laplace_smoothing": 0.5,
+    "epsilon_adapt_tol": 0.05,
+    "epsilon_equiv": 0.025,
+    "gen_threshold": 0.5,
+    "tier3_lr": 0.01,
+    "tier3_max_steps": 150
+  },
+  "adaptation_results": {
+    "scenario1_aliased": {
+      "N_3": {
+        "B0_Frozen": {
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.08,
+          "acc_regress": 0.21
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.12,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.06,
+          "acc_regress": 0.22
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        }
+      },
+      "N_5": {
+        "B0_Frozen": {
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.12,
+          "acc_regress": 0.16
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.12,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.06,
+          "acc_regress": 0.175
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        }
+      },
+      "N_10": {
+        "B0_Frozen": {
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.06,
+          "acc_regress": 0.15
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.1,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.06,
+          "acc_regress": 0.205
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        }
+      },
+      "N_25": {
+        "B0_Frozen": {
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.08,
+          "acc_regress": 0.155
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.1,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.06,
+          "acc_regress": 0.195
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        }
+      }
+    },
+    "scenario2_oov": {
+      "N_3": {
+        "B0_Frozen": {
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.08,
+          "acc_regress": 0.165
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.02,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.14,
+          "acc_regress": 0.195
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        }
+      },
+      "N_5": {
+        "B0_Frozen": {
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.1,
+          "acc_regress": 0.14
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.2,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.14,
+          "acc_regress": 0.21
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        }
+      },
+      "N_10": {
+        "B0_Frozen": {
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.04,
+          "acc_regress": 0.18
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.16,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.14,
+          "acc_regress": 0.16
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        }
+      },
+      "N_25": {
+        "B0_Frozen": {
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        },
+        "B1_FullFT": {
+          "acc_test": 0.02,
+          "acc_regress": 0.185
+        },
+        "B2_NaivePEFT": {
+          "acc_test": 0.06,
+          "acc_regress": 0.215
+        },
+        "B3_RandomMutation": {
+          "acc_test": 0.14,
+          "acc_regress": 0.2
+        },
+        "B4_INTERACT2": {
+          "status": "COMMIT",
+          "tier": null,
+          "tier_name": "NO_OP_INERTIA",
+          "outcome": "OUTCOME_INERTIA_PASS",
+          "param_cost": 0,
+          "delta_regress": 0.0,
+          "acc_test": 0.14,
+          "acc_regress": 0.215
+        }
+      }
+    }
+  },
+  "negative_control_results": {
+    "inertia": {
+      "status": "COMMIT",
+      "passed": true
+    },
+    "specificity": {
+      "status": "COMMIT",
+      "passed": true
+    },
+    "irrelevant_evidence": {
+      "status": "COMMIT",
+      "passed": true
+    },
+    "starvation": {
+      "status": "ABSTAIN",
+      "passed": true
+    }
+  },
+  "spatial_disjointness_verified": true
+}

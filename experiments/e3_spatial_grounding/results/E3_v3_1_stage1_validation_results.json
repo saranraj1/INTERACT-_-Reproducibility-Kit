@@ -1,0 +1,62 @@
+{
+  "experiment": "E3_v3_1",
+  "timestamp": "2026-09-18 08:10:03 UTC",
+  "governance_directive": "Human Scientific Execution Authorization (2026-09-18)",
+  "pre_flight_report": {
+    "state_vae_seed42": "66cc8bc25e5caaeb791edef86254cc6e1ad7967bb6ced1910636a4926384aa14",
+    "state_vae_seed123": "10fc9d708a9d3bc29de70c3ec72eed52223e7528c545083cbfc42d9394ee86cf",
+    "state_vae_seed456": "dca1f1643ca53a55165932d09469fc05d9c76fdc69f96eede8f91566537d40b4",
+    "c0_seed42": "6b84de103415bb410da3f4a6742715f27ecc14aeefdd72262af390b3657ffb3c",
+    "c0_seed123": "7d712a8863f84695ca641c9d471060be6a351e0c1b0df91668c745fa729f10a1",
+    "c0_seed456": "e76728952471410c045e51ff7cd0a216a3ee82dcf9b1c336621480992037a368",
+    "programmer_init_hash_seed42": "1cac89ead9c21eba8dcd6767758c30ce8d128d795be34e066ed7a7334aa04f2b",
+    "programmer_init_hash_seed123": "36e6bd52f240eaca39717c6f6b3c9639a93ca2055c06bd4d4627d40c8fdf3796",
+    "programmer_init_hash_seed456": "1c7d59bb8fe51fa0dfd3ccb25981f8c3a3571465a4c8758b8c81dc3846631697"
+  },
+  "stage1_results": {
+    "42": {
+      "seed": 42,
+      "final_loss": 0.35678859800100327,
+      "acc_cardinal": 85.3,
+      "acc_null": 100.0,
+      "cardinal_pass": false,
+      "null_pass": true,
+      "stage1_gate_passed": false,
+      "codebook_hash": "9bd84abff8a404439a77ac3b62127abf3543b53eac72a4c42813e2f6169e4806",
+      "executor_hash": "490b50348a7e0fc6a8db0cfaf9221023bbdbfee0182ec19e9ec327e76d5171b1",
+      "checkpoint_path": "reproduction\\neo_causal_isolation_v2_1\\execution\\checkpoints\\E3_v3_1_stage1_seed42.pt",
+      "checkpoint_hash": "0438b386503f5c11e8d9a97d5d1a25e78ae208eeaea9baa6c8fcc40347a0a098",
+      "duration_sec": 30.522064924240112
+    },
+    "123": {
+      "seed": 123,
+      "final_loss": 1.5874950528144836,
+      "acc_cardinal": 70.3,
+      "acc_null": 100.0,
+      "cardinal_pass": false,
+      "null_pass": true,
+      "stage1_gate_passed": false,
+      "codebook_hash": "766822f85a3015938fa6d4584b08cc0458917df1bbb86e3c148c64b953083fcc",
+      "executor_hash": "5d9fe1d6259ad1bb99826d950bdebb6332b3b63f51f0a3c36ab16d9f722c8f49",
+      "checkpoint_path": "reproduction\\neo_causal_isolation_v2_1\\execution\\checkpoints\\E3_v3_1_stage1_seed123.pt",
+      "checkpoint_hash": "960673c249be2159c0e324909652ff211429522c6f7b9713358f79b7592131e2",
+      "duration_sec": 31.008439540863037
+    },
+    "456": {
+      "seed": 456,
+      "final_loss": 0.44181080609560014,
+      "acc_cardinal": 69.5,
+      "acc_null": 100.0,
+      "cardinal_pass": false,
+      "null_pass": true,
+      "stage1_gate_passed": false,
+      "codebook_hash": "e5414f348adc3137e4e549c1f833a8674eb9599895dca1d15513d2c8b2d4b575",
+      "executor_hash": "54d203a892f884f7e92e03d23c7dd34ce8d840614a1da1b93f02614e5d6eaf7f",
+      "checkpoint_path": "reproduction\\neo_causal_isolation_v2_1\\execution\\checkpoints\\E3_v3_1_stage1_seed456.pt",
+      "checkpoint_hash": "7ca780ac2ceefb79117a9eb4f6a738d8440f98cb68c10c08d906739cf3f94b0b",
+      "duration_sec": 37.68261766433716
+    }
+  },
+  "stage1_all_passed": false,
+  "stopping_rule_action": "ABORT_STAGE_2_PER_PREREGISTERED_GATE"
+}

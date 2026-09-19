@@ -1,0 +1,5414 @@
+{
+  "seed_42": {
+    "seed": 42,
+    "calibration": {
+      "num_calibration_trajectories": 600,
+      "mean_residual": 2.736122067910049,
+      "std_residual": 1.3830049128888418,
+      "k_ref": 3.42762452435447,
+      "tau_detect": 1.3618773782276516,
+      "quantile_target": 0.999,
+      "max_calibration_cusum": 1.3618773782276516
+    },
+    "negative_controls": {
+      "inertia": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.27237547564553033,
+        "tau_detect": 1.3618773782276516,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      },
+      "specificity": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.27237547564553033,
+        "tau_detect": 1.3618773782276516,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "DISCREPANT_SYNTHETIC_99"
+      },
+      "irrelevant_evidence": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.27237547564553033,
+        "tau_detect": 1.3618773782276516,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      },
+      "starvation": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.27237547564553033,
+        "tau_detect": 1.3618773782276516,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      }
+    },
+    "detection_diagnostics": {
+      "baseline_stationary": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.3904485178025707,
+                "delta_coord": 1.0,
+                "delta_nll": 8.968161726008569,
+                "action": "L"
+              },
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11808747698338,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.3527464218520726,
+                "delta_coord": 1.0,
+                "delta_nll": 2.175821406173575,
+                "action": "R"
+              },
+              {
+                "delta": 2.650439721663009,
+                "delta_coord": 1.0,
+                "delta_nll": 6.501465738876696,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.036104347665248,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.27237547564553033,
+                0.0,
+                0.0,
+                0.27237547564553033
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.3527464218520726,
+                "delta_coord": 1.0,
+                "delta_nll": 2.175821406173575,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.45262988767195,
+                "action": "D"
+              },
+              {
+                "delta": 3.0967649695243074,
+                "delta_coord": 1.0,
+                "delta_nll": 7.989216565081024,
+                "action": "U"
+              },
+              {
+                "delta": 2.650439721663009,
+                "delta_coord": 1.0,
+                "delta_nll": 6.501465738876696,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.766869112398627,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.817126426936591,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.3527464218520726,
+                "delta_coord": 1.0,
+                "delta_nll": 2.175821406173575,
+                "action": "R"
+              },
+              {
+                "delta": 2.650439721663009,
+                "delta_coord": 1.0,
+                "delta_nll": 6.501465738876696,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.036104347665248,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650720026,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650952306,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033
+              ],
+              [
+                0.0,
+                0.27237547564553033,
+                0.0,
+                0.27237547564553033,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 2.750641291410175,
+                "delta_coord": 1.0,
+                "delta_nll": 6.835470971367251,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11808747698338,
+                "action": "R"
+              },
+              {
+                "delta": 0.054948693296249046,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1831623109874968,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095182095065,
+                "action": "D"
+              },
+              {
+                "delta": 1.6089640221517998,
+                "delta_coord": 1.0,
+                "delta_nll": 3.0298800738393323,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.455739926648736,
+                "action": "L"
+              },
+              {
+                "delta": 1.658334564228348,
+                "delta_coord": 1.0,
+                "delta_nll": 3.194448547427826,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.117878385528176,
+                "action": "D"
+              },
+              {
+                "delta": 0.001036375487999188,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0034545849599972923,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.817126426936591,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.3527464218520726,
+                "delta_coord": 1.0,
+                "delta_nll": 2.175821406173575,
+                "action": "R"
+              },
+              {
+                "delta": 2.650439721663009,
+                "delta_coord": 1.0,
+                "delta_nll": 6.501465738876696,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.036104347665248,
+                "action": "R"
+              },
+              {
+                "delta": 1.2961109799700763,
+                "delta_coord": 1.0,
+                "delta_nll": 1.9870365999002542,
+                "action": "R"
+              },
+              {
+                "delta": 1.9953133978350386,
+                "delta_coord": 1.0,
+                "delta_nll": 4.317711326116795,
+                "action": "R"
+              },
+              {
+                "delta": 0.03914502629976879,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1304834209992293,
+                "action": "R"
+              },
+              {
+                "delta": 0.03914502629976879,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1304834209992293,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11787864417132,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095649869485,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11396742344865,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 1.3618773782276516,
+            "num_trajectories": 6,
+            "total_steps": 25,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ],
+              [
+                0.27237547564553033,
+                0.0,
+                0.0,
+                0.27237547564553033,
+                0.5447509512910607
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.3527464218520726,
+                "delta_coord": 1.0,
+                "delta_nll": 2.175821406173575,
+                "action": "R"
+              },
+              {
+                "delta": 2.801438580237651,
+                "delta_coord": 1.0,
+                "delta_nll": 7.004795267458836,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.45262988767195,
+                "action": "D"
+              },
+              {
+                "delta": 0.009602094566936467,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03200698188978822,
+                "action": "L"
+              },
+              {
+                "delta": 0.12854088209755665,
+                "delta_coord": 0.0,
+                "delta_nll": 0.42846960699185543,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095182095065,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.174000666676697,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095269241437,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.900412568149408,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095269241437,
+                "action": "D"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 1.3618773782276516,
+            "num_trajectories": 6,
+            "total_steps": 25,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.3527464218520726,
+                "delta_coord": 1.0,
+                "delta_nll": 2.175821406173575,
+                "action": "R"
+              },
+              {
+                "delta": 2.650439721663009,
+                "delta_coord": 1.0,
+                "delta_nll": 6.501465738876696,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.036104347665248,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650720026,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650952306,
+                "action": "R"
+              },
+              {
+                "delta": 1.2961109799700763,
+                "delta_coord": 1.0,
+                "delta_nll": 1.9870365999002542,
+                "action": "R"
+              },
+              {
+                "delta": 1.9953133978350386,
+                "delta_coord": 1.0,
+                "delta_nll": 4.317711326116795,
+                "action": "R"
+              },
+              {
+                "delta": 0.03914502629976879,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1304834209992293,
+                "action": "R"
+              },
+              {
+                "delta": 0.03914502629976879,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1304834209992293,
+                "action": "R"
+              },
+              {
+                "delta": 0.03914502629976879,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1304834209992293,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      },
+      "scenario1_aliased": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.3904485178025707,
+                "delta_coord": 1.0,
+                "delta_nll": 8.968161726008569,
+                "action": "L"
+              },
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 2.359516899664187,
+                "delta_coord": 1.0,
+                "delta_nll": 5.531722998880621,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 0.13549039391331907,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4516346463777302,
+                "action": "U"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.27237547564553033,
+                0.0,
+                0.27237547564553033,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 2.750641291410175,
+                "delta_coord": 1.0,
+                "delta_nll": 6.835470971367251,
+                "action": "L"
+              },
+              {
+                "delta": 2.359516899664187,
+                "delta_coord": 1.0,
+                "delta_nll": 5.531722998880621,
+                "action": "R"
+              },
+              {
+                "delta": 0.054948693296249046,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1831623109874968,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095182095065,
+                "action": "D"
+              },
+              {
+                "delta": 1.6089640221517998,
+                "delta_coord": 1.0,
+                "delta_nll": 3.0298800738393323,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.455739926648736,
+                "action": "L"
+              },
+              {
+                "delta": 1.658334564228348,
+                "delta_coord": 1.0,
+                "delta_nll": 3.194448547427826,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.117878385528176,
+                "action": "D"
+              },
+              {
+                "delta": 0.001036375487999188,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0034545849599972923,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 2.500980970383784,
+                "delta_coord": 1.0,
+                "delta_nll": 6.00326990127928,
+                "action": "R"
+              },
+              {
+                "delta": 1.8754997260680473,
+                "delta_coord": 1.0,
+                "delta_nll": 3.918332420226824,
+                "action": "R"
+              },
+              {
+                "delta": 2.9987684593625943,
+                "delta_coord": 1.0,
+                "delta_nll": 7.662561531208648,
+                "action": "R"
+              },
+              {
+                "delta": 0.011831714474090484,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03943904824696828,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.863780788610446,
+                "action": "R"
+              },
+              {
+                "delta": 6.093385801794795e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 0.00020311286005982647,
+                "action": "R"
+              },
+              {
+                "delta": 0.005400384313192694,
+                "delta_coord": 0.0,
+                "delta_nll": 0.018001281043975643,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 1.3618773782276516,
+            "num_trajectories": 6,
+            "total_steps": 25,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ],
+              [
+                0.209189532089753,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "U"
+              },
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 2.750641291410175,
+                "delta_coord": 1.0,
+                "delta_nll": 6.835470971367251,
+                "action": "L"
+              },
+              {
+                "delta": 0.12854088209755665,
+                "delta_coord": 0.0,
+                "delta_nll": 0.42846960699185543,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095182095065,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.174000666676697,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095269241437,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.900412568149408,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095269241437,
+                "action": "D"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.2986914346718743,
+            "num_trajectories": 6,
+            "total_steps": 25,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.27237547564553033
+              ],
+              [
+                0.27237547564553033,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.209189532089753,
+                0.4815650077352833,
+                0.7539404833808137,
+                1.026315959026344,
+                1.2986914346718743
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ],
+              [
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 3.0849535018442973,
+                "delta_coord": 1.0,
+                "delta_nll": 7.949845006147657,
+                "action": "R"
+              },
+              {
+                "delta": 2.500980970383784,
+                "delta_coord": 1.0,
+                "delta_nll": 6.00326990127928,
+                "action": "R"
+              },
+              {
+                "delta": 1.8754997260680473,
+                "delta_coord": 1.0,
+                "delta_nll": 3.918332420226824,
+                "action": "R"
+              },
+              {
+                "delta": 2.9987684593625943,
+                "delta_coord": 1.0,
+                "delta_nll": 7.662561531208648,
+                "action": "R"
+              },
+              {
+                "delta": 0.011831714474090484,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03943904824696828,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.325719850135131,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      },
+      "scenario2_oov": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.3904485178025707,
+                "delta_coord": 1.0,
+                "delta_nll": 8.968161726008569,
+                "action": "L"
+              },
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.505751896667006,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.817126426936591,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.795497256572135,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809126790419,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.27237547564553033,
+                0.0,
+                0.0,
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.795497256572135,
+                "action": "R"
+              },
+              {
+                "delta": 2.509081213158866,
+                "delta_coord": 1.0,
+                "delta_nll": 6.030270710529551,
+                "action": "D"
+              },
+              {
+                "delta": 2.6640370822262467,
+                "delta_coord": 1.0,
+                "delta_nll": 6.546790274087488,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809126790419,
+                "action": "R"
+              },
+              {
+                "delta": 0.18128922451979648,
+                "delta_coord": 0.0,
+                "delta_nll": 0.6042974150659882,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 1.3618773782276516,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.795497256572135,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809126790419,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.27237547564553033,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.27237547564553033
+              ],
+              [
+                0.0,
+                0.27237547564553033,
+                0.0,
+                0.27237547564553033,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.138713229193984,
+                "delta_coord": 1.0,
+                "delta_nll": 4.795710763979947,
+                "action": "D"
+              },
+              {
+                "delta": 2.750641291410175,
+                "delta_coord": 1.0,
+                "delta_nll": 6.835470971367251,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.505751896667006,
+                "action": "R"
+              },
+              {
+                "delta": 0.054948693296249046,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1831623109874968,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095182095065,
+                "action": "D"
+              },
+              {
+                "delta": 1.6089640221517998,
+                "delta_coord": 1.0,
+                "delta_nll": 3.0298800738393323,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.455739926648736,
+                "action": "L"
+              },
+              {
+                "delta": 1.658334564228348,
+                "delta_coord": 1.0,
+                "delta_nll": 3.194448547427826,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.117878385528176,
+                "action": "D"
+              },
+              {
+                "delta": 0.001036375487999188,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0034545849599972923,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.817126426936591,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ],
+              [
+                0.27237547564553033,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.795497256572135,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809126790419,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.111679238222365,
+                "action": "R"
+              },
+              {
+                "delta": 1.099804759802761,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3326825326758693,
+                "action": "R"
+              },
+              {
+                "delta": 2.536154609208957,
+                "delta_coord": 1.0,
+                "delta_nll": 6.120515364029855,
+                "action": "R"
+              },
+              {
+                "delta": 0.1964211790662234,
+                "delta_coord": 0.0,
+                "delta_nll": 0.6547372635540779,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650425083,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095829,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 1.3618773782276516,
+            "num_trajectories": 6,
+            "total_steps": 25,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.27237547564553033,
+                0.0,
+                0.27237547564553033,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.0,
+                0.27237547564553033,
+                0.5447509512910607
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.795497256572135,
+                "action": "R"
+              },
+              {
+                "delta": 3.0967649695243074,
+                "delta_coord": 1.0,
+                "delta_nll": 7.989216565081024,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.45262988767195,
+                "action": "D"
+              },
+              {
+                "delta": 0.009602094566936467,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03200698188978822,
+                "action": "L"
+              },
+              {
+                "delta": 0.12854088209755665,
+                "delta_coord": 0.0,
+                "delta_nll": 0.42846960699185543,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095182095065,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.174000666676697,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095269241437,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.900412568149408,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095269241437,
+                "action": "D"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 1.3618773782276516,
+            "num_trajectories": 6,
+            "total_steps": 25,
+            "tau_detect": 1.3618773782276516,
+            "k_ref": 3.42762452435447,
+            "cusum_histories": [
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ],
+              [
+                0.27237547564553033,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                1.0895019025821213,
+                1.3618773782276516
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607,
+                0.817126426936591,
+                0.0,
+                0.27237547564553033
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.27237547564553033,
+                0.5447509512910607
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.795497256572135,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809126790419,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.111679238222365,
+                "action": "R"
+              },
+              {
+                "delta": 1.099804759802761,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3326825326758693,
+                "action": "R"
+              },
+              {
+                "delta": 2.536154609208957,
+                "delta_coord": 1.0,
+                "delta_nll": 6.120515364029855,
+                "action": "R"
+              },
+              {
+                "delta": 0.1964211790662234,
+                "delta_coord": 0.0,
+                "delta_nll": 0.6547372635540779,
+                "action": "R"
+              },
+              {
+                "delta": 0.077306149791527,
+                "delta_coord": 0.0,
+                "delta_nll": 0.2576871659717566,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seed_123": {
+    "seed": 123,
+    "calibration": {
+      "num_calibration_trajectories": 600,
+      "mean_residual": 3.2316012240301455,
+      "std_residual": 1.1227577090290803,
+      "k_ref": 3.7929800785446854,
+      "tau_detect": 0.5,
+      "quantile_target": 0.999,
+      "max_calibration_cusum": 0.0
+    },
+    "negative_controls": {
+      "inertia": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.0,
+        "tau_detect": 0.5,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      },
+      "specificity": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.0,
+        "tau_detect": 0.5,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "DISCREPANT_SYNTHETIC_99"
+      },
+      "irrelevant_evidence": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.0,
+        "tau_detect": 0.5,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      },
+      "starvation": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.0,
+        "tau_detect": 0.5,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      }
+    },
+    "detection_diagnostics": {
+      "baseline_stationary": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 0.2328627022767163,
+                "delta_coord": 0.0,
+                "delta_nll": 0.7762090075890542,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.013099965168666945,
+                "delta_coord": 0.0,
+                "delta_nll": 0.04366655056222314,
+                "action": "R"
+              },
+              {
+                "delta": 0.009960028259574849,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03320009419858282,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.591185450574917,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.40203964853386,
+                "action": "D"
+              },
+              {
+                "delta": 2.976187769221137e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 9.920625897403789e-05,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.113598990053276,
+                "action": "U"
+              },
+              {
+                "delta": 3.139029651966845,
+                "delta_coord": 1.0,
+                "delta_nll": 8.130098839889481,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.013099965168666945,
+                "delta_coord": 0.0,
+                "delta_nll": 0.04366655056222314,
+                "action": "R"
+              },
+              {
+                "delta": 0.009960028259574849,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03320009419858282,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.591185450574917,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118088790162975,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809404953133,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.12257835115690077,
+                "delta_coord": 0.0,
+                "delta_nll": 0.40859450385633583,
+                "action": "L"
+              },
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.40203964853386,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.113598990053276,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.937442870845299,
+                "action": "R"
+              },
+              {
+                "delta": 3.252680652881759,
+                "delta_coord": 1.0,
+                "delta_nll": 8.508935509605863,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.117995680172704,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.190560278079268,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.013099965168666945,
+                "delta_coord": 0.0,
+                "delta_nll": 0.04366655056222314,
+                "action": "R"
+              },
+              {
+                "delta": 0.009960028259574849,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03320009419858282,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.591185450574917,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118088790162975,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809404953133,
+                "action": "R"
+              },
+              {
+                "delta": 3.252680652881759,
+                "delta_coord": 1.0,
+                "delta_nll": 8.508935509605863,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.117995680172704,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.190560278079268,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.190560278079268,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.190560278079268,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 8,
+            "total_steps": 25,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 0.2328627022767163,
+                "delta_coord": 0.0,
+                "delta_nll": 0.7762090075890542,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "D"
+              },
+              {
+                "delta": 3.6339087562149414e-07,
+                "delta_coord": 0.0,
+                "delta_nll": 1.2113029187383137e-06,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565065006,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.116578934395044,
+                "action": "L"
+              },
+              {
+                "delta": 0.0019300601428678254,
+                "delta_coord": 0.0,
+                "delta_nll": 0.006433533809559417,
+                "action": "U"
+              },
+              {
+                "delta": 8.311210970979946e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0002770403656993315,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650805834,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.013099965168666945,
+                "delta_coord": 0.0,
+                "delta_nll": 0.04366655056222314,
+                "action": "R"
+              },
+              {
+                "delta": 0.009960028259574849,
+                "delta_coord": 0.0,
+                "delta_nll": 0.03320009419858282,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.591185450574917,
+                "action": "R"
+              },
+              {
+                "delta": 3.252680652881759,
+                "delta_coord": 1.0,
+                "delta_nll": 8.508935509605863,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.117995680172704,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.190560278079268,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.049128466918468,
+                "action": "R"
+              },
+              {
+                "delta": -2.999999851751612e-08,
+                "delta_coord": 0.0,
+                "delta_nll": -9.999999505838704e-08,
+                "action": "R"
+              },
+              {
+                "delta": 3.6339087562149414e-07,
+                "delta_coord": 0.0,
+                "delta_nll": 1.2113029187383137e-06,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      },
+      "scenario1_aliased": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 0.2328627022767163,
+                "delta_coord": 0.0,
+                "delta_nll": 0.7762090075890542,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.40203964853386,
+                "action": "D"
+              },
+              {
+                "delta": 2.976187769221137e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 9.920625897403789e-05,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.113598990053276,
+                "action": "U"
+              },
+              {
+                "delta": 1.275148528654901,
+                "delta_coord": 1.0,
+                "delta_nll": 1.9171617621830033,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.12257835115690077,
+                "delta_coord": 0.0,
+                "delta_nll": 0.40859450385633583,
+                "action": "L"
+              },
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.40203964853386,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.113598990053276,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.3977231508756276,
+                "delta_coord": 1.0,
+                "delta_nll": 8.992410502918759,
+                "action": "R"
+              },
+              {
+                "delta": 0.06964611292174469,
+                "delta_coord": 0.0,
+                "delta_nll": 0.23215370973914892,
+                "action": "R"
+              },
+              {
+                "delta": 1.7457934067540324,
+                "delta_coord": 1.0,
+                "delta_nll": 3.485978022513441,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.3977231508756276,
+                "delta_coord": 1.0,
+                "delta_nll": 8.992410502918759,
+                "action": "R"
+              },
+              {
+                "delta": 0.06964611292174469,
+                "delta_coord": 0.0,
+                "delta_nll": 0.23215370973914892,
+                "action": "R"
+              },
+              {
+                "delta": 1.7457934067540324,
+                "delta_coord": 1.0,
+                "delta_nll": 3.485978022513441,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 8,
+            "total_steps": 25,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 0.2328627022767163,
+                "delta_coord": 0.0,
+                "delta_nll": 0.7762090075890542,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095646818748,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.116578934395044,
+                "action": "L"
+              },
+              {
+                "delta": 0.0019300601428678254,
+                "delta_coord": 0.0,
+                "delta_nll": 0.006433533809559417,
+                "action": "U"
+              },
+              {
+                "delta": 8.311210970979946e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0002770403656993315,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650805834,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 1.6489370393877534,
+                "delta_coord": 1.0,
+                "delta_nll": 3.163123464625844,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.3977231508756276,
+                "delta_coord": 1.0,
+                "delta_nll": 8.992410502918759,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118073869764707,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095249286263,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650941235,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095566582518,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      },
+      "scenario2_oov": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 0.2328627022767163,
+                "delta_coord": 0.0,
+                "delta_nll": 0.7762090075890542,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.227263095901382,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.40203964853386,
+                "action": "D"
+              },
+              {
+                "delta": 2.976187769221137e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 9.920625897403789e-05,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.113598990053276,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.1180956509458,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 5,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.227263095901382,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.12257835115690077,
+                "delta_coord": 0.0,
+                "delta_nll": 0.40859450385633583,
+                "action": "L"
+              },
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.40203964853386,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.113598990053276,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.068406171074184,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.498450531916948,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650907385,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.227263095901382,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 9.887039615145925e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0003295679871715308,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.047942702123734,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565039358,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 8,
+            "total_steps": 25,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.03413188520858978,
+                "delta_coord": 0.0,
+                "delta_nll": 0.11377295069529925,
+                "action": "U"
+              },
+              {
+                "delta": 1.662352329596804,
+                "delta_coord": 1.0,
+                "delta_nll": 3.207841098656013,
+                "action": "D"
+              },
+              {
+                "delta": 0.2328627022767163,
+                "delta_coord": 0.0,
+                "delta_nll": 0.7762090075890542,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.498450531916948,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118082805035105,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.116578934395044,
+                "action": "L"
+              },
+              {
+                "delta": 0.0019300601428678254,
+                "delta_coord": 0.0,
+                "delta_nll": 0.006433533809559417,
+                "action": "U"
+              },
+              {
+                "delta": 8.311210970979946e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0002770403656993315,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095650805834,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 0.5,
+            "k_ref": 3.7929800785446854,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 14.227263095901382,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 9.887039615145925e-05,
+                "delta_coord": 0.0,
+                "delta_nll": 0.0003295679871715308,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.047942702123734,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565039358,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seed_456": {
+    "seed": 456,
+    "calibration": {
+      "num_calibration_trajectories": 600,
+      "mean_residual": 2.581735178710652,
+      "std_residual": 1.3170864093074843,
+      "k_ref": 3.2402783833643944,
+      "tau_detect": 2.2986080831780287,
+      "quantile_target": 0.999,
+      "max_calibration_cusum": 2.2986080831780287
+    },
+    "negative_controls": {
+      "inertia": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.45972161663560573,
+        "tau_detect": 2.2986080831780287,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      },
+      "specificity": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.45972161663560573,
+        "tau_detect": 2.2986080831780287,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "DISCREPANT_SYNTHETIC_99"
+      },
+      "irrelevant_evidence": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.45972161663560573,
+        "tau_detect": 2.2986080831780287,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      },
+      "starvation": {
+        "anomaly_detected": false,
+        "detection_step": null,
+        "max_cusum": 0.45972161663560573,
+        "tau_detect": 2.2986080831780287,
+        "param_cost": 0,
+        "theory_modified": false,
+        "passed": true,
+        "protocol_note": "STANDARD"
+      }
+    },
+    "detection_diagnostics": {
+      "baseline_stationary": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.9194432332712115,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.3384985942973757,
+                "delta_coord": 1.0,
+                "delta_nll": 5.461661980991252,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.456957227771632,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.709127099451102,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 5,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 2.3384985942973757,
+                "delta_coord": 1.0,
+                "delta_nll": 5.461661980991252,
+                "action": "R"
+              },
+              {
+                "delta": 0.023194770365999987,
+                "delta_coord": 0.0,
+                "delta_nll": 0.07731590121999994,
+                "action": "D"
+              },
+              {
+                "delta": 1.511427793411602,
+                "delta_coord": 1.0,
+                "delta_nll": 2.704759311372007,
+                "action": "D"
+              },
+              {
+                "delta": 2.6593357600375542,
+                "delta_coord": 1.0,
+                "delta_nll": 6.53111920012518,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.9194432332712115,
+            "num_trajectories": 2,
+            "total_steps": 5,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.3384985942973757,
+                "delta_coord": 1.0,
+                "delta_nll": 5.461661980991252,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.456957227771632,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.709127099451102,
+                "action": "R"
+              },
+              {
+                "delta": 2.1838975830307166,
+                "delta_coord": 1.0,
+                "delta_nll": 4.946325276769055,
+                "action": "R"
+              },
+              {
+                "delta": 2.0272815199495393,
+                "delta_coord": 1.0,
+                "delta_nll": 4.4242717331651304,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.45972161663560573,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.45972161663560573
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 1.412105416105545,
+                "delta_coord": 1.0,
+                "delta_nll": 2.3736847203518163,
+                "action": "U"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.02695115370643142,
+                "delta_coord": 0.0,
+                "delta_nll": 0.08983717902143805,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809277487225,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.3791648499068172,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                0.6714838391631437
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.3384985942973757,
+                "delta_coord": 1.0,
+                "delta_nll": 5.461661980991252,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.456957227771632,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.709127099451102,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.08228705228747,
+                "action": "R"
+              },
+              {
+                "delta": 2.532597372620721,
+                "delta_coord": 1.0,
+                "delta_nll": 6.108657908735736,
+                "action": "R"
+              },
+              {
+                "delta": 2.1838975830307166,
+                "delta_coord": 1.0,
+                "delta_nll": 4.946325276769055,
+                "action": "R"
+              },
+              {
+                "delta": 2.0272815199495393,
+                "delta_coord": 1.0,
+                "delta_nll": 4.4242717331651304,
+                "action": "R"
+              },
+              {
+                "delta": 1.6251708594854375,
+                "delta_coord": 1.0,
+                "delta_nll": 3.083902864951458,
+                "action": "R"
+              },
+              {
+                "delta": 1.6251708594854375,
+                "delta_coord": 1.0,
+                "delta_nll": 3.083902864951458,
+                "action": "R"
+              },
+              {
+                "delta": 1.6251708594854375,
+                "delta_coord": 1.0,
+                "delta_nll": 3.083902864951458,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.3791648499068172,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.45972161663560573,
+                0.09885384623945015
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                0.10343057994141525,
+                0.0
+              ],
+              [
+                0.0,
+                0.45972161663560573,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.45972161663560573,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 0.05785056599295943,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1928352199765314,
+                "action": "L"
+              },
+              {
+                "delta": 1.4878692352685587,
+                "delta_coord": 1.0,
+                "delta_nll": 2.626230784228529,
+                "action": "D"
+              },
+              {
+                "delta": 2.1838975830307166,
+                "delta_coord": 1.0,
+                "delta_nll": 4.946325276769055,
+                "action": "R"
+              },
+              {
+                "delta": 1.4169876953022005,
+                "delta_coord": 1.0,
+                "delta_nll": 2.389958984340668,
+                "action": "D"
+              },
+              {
+                "delta": 1.5416944620113915,
+                "delta_coord": 1.0,
+                "delta_nll": 2.8056482067046375,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.040329300871676,
+                "action": "L"
+              },
+              {
+                "delta": 2.879410612968239,
+                "delta_coord": 1.0,
+                "delta_nll": 7.264702043227461,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11808005317072,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.34177952257379,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.838886466542423,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                1.838886466542423
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                1.838886466542423
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.3384985942973757,
+                "delta_coord": 1.0,
+                "delta_nll": 5.461661980991252,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 11.456957227771632,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.709127099451102,
+                "action": "R"
+              },
+              {
+                "delta": 2.1838975830307166,
+                "delta_coord": 1.0,
+                "delta_nll": 4.946325276769055,
+                "action": "R"
+              },
+              {
+                "delta": 2.0272815199495393,
+                "delta_coord": 1.0,
+                "delta_nll": 4.4242717331651304,
+                "action": "R"
+              },
+              {
+                "delta": 1.6251708594854375,
+                "delta_coord": 1.0,
+                "delta_nll": 3.083902864951458,
+                "action": "R"
+              },
+              {
+                "delta": 1.6251708594854375,
+                "delta_coord": 1.0,
+                "delta_nll": 3.083902864951458,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11808005317072,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.105909017374447,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11155338762291,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      },
+      "scenario1_aliased": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 5,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 1.511427793411602,
+                "delta_coord": 1.0,
+                "delta_nll": 2.704759311372007,
+                "action": "D"
+              },
+              {
+                "delta": 2.6593357600375542,
+                "delta_coord": 1.0,
+                "delta_nll": 6.53111920012518,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 5,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.8584352566196314,
+                "delta_coord": 1.0,
+                "delta_nll": 3.8614508553987705,
+                "action": "R"
+              },
+              {
+                "delta": 2.9035840278562537,
+                "delta_coord": 1.0,
+                "delta_nll": 7.345280092854179,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.45972161663560573,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.45972161663560573
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 1.412105416105545,
+                "delta_coord": 1.0,
+                "delta_nll": 2.3736847203518163,
+                "action": "U"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.02695115370643142,
+                "delta_coord": 0.0,
+                "delta_nll": 0.08983717902143805,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809277487225,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.8584352566196314,
+                "delta_coord": 1.0,
+                "delta_nll": 3.8614508553987705,
+                "action": "R"
+              },
+              {
+                "delta": 2.9035840278562537,
+                "delta_coord": 1.0,
+                "delta_nll": 7.345280092854179,
+                "action": "R"
+              },
+              {
+                "delta": 3.1340727984031584,
+                "delta_coord": 1.0,
+                "delta_nll": 8.113575994677193,
+                "action": "R"
+              },
+              {
+                "delta": 2.1769498299912,
+                "delta_coord": 1.0,
+                "delta_nll": 4.923166099970665,
+                "action": "R"
+              },
+              {
+                "delta": 0.013846897871971008,
+                "delta_coord": 0.0,
+                "delta_nll": 0.04615632623990335,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.3791648499068172,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.45972161663560573,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                0.3169062135741054
+              ],
+              [
+                0.0,
+                0.0,
+                0.45972161663560573,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 0.05785056599295943,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1928352199765314,
+                "action": "L"
+              },
+              {
+                "delta": 1.4878692352685587,
+                "delta_coord": 1.0,
+                "delta_nll": 2.626230784228529,
+                "action": "D"
+              },
+              {
+                "delta": 1.8584352566196314,
+                "delta_coord": 1.0,
+                "delta_nll": 3.8614508553987705,
+                "action": "R"
+              },
+              {
+                "delta": 3.2220682374393848,
+                "delta_coord": 1.0,
+                "delta_nll": 8.40689412479795,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.01966333398457,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118082156879392,
+                "action": "L"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.88256832006668,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11361229504421,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11665832151036,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": true,
+            "detection_step": 4,
+            "max_cusum": 2.2986080831780287,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.28789960041944873,
+                0.7476212170550545,
+                1.2073428336906602
+              ],
+              [
+                0.45972161663560573,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                1.838886466542423,
+                2.2986080831780287
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.1192886866594376,
+                "delta_coord": 1.0,
+                "delta_nll": 1.3976289555314587,
+                "action": "R"
+              },
+              {
+                "delta": 1.8584352566196314,
+                "delta_coord": 1.0,
+                "delta_nll": 3.8614508553987705,
+                "action": "R"
+              },
+              {
+                "delta": 2.9035840278562537,
+                "delta_coord": 1.0,
+                "delta_nll": 7.345280092854179,
+                "action": "R"
+              },
+              {
+                "delta": 3.1340727984031584,
+                "delta_coord": 1.0,
+                "delta_nll": 8.113575994677193,
+                "action": "R"
+              },
+              {
+                "delta": 2.1769498299912,
+                "delta_coord": 1.0,
+                "delta_nll": 4.923166099970665,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11361229504421,
+                "action": "R"
+              },
+              {
+                "delta": 3.0684563671482374,
+                "delta_coord": 1.0,
+                "delta_nll": 7.894854557160792,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118094588127015,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      },
+      "scenario2_oov": {
+        "N_3": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.9194432332712115,
+            "num_trajectories": 1,
+            "total_steps": 3,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.48970161573349,
+                "delta_coord": 1.0,
+                "delta_nll": 5.965672052444967,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095599479034,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_5": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.0,
+            "num_trajectories": 2,
+            "total_steps": 5,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 2.48970161573349,
+                "delta_coord": 1.0,
+                "delta_nll": 5.965672052444967,
+                "action": "R"
+              },
+              {
+                "delta": 0.0074515723421191464,
+                "delta_coord": 0.0,
+                "delta_nll": 0.024838574473730484,
+                "action": "D"
+              },
+              {
+                "delta": 1.511427793411602,
+                "delta_coord": 1.0,
+                "delta_nll": 2.704759311372007,
+                "action": "D"
+              },
+              {
+                "delta": 2.6593357600375542,
+                "delta_coord": 1.0,
+                "delta_nll": 6.53111920012518,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.9194432332712115,
+            "num_trajectories": 2,
+            "total_steps": 5,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ],
+              [
+                0.3246871050266247,
+                0.7844087216622304
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.48970161573349,
+                "delta_coord": 1.0,
+                "delta_nll": 5.965672052444967,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095599479034,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.564965488391019,
+                "delta_coord": 1.0,
+                "delta_nll": 9.549884961303395,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.103829399906335,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_10": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 0.45972161663560573,
+            "num_trajectories": 3,
+            "total_steps": 10,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.45972161663560573
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 1.412105416105545,
+                "delta_coord": 1.0,
+                "delta_nll": 2.3736847203518163,
+                "action": "U"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 1.0484474846238565,
+                "delta_coord": 1.0,
+                "delta_nll": 1.161491615412855,
+                "action": "L"
+              },
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.034676618965157106,
+                "delta_coord": 0.0,
+                "delta_nll": 0.115588729883857,
+                "action": "U"
+              },
+              {
+                "delta": 0.02695115370643142,
+                "delta_coord": 0.0,
+                "delta_nll": 0.08983717902143805,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809277487225,
+                "action": "L"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.838886466542423,
+            "num_trajectories": 2,
+            "total_steps": 10,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                1.838886466542423
+              ],
+              [
+                0.3246871050266247,
+                0.7844087216622304,
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.48970161573349,
+                "delta_coord": 1.0,
+                "delta_nll": 5.965672052444967,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095599479034,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.564965488391019,
+                "delta_coord": 1.0,
+                "delta_nll": 9.549884961303395,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.103829399906335,
+                "action": "R"
+              },
+              {
+                "delta": 2.300420346304378,
+                "delta_coord": 1.0,
+                "delta_nll": 5.33473448768126,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.529206054140383,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.108704131915125,
+                "action": "R"
+              }
+            ]
+          }
+        },
+        "N_25": {
+          "exploration_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.3791648499068172,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.3246871050266247,
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3642186686015538,
+                0.0
+              ],
+              [
+                0.0,
+                0.45972161663560573,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ],
+              [
+                0.0,
+                0.0,
+                0.45972161663560573,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 0.13689446908659564,
+                "delta_coord": 0.0,
+                "delta_nll": 0.4563148969553187,
+                "action": "D"
+              },
+              {
+                "delta": 0.05785056599295943,
+                "delta_coord": 0.0,
+                "delta_nll": 0.1928352199765314,
+                "action": "L"
+              },
+              {
+                "delta": 1.4878692352685587,
+                "delta_coord": 1.0,
+                "delta_nll": 2.626230784228529,
+                "action": "D"
+              },
+              {
+                "delta": 3.564965488391019,
+                "delta_coord": 1.0,
+                "delta_nll": 9.549884961303395,
+                "action": "R"
+              },
+              {
+                "delta": 1.5416944620113915,
+                "delta_coord": 1.0,
+                "delta_nll": 2.8056482067046375,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 13.747132778169473,
+                "action": "D"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.249963778092127,
+                "action": "L"
+              },
+              {
+                "delta": 0.013313697532214602,
+                "delta_coord": 0.0,
+                "delta_nll": 0.044378991774048665,
+                "action": "U"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.1180956507836,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 15.88256832006668,
+                "action": "U"
+              }
+            ]
+          },
+          "targeted_stream": {
+            "anomaly_detected": false,
+            "detection_step": null,
+            "max_cusum": 1.838886466542423,
+            "num_trajectories": 7,
+            "total_steps": 25,
+            "tau_detect": 2.2986080831780287,
+            "k_ref": 3.2402783833643944,
+            "cusum_histories": [
+              [
+                0.0,
+                0.45972161663560573,
+                0.9194432332712115
+              ],
+              [
+                0.3246871050266247,
+                0.7844087216622304,
+                0.0,
+                0.45972161663560573
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                1.838886466542423
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                1.838886466542423
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172,
+                0.0,
+                0.0
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115,
+                1.3791648499068172
+              ],
+              [
+                0.45972161663560573,
+                0.9194432332712115
+              ]
+            ],
+            "step_residuals": [
+              {
+                "delta": 2.48970161573349,
+                "delta_coord": 1.0,
+                "delta_nll": 5.965672052444967,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095599479034,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              },
+              {
+                "delta": 3.564965488391019,
+                "delta_coord": 1.0,
+                "delta_nll": 9.549884961303395,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 10.103829399906335,
+                "action": "R"
+              },
+              {
+                "delta": 2.300420346304378,
+                "delta_coord": 1.0,
+                "delta_nll": 5.33473448768126,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 12.529206054140383,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.1180956507836,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.118095576979872,
+                "action": "R"
+              },
+              {
+                "delta": 3.7,
+                "delta_coord": 1.0,
+                "delta_nll": 16.11809565095832,
+                "action": "R"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4849 @@
+{
+  "timestamp": "2026-09-10T19:06:39.607626",
+  "protocol_version": "1.0",
+  "verdict": "PARTIALLY RECOVERED",
+  "failure_classifications": [
+    "R1",
+    "R3",
+    "R4",
+    "R2"
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "frozen_checkpoints_verified": true,
+  "frozen_checkpoints_count": 6,
+  "recovery_checkpoints": [
+    {
+      "filename": "exp_a_baseline_seed123.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_a_baseline_seed123.pt",
+      "sha256": "d4ed632877cc37d88ac4ea74fa24b84159382a9bcaff094daa87cc4509ef4f6b",
+      "size_bytes": 3495217
+    },
+    {
+      "filename": "exp_a_baseline_seed42.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_a_baseline_seed42.pt",
+      "sha256": "44d72d119da1629c77fc3fdeec1438b1df6babd8167d7b9c08b357172f072bb4",
+      "size_bytes": 3494899
+    },
+    {
+      "filename": "exp_a_baseline_seed456.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_a_baseline_seed456.pt",
+      "sha256": "c4e51681664c20f54355476a8c0c1ca66c61a010c4640e689e6228ec3a5e2515",
+      "size_bytes": 3495217
+    },
+    {
+      "filename": "exp_b_compute100_seed123.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_b_compute100_seed123.pt",
+      "sha256": "f366a90e9af2cb24594e7657f586b5520052a89218fb514bf6b95a374b225743",
+      "size_bytes": 3503469
+    },
+    {
+      "filename": "exp_b_compute100_seed42.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_b_compute100_seed42.pt",
+      "sha256": "630b1e95b311b86dacd851aa49f107971dc518df8f51a85c45be8688d955f119",
+      "size_bytes": 3503215
+    },
+    {
+      "filename": "exp_b_compute100_seed456.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_b_compute100_seed456.pt",
+      "sha256": "a1e7be47ea718bb742cbc8b341a550ae21a0bef4148fa3351486a7cfef31ea1c",
+      "size_bytes": 3503469
+    },
+    {
+      "filename": "exp_c_dataset10k_seed123.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_c_dataset10k_seed123.pt",
+      "sha256": "bec41ef27c373fe9733f825f4b3963f0bb0b271f05b48ebd743d501441cf8bb3",
+      "size_bytes": 3503469
+    },
+    {
+      "filename": "exp_c_dataset10k_seed42.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_c_dataset10k_seed42.pt",
+      "sha256": "606536a08a47d9b05c47f80cfb8a456e7cb2fbd9a2f4f1e6dd77d2fe48f18544",
+      "size_bytes": 3503215
+    },
+    {
+      "filename": "exp_c_dataset10k_seed456.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_c_dataset10k_seed456.pt",
+      "sha256": "05ab9be203979858a0cf9d2f4e4d4115341d068fd649245c03b4275cf1c6c2ee",
+      "size_bytes": 3503469
+    },
+    {
+      "filename": "exp_e2_scale050_seed123.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e2_scale050_seed123.pt",
+      "sha256": "fcb3af331946b155baafa7af26fc3ea63f5ec57a98e8ef452cf2bc798fa3a230",
+      "size_bytes": 3503215
+    },
+    {
+      "filename": "exp_e2_scale050_seed42.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e2_scale050_seed42.pt",
+      "sha256": "1a442e28fb467e1cb34c1d2b8b7f55121af310b512e2f94cc230fc0471f1fc34",
+      "size_bytes": 3502961
+    },
+    {
+      "filename": "exp_e2_scale050_seed456.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e2_scale050_seed456.pt",
+      "sha256": "6159aeb5f20ad917e6f82e5e063fc9e866397a7195d8efa058c43b2e43cd8242",
+      "size_bytes": 3503215
+    },
+    {
+      "filename": "exp_e3_scale100_seed123.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e3_scale100_seed123.pt",
+      "sha256": "d0db4964af7b0c7f54f5e21156e9e51d6ffcd037ecfe04dc8420fd5bb4f921c9",
+      "size_bytes": 3503215
+    },
+    {
+      "filename": "exp_e3_scale100_seed42.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e3_scale100_seed42.pt",
+      "sha256": "6365418a1519996a093d1f3dcca2789b105003ecfe09671b4fad9750741d8d79",
+      "size_bytes": 3502961
+    },
+    {
+      "filename": "exp_e3_scale100_seed456.pt",
+      "path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e3_scale100_seed456.pt",
+      "sha256": "cf2b4d2b4d420b5e77e407ff7e2b34095ae950246b1fb635c85b170371258bcc",
+      "size_bytes": 3503215
+    }
+  ],
+  "conditions_evaluated": [
+    "exp_a_baseline",
+    "exp_b_compute100",
+    "exp_e2_scale050",
+    "exp_e3_scale100",
+    "exp_c_dataset10k"
+  ],
+  "condition_summaries": {
+    "exp_a_baseline": {
+      "exp_id": "exp_a_baseline",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "config": {
+        "num_train": 3000,
+        "epochs": 35,
+        "policy_lr_scale": 0.25,
+        "batch_size": 128,
+        "lambda_rec": 1.0,
+        "lambda_vq": 1.0,
+        "lambda_grounding": 0.1,
+        "lambda_mdl": 0.95
+      },
+      "train_time_sec": {
+        "mean": 77.31319689750671,
+        "std": 10.75897180660075,
+        "raw": [
+          92.4577796459198,
+          71.01150441169739,
+          68.47030663490295
+        ]
+      },
+      "final_loss": {
+        "mean": 12.640331897470686,
+        "std": 3.207492509747124,
+        "raw": [
+          13.401166955629984,
+          16.13262140750885,
+          8.387207329273224
+        ]
+      },
+      "vae_reconstruction": {
+        "mean": 0.9966666666666667,
+        "std": 0.004714045207910321,
+        "raw": [
+          1.0,
+          0.99,
+          1.0
+        ]
+      },
+      "otib": {
+        "id_transf": {
+          "mean": 0.05333333333333334,
+          "std": 0.024944382578492942,
+          "raw": [
+            0.08,
+            0.02,
+            0.06
+          ]
+        },
+        "id_self_ex": {
+          "mean": 0.14,
+          "std": 0.10708252269472675,
+          "raw": [
+            0.12,
+            0.02,
+            0.28
+          ]
+        },
+        "comp_transf": {
+          "mean": 0.016666666666666666,
+          "std": 0.004714045207910317,
+          "raw": [
+            0.02,
+            0.02,
+            0.01
+          ]
+        },
+        "comp_self_ex": {
+          "mean": 0.056666666666666664,
+          "std": 0.04642796092394706,
+          "raw": [
+            0.01,
+            0.04,
+            0.12
+          ]
+        },
+        "length_transf": {
+          "mean": 0.09666666666666668,
+          "std": 0.05792715732327589,
+          "raw": [
+            0.11,
+            0.16,
+            0.02
+          ]
+        },
+        "length_self_ex": {
+          "mean": 0.16,
+          "std": 0.01414213562373095,
+          "raw": [
+            0.15,
+            0.18,
+            0.15
+          ]
+        },
+        "id_transf_tts": {
+          "mean": 0.05333333333333332,
+          "std": 0.04714045207910317,
+          "raw": [
+            0.12,
+            0.02,
+            0.02
+          ]
+        },
+        "id_self_ex_tts": {
+          "mean": 0.2333333333333333,
+          "std": 0.19955506062794356,
+          "raw": [
+            0.18,
+            0.02,
+            0.5
+          ]
+        },
+        "comp_transf_tts": {
+          "mean": 0.013333333333333334,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.0,
+            0.02,
+            0.02
+          ]
+        },
+        "comp_self_ex_tts": {
+          "mean": 0.09333333333333332,
+          "std": 0.10370899457402696,
+          "raw": [
+            0.02,
+            0.02,
+            0.24
+          ]
+        },
+        "length_transf_tts": {
+          "mean": 0.08,
+          "std": 0.0282842712474619,
+          "raw": [
+            0.1,
+            0.1,
+            0.04
+          ]
+        },
+        "length_self_ex_tts": {
+          "mean": 0.19999999999999998,
+          "std": 0.0282842712474619,
+          "raw": [
+            0.18,
+            0.18,
+            0.24
+          ]
+        }
+      },
+      "physics": {
+        "action_primitiveness": {
+          "mean": 0.08148148148148147,
+          "std": 0.04376408258554249,
+          "raw": [
+            0.03888888888888889,
+            0.06388888888888888,
+            0.14166666666666666
+          ]
+        },
+        "codebook_entropy": {
+          "mean": 0.8037697501576647,
+          "std": 0.7715961124787365,
+          "raw": [
+            -0.0,
+            0.5665095065529053,
+            1.8447997439200887
+          ]
+        },
+        "static_acc_overall": {
+          "mean": 0.07129629629629629,
+          "std": 0.029946225238511533,
+          "raw": [
+            0.03888888888888889,
+            0.06388888888888888,
+            0.1111111111111111
+          ]
+        },
+        "static_acc_interior": {
+          "mean": 0.053385416666666664,
+          "std": 0.025581878521339193,
+          "raw": [
+            0.0234375,
+            0.05078125,
+            0.0859375
+          ]
+        },
+        "static_acc_boundary": {
+          "mean": 0.11538461538461538,
+          "std": 0.041543209605178585,
+          "raw": [
+            0.07692307692307693,
+            0.09615384615384616,
+            0.17307692307692307
+          ]
+        }
+      },
+      "rollouts": {
+        "tf_acc_h1": {
+          "mean": 0.08,
+          "std": 0.04320493798938574,
+          "raw": [
+            0.06,
+            0.04,
+            0.14
+          ]
+        },
+        "tf_acc_h3": {
+          "mean": 0.05333333333333334,
+          "std": 0.041096093353126514,
+          "raw": [
+            0.0,
+            0.1,
+            0.06
+          ]
+        },
+        "tf_acc_h5": {
+          "mean": 0.12,
+          "std": 0.04320493798938574,
+          "raw": [
+            0.06,
+            0.14,
+            0.16
+          ]
+        },
+        "ol_acc_h1": {
+          "mean": 0.08,
+          "std": 0.04320493798938574,
+          "raw": [
+            0.06,
+            0.04,
+            0.14
+          ]
+        },
+        "ol_acc_h3": {
+          "mean": 0.08666666666666667,
+          "std": 0.024944382578492942,
+          "raw": [
+            0.12,
+            0.06,
+            0.08
+          ]
+        },
+        "ol_acc_h5": {
+          "mean": 0.013333333333333334,
+          "std": 0.018856180831641266,
+          "raw": [
+            0.04,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gates": {
+        "Gate_A_representation": true,
+        "Gate_B_discrete_specialization": false,
+        "Gate_C_otib_functionality": false,
+        "Gate_D_transition_sanity": false,
+        "Gate_F_no_identity_collapse": false
+      },
+      "per_seed_eval": [
+        {
+          "exp_name": "exp_a_baseline",
+          "seed": 42,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_a_baseline_seed42.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 35,
+            "policy_lr_scale": 0.25,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 92.4577796459198,
+          "final_loss": 13.401166955629984,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.12,
+            "id_transf": 0.08,
+            "id_self_ex_tts": 0.18,
+            "id_transf_tts": 0.12,
+            "comp_self_ex": 0.01,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.02,
+            "comp_transf_tts": 0.0,
+            "length_self_ex": 0.15,
+            "length_transf": 0.11,
+            "length_self_ex_tts": 0.18,
+            "length_transf_tts": 0.1
+          },
+          "physics": {
+            "action_primitiveness": 0.03888888888888889,
+            "code_primitive_alignment": [
+              [
+                7,
+                3,
+                0,
+                4
+              ],
+              [
+                7,
+                3,
+                0,
+                4
+              ],
+              [
+                7,
+                3,
+                0,
+                4
+              ],
+              [
+                7,
+                3,
+                0,
+                4
+              ],
+              [
+                7,
+                3,
+                0,
+                4
+              ],
+              [
+                7,
+                3,
+                0,
+                4
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 0,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "codebook_entropy": -0.0,
+            "dead_tokens": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "dominant_tokens": [
+              2
+            ],
+            "static_accuracy_overall": 0.03888888888888889,
+            "static_accuracy_per_primitive": {
+              "U": 0.07777777777777778,
+              "R": 0.03333333333333333,
+              "D": 0.0,
+              "L": 0.044444444444444446
+            },
+            "static_accuracy_interior": 0.0234375,
+            "static_accuracy_boundary": 0.07692307692307693,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.69,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 0,
+                  "L": 4,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.69,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 0,
+                  "L": 4,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.71,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.15,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 0,
+                  "L": 4,
+                  "other": 15
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.69,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 0,
+                  "L": 4,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.69,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 0,
+                  "L": 4,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.69,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 0,
+                  "L": 4,
+                  "other": 17
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.06,
+              "2": 0.08,
+              "3": 0.0,
+              "4": 0.06,
+              "5": 0.06
+            },
+            "open_loop_accuracy": {
+              "1": 0.06,
+              "2": 0.2,
+              "3": 0.12,
+              "4": 0.06,
+              "5": 0.04
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": -0.0,
+              "dead_tokens": 5
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.08,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.03888888888888889,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": false
+            }
+          }
+        },
+        {
+          "exp_name": "exp_a_baseline",
+          "seed": 123,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_a_baseline_seed123.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 35,
+            "policy_lr_scale": 0.25,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 71.01150441169739,
+          "final_loss": 16.13262140750885,
+          "vae_reconstruction_acc": 0.99,
+          "otib": {
+            "id_self_ex": 0.02,
+            "id_transf": 0.02,
+            "id_self_ex_tts": 0.02,
+            "id_transf_tts": 0.02,
+            "comp_self_ex": 0.04,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.02,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.18,
+            "length_transf": 0.16,
+            "length_self_ex_tts": 0.18,
+            "length_transf_tts": 0.1
+          },
+          "physics": {
+            "action_primitiveness": 0.06388888888888888,
+            "code_primitive_alignment": [
+              [
+                15,
+                3,
+                2,
+                2
+              ],
+              [
+                11,
+                4,
+                2,
+                2
+              ],
+              [
+                11,
+                4,
+                2,
+                2
+              ],
+              [
+                13,
+                3,
+                2,
+                2
+              ],
+              [
+                12,
+                4,
+                2,
+                2
+              ],
+              [
+                15,
+                3,
+                2,
+                2
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 1,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.8666666666666667,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.13333333333333333
+            ],
+            "codebook_entropy": 0.5665095065529053,
+            "dead_tokens": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "dominant_tokens": [
+              0
+            ],
+            "static_accuracy_overall": 0.06388888888888888,
+            "static_accuracy_per_primitive": {
+              "U": 0.16666666666666666,
+              "R": 0.044444444444444446,
+              "D": 0.022222222222222223,
+              "L": 0.022222222222222223
+            },
+            "static_accuracy_interior": 0.05078125,
+            "static_accuracy_boundary": 0.09615384615384616,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.62,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.16,
+                "dir_counts": {
+                  "U": 15,
+                  "R": 3,
+                  "D": 2,
+                  "L": 2,
+                  "other": 16
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.64,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 4,
+                  "D": 2,
+                  "L": 2,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.64,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 4,
+                  "D": 2,
+                  "L": 2,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.63,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 13,
+                  "R": 3,
+                  "D": 2,
+                  "L": 2,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.63,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 12,
+                  "R": 4,
+                  "D": 2,
+                  "L": 2,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.62,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.16,
+                "dir_counts": {
+                  "U": 15,
+                  "R": 3,
+                  "D": 2,
+                  "L": 2,
+                  "other": 16
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.04,
+              "2": 0.1,
+              "3": 0.1,
+              "4": 0.06,
+              "5": 0.14
+            },
+            "open_loop_accuracy": {
+              "1": 0.04,
+              "2": 0.18,
+              "3": 0.06,
+              "4": 0.16,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 0.99,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": 0.5665095065529053,
+              "dead_tokens": 4
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.02,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.06388888888888888,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": false
+            }
+          }
+        },
+        {
+          "exp_name": "exp_a_baseline",
+          "seed": 456,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_a_baseline_seed456.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 35,
+            "policy_lr_scale": 0.25,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 68.47030663490295,
+          "final_loss": 8.387207329273224,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.28,
+            "id_transf": 0.06,
+            "id_self_ex_tts": 0.5,
+            "id_transf_tts": 0.02,
+            "comp_self_ex": 0.12,
+            "comp_transf": 0.01,
+            "comp_self_ex_tts": 0.24,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.15,
+            "length_transf": 0.02,
+            "length_self_ex_tts": 0.24,
+            "length_transf_tts": 0.04
+          },
+          "physics": {
+            "action_primitiveness": 0.14166666666666666,
+            "code_primitive_alignment": [
+              [
+                14,
+                0,
+                10,
+                0
+              ],
+              [
+                13,
+                2,
+                12,
+                3
+              ],
+              [
+                18,
+                1,
+                10,
+                2
+              ],
+              [
+                15,
+                0,
+                11,
+                1
+              ],
+              [
+                20,
+                0,
+                9,
+                2
+              ],
+              [
+                13,
+                2,
+                13,
+                5
+              ]
+            ],
+            "prim_to_code": {
+              "U": 4,
+              "R": 1,
+              "D": 5,
+              "L": 5
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.002777777777777778,
+              0.3388888888888889,
+              0.06666666666666667,
+              0.25555555555555554,
+              0.33611111111111114
+            ],
+            "codebook_entropy": 1.8447997439200887,
+            "dead_tokens": [
+              0,
+              1
+            ],
+            "dominant_tokens": [
+              2,
+              5
+            ],
+            "static_accuracy_overall": 0.1111111111111111,
+            "static_accuracy_per_primitive": {
+              "U": 0.2222222222222222,
+              "R": 0.022222222222222223,
+              "D": 0.14444444444444443,
+              "L": 0.05555555555555555
+            },
+            "static_accuracy_interior": 0.0859375,
+            "static_accuracy_boundary": 0.17307692307692307,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.59,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.17,
+                "dir_counts": {
+                  "U": 14,
+                  "R": 0,
+                  "D": 10,
+                  "L": 0,
+                  "other": 17
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.57,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.13,
+                "dir_counts": {
+                  "U": 13,
+                  "R": 2,
+                  "D": 12,
+                  "L": 3,
+                  "other": 13
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.57,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.18,
+                "dir_counts": {
+                  "U": 18,
+                  "R": 1,
+                  "D": 10,
+                  "L": 2,
+                  "other": 12
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.57,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.16,
+                "dir_counts": {
+                  "U": 15,
+                  "R": 0,
+                  "D": 11,
+                  "L": 1,
+                  "other": 16
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.58,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.2,
+                "dir_counts": {
+                  "U": 20,
+                  "R": 0,
+                  "D": 9,
+                  "L": 2,
+                  "other": 11
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.53,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.14,
+                "dir_counts": {
+                  "U": 13,
+                  "R": 2,
+                  "D": 13,
+                  "L": 5,
+                  "other": 14
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.14,
+              "2": 0.16,
+              "3": 0.06,
+              "4": 0.16,
+              "5": 0.16
+            },
+            "open_loop_accuracy": {
+              "1": 0.14,
+              "2": 0.06,
+              "3": 0.08,
+              "4": 0.02,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": true,
+              "entropy": 1.8447997439200887,
+              "dead_tokens": 2
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.06,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.1111111111111111,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        }
+      ]
+    },
+    "exp_b_compute100": {
+      "exp_id": "exp_b_compute100",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "config": {
+        "num_train": 3000,
+        "epochs": 100,
+        "policy_lr_scale": 0.25,
+        "batch_size": 128,
+        "lambda_rec": 1.0,
+        "lambda_vq": 1.0,
+        "lambda_grounding": 0.1,
+        "lambda_mdl": 0.95
+      },
+      "train_time_sec": {
+        "mean": 205.6640264193217,
+        "std": 11.88861675226206,
+        "raw": [
+          201.00592494010925,
+          194.00253105163574,
+          221.9836232662201
+        ]
+      },
+      "final_loss": {
+        "mean": 11.240228063530393,
+        "std": 3.6748010733060745,
+        "raw": [
+          11.056567708651224,
+          15.829940636952719,
+          6.834175844987233
+        ]
+      },
+      "vae_reconstruction": {
+        "mean": 0.9966666666666667,
+        "std": 0.004714045207910321,
+        "raw": [
+          1.0,
+          0.99,
+          1.0
+        ]
+      },
+      "otib": {
+        "id_transf": {
+          "mean": 0.05333333333333332,
+          "std": 0.03299831645537221,
+          "raw": [
+            0.06,
+            0.01,
+            0.09
+          ]
+        },
+        "id_self_ex": {
+          "mean": 0.27,
+          "std": 0.2122891110412088,
+          "raw": [
+            0.27,
+            0.01,
+            0.53
+          ]
+        },
+        "comp_transf": {
+          "mean": 0.016666666666666666,
+          "std": 0.004714045207910317,
+          "raw": [
+            0.01,
+            0.02,
+            0.02
+          ]
+        },
+        "comp_self_ex": {
+          "mean": 0.09999999999999999,
+          "std": 0.05887840577551898,
+          "raw": [
+            0.04,
+            0.08,
+            0.18
+          ]
+        },
+        "length_transf": {
+          "mean": 0.09000000000000001,
+          "std": 0.029439202887759492,
+          "raw": [
+            0.08,
+            0.13,
+            0.06
+          ]
+        },
+        "length_self_ex": {
+          "mean": 0.17333333333333334,
+          "std": 0.02054804667656326,
+          "raw": [
+            0.17,
+            0.15,
+            0.2
+          ]
+        },
+        "id_transf_tts": {
+          "mean": 0.06666666666666667,
+          "std": 0.049888765156985884,
+          "raw": [
+            0.08,
+            0.0,
+            0.12
+          ]
+        },
+        "id_self_ex_tts": {
+          "mean": 0.34,
+          "std": 0.2628053779256937,
+          "raw": [
+            0.3,
+            0.04,
+            0.68
+          ]
+        },
+        "comp_transf_tts": {
+          "mean": 0.013333333333333334,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.0,
+            0.02,
+            0.02
+          ]
+        },
+        "comp_self_ex_tts": {
+          "mean": 0.18666666666666668,
+          "std": 0.15084944665313016,
+          "raw": [
+            0.08,
+            0.08,
+            0.4
+          ]
+        },
+        "length_transf_tts": {
+          "mean": 0.06666666666666667,
+          "std": 0.018856180831641266,
+          "raw": [
+            0.08,
+            0.08,
+            0.04
+          ]
+        },
+        "length_self_ex_tts": {
+          "mean": 0.24666666666666667,
+          "std": 0.05734883511361752,
+          "raw": [
+            0.24,
+            0.18,
+            0.32
+          ]
+        }
+      },
+      "physics": {
+        "action_primitiveness": {
+          "mean": 0.16296296296296298,
+          "std": 0.10595279379531033,
+          "raw": [
+            0.10833333333333334,
+            0.06944444444444445,
+            0.3111111111111111
+          ]
+        },
+        "codebook_entropy": {
+          "mean": 0.782171740292373,
+          "std": 0.5709019417404139,
+          "raw": [
+            -0.0,
+            0.9999109429180594,
+            1.3466042779590595
+          ]
+        },
+        "static_acc_overall": {
+          "mean": 0.1212962962962963,
+          "std": 0.06258053795820667,
+          "raw": [
+            0.09166666666666666,
+            0.06388888888888888,
+            0.20833333333333334
+          ]
+        },
+        "static_acc_interior": {
+          "mean": 0.10546875,
+          "std": 0.05669672150280532,
+          "raw": [
+            0.08203125,
+            0.05078125,
+            0.18359375
+          ]
+        },
+        "static_acc_boundary": {
+          "mean": 0.16025641025641027,
+          "std": 0.0774554229076575,
+          "raw": [
+            0.11538461538461539,
+            0.09615384615384616,
+            0.2692307692307692
+          ]
+        }
+      },
+      "rollouts": {
+        "tf_acc_h1": {
+          "mean": 0.12666666666666668,
+          "std": 0.049888765156985884,
+          "raw": [
+            0.14,
+            0.06,
+            0.18
+          ]
+        },
+        "tf_acc_h3": {
+          "mean": 0.15333333333333332,
+          "std": 0.08993825042154695,
+          "raw": [
+            0.26,
+            0.04,
+            0.16
+          ]
+        },
+        "tf_acc_h5": {
+          "mean": 0.12666666666666668,
+          "std": 0.049888765156985884,
+          "raw": [
+            0.14,
+            0.06,
+            0.18
+          ]
+        },
+        "ol_acc_h1": {
+          "mean": 0.12666666666666668,
+          "std": 0.049888765156985884,
+          "raw": [
+            0.14,
+            0.06,
+            0.18
+          ]
+        },
+        "ol_acc_h3": {
+          "mean": 0.03333333333333333,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.04,
+            0.02,
+            0.04
+          ]
+        },
+        "ol_acc_h5": {
+          "mean": 0.013333333333333334,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.02,
+            0.0,
+            0.02
+          ]
+        }
+      },
+      "gates": {
+        "Gate_A_representation": true,
+        "Gate_B_discrete_specialization": false,
+        "Gate_C_otib_functionality": false,
+        "Gate_D_transition_sanity": false,
+        "Gate_F_no_identity_collapse": true
+      },
+      "per_seed_eval": [
+        {
+          "exp_name": "exp_b_compute100",
+          "seed": 42,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_b_compute100_seed42.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 0.25,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 201.00592494010925,
+          "final_loss": 11.056567708651224,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.27,
+            "id_transf": 0.06,
+            "id_self_ex_tts": 0.3,
+            "id_transf_tts": 0.08,
+            "comp_self_ex": 0.04,
+            "comp_transf": 0.01,
+            "comp_self_ex_tts": 0.08,
+            "comp_transf_tts": 0.0,
+            "length_self_ex": 0.17,
+            "length_transf": 0.08,
+            "length_self_ex_tts": 0.24,
+            "length_transf_tts": 0.08
+          },
+          "physics": {
+            "action_primitiveness": 0.10833333333333334,
+            "code_primitive_alignment": [
+              [
+                23,
+                4,
+                2,
+                3
+              ],
+              [
+                23,
+                4,
+                2,
+                3
+              ],
+              [
+                21,
+                3,
+                2,
+                3
+              ],
+              [
+                24,
+                4,
+                2,
+                3
+              ],
+              [
+                24,
+                4,
+                2,
+                3
+              ],
+              [
+                24,
+                4,
+                2,
+                3
+              ]
+            ],
+            "prim_to_code": {
+              "U": 3,
+              "R": 0,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "codebook_entropy": -0.0,
+            "dead_tokens": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "dominant_tokens": [
+              2
+            ],
+            "static_accuracy_overall": 0.09166666666666666,
+            "static_accuracy_per_primitive": {
+              "U": 0.26666666666666666,
+              "R": 0.044444444444444446,
+              "D": 0.022222222222222223,
+              "L": 0.03333333333333333
+            },
+            "static_accuracy_interior": 0.08203125,
+            "static_accuracy_boundary": 0.11538461538461539,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.31,
+                "dir_counts": {
+                  "U": 23,
+                  "R": 4,
+                  "D": 2,
+                  "L": 3,
+                  "other": 31
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.31,
+                "dir_counts": {
+                  "U": 23,
+                  "R": 4,
+                  "D": 2,
+                  "L": 3,
+                  "other": 31
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.38,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.33,
+                "dir_counts": {
+                  "U": 21,
+                  "R": 3,
+                  "D": 2,
+                  "L": 3,
+                  "other": 33
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.3,
+                "dir_counts": {
+                  "U": 24,
+                  "R": 4,
+                  "D": 2,
+                  "L": 3,
+                  "other": 30
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.3,
+                "dir_counts": {
+                  "U": 24,
+                  "R": 4,
+                  "D": 2,
+                  "L": 3,
+                  "other": 30
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.3,
+                "dir_counts": {
+                  "U": 24,
+                  "R": 4,
+                  "D": 2,
+                  "L": 3,
+                  "other": 30
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.14,
+              "2": 0.12,
+              "3": 0.26,
+              "4": 0.1,
+              "5": 0.14
+            },
+            "open_loop_accuracy": {
+              "1": 0.14,
+              "2": 0.06,
+              "3": 0.04,
+              "4": 0.1,
+              "5": 0.02
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": -0.0,
+              "dead_tokens": 5
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.06,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.09166666666666666,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_b_compute100",
+          "seed": 123,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_b_compute100_seed123.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 0.25,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 194.00253105163574,
+          "final_loss": 15.829940636952719,
+          "vae_reconstruction_acc": 0.99,
+          "otib": {
+            "id_self_ex": 0.01,
+            "id_transf": 0.01,
+            "id_self_ex_tts": 0.04,
+            "id_transf_tts": 0.0,
+            "comp_self_ex": 0.08,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.08,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.15,
+            "length_transf": 0.13,
+            "length_self_ex_tts": 0.18,
+            "length_transf_tts": 0.08
+          },
+          "physics": {
+            "action_primitiveness": 0.06944444444444445,
+            "code_primitive_alignment": [
+              [
+                10,
+                6,
+                2,
+                4
+              ],
+              [
+                4,
+                7,
+                1,
+                2
+              ],
+              [
+                4,
+                5,
+                1,
+                1
+              ],
+              [
+                5,
+                5,
+                1,
+                3
+              ],
+              [
+                4,
+                5,
+                1,
+                3
+              ],
+              [
+                10,
+                6,
+                2,
+                4
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 1,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.49444444444444446,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.5055555555555555
+            ],
+            "codebook_entropy": 0.9999109429180594,
+            "dead_tokens": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "dominant_tokens": [
+              0,
+              5
+            ],
+            "static_accuracy_overall": 0.06388888888888888,
+            "static_accuracy_per_primitive": {
+              "U": 0.1111111111111111,
+              "R": 0.07777777777777778,
+              "D": 0.022222222222222223,
+              "L": 0.044444444444444446
+            },
+            "static_accuracy_interior": 0.05078125,
+            "static_accuracy_boundary": 0.09615384615384616,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.36,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.42,
+                "dir_counts": {
+                  "U": 10,
+                  "R": 6,
+                  "D": 2,
+                  "L": 4,
+                  "other": 42
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.41,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 4,
+                  "R": 7,
+                  "D": 1,
+                  "L": 2,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.41,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.48,
+                "dir_counts": {
+                  "U": 4,
+                  "R": 5,
+                  "D": 1,
+                  "L": 1,
+                  "other": 48
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.39,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.47,
+                "dir_counts": {
+                  "U": 5,
+                  "R": 5,
+                  "D": 1,
+                  "L": 3,
+                  "other": 47
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.4,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.47,
+                "dir_counts": {
+                  "U": 4,
+                  "R": 5,
+                  "D": 1,
+                  "L": 3,
+                  "other": 47
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.36,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.42,
+                "dir_counts": {
+                  "U": 10,
+                  "R": 6,
+                  "D": 2,
+                  "L": 4,
+                  "other": 42
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.06,
+              "2": 0.04,
+              "3": 0.04,
+              "4": 0.04,
+              "5": 0.06
+            },
+            "open_loop_accuracy": {
+              "1": 0.06,
+              "2": 0.08,
+              "3": 0.02,
+              "4": 0.1,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 0.99,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": 0.9999109429180594,
+              "dead_tokens": 4
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.01,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.06388888888888888,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_b_compute100",
+          "seed": 456,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_b_compute100_seed456.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 0.25,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 221.9836232662201,
+          "final_loss": 6.834175844987233,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.53,
+            "id_transf": 0.09,
+            "id_self_ex_tts": 0.68,
+            "id_transf_tts": 0.12,
+            "comp_self_ex": 0.18,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.4,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.2,
+            "length_transf": 0.06,
+            "length_self_ex_tts": 0.32,
+            "length_transf_tts": 0.04
+          },
+          "physics": {
+            "action_primitiveness": 0.3111111111111111,
+            "code_primitive_alignment": [
+              [
+                14,
+                3,
+                13,
+                18
+              ],
+              [
+                15,
+                1,
+                13,
+                12
+              ],
+              [
+                38,
+                3,
+                14,
+                3
+              ],
+              [
+                14,
+                3,
+                12,
+                19
+              ],
+              [
+                15,
+                3,
+                11,
+                20
+              ],
+              [
+                16,
+                1,
+                14,
+                11
+              ]
+            ],
+            "prim_to_code": {
+              "U": 2,
+              "R": 0,
+              "D": 2,
+              "L": 4
+            },
+            "code_usage_probabilities": [
+              0.019444444444444445,
+              0.0,
+              0.5972222222222222,
+              0.0,
+              0.06944444444444445,
+              0.3138888888888889
+            ],
+            "codebook_entropy": 1.3466042779590595,
+            "dead_tokens": [
+              1,
+              3
+            ],
+            "dominant_tokens": [
+              2,
+              5
+            ],
+            "static_accuracy_overall": 0.20833333333333334,
+            "static_accuracy_per_primitive": {
+              "U": 0.4222222222222222,
+              "R": 0.03333333333333333,
+              "D": 0.15555555555555556,
+              "L": 0.2222222222222222
+            },
+            "static_accuracy_interior": 0.18359375,
+            "static_accuracy_boundary": 0.2692307692307692,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.28,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.24,
+                "dir_counts": {
+                  "U": 14,
+                  "R": 3,
+                  "D": 13,
+                  "L": 18,
+                  "other": 24
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.3,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.29,
+                "dir_counts": {
+                  "U": 15,
+                  "R": 1,
+                  "D": 13,
+                  "L": 12,
+                  "other": 29
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.24,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.38,
+                "dir_counts": {
+                  "U": 38,
+                  "R": 3,
+                  "D": 14,
+                  "L": 3,
+                  "other": 18
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.28,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.24,
+                "dir_counts": {
+                  "U": 14,
+                  "R": 3,
+                  "D": 12,
+                  "L": 19,
+                  "other": 24
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.26,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.25,
+                "dir_counts": {
+                  "U": 15,
+                  "R": 3,
+                  "D": 11,
+                  "L": 20,
+                  "other": 25
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.29,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.29,
+                "dir_counts": {
+                  "U": 16,
+                  "R": 1,
+                  "D": 14,
+                  "L": 11,
+                  "other": 29
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.18,
+              "2": 0.2,
+              "3": 0.16,
+              "4": 0.26,
+              "5": 0.18
+            },
+            "open_loop_accuracy": {
+              "1": 0.18,
+              "2": 0.06,
+              "3": 0.04,
+              "4": 0.02,
+              "5": 0.02
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": true,
+              "entropy": 1.3466042779590595,
+              "dead_tokens": 2
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.09,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.20833333333333334,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        }
+      ]
+    },
+    "exp_e2_scale050": {
+      "exp_id": "exp_e2_scale050",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "config": {
+        "num_train": 3000,
+        "epochs": 100,
+        "policy_lr_scale": 0.5,
+        "batch_size": 128,
+        "lambda_rec": 1.0,
+        "lambda_vq": 1.0,
+        "lambda_grounding": 0.1,
+        "lambda_mdl": 0.95
+      },
+      "train_time_sec": {
+        "mean": 178.34162084261575,
+        "std": 9.101552735588465,
+        "raw": [
+          191.16785788536072,
+          172.86291432380676,
+          170.9940903186798
+        ]
+      },
+      "final_loss": {
+        "mean": 10.468995849291483,
+        "std": 4.084734671852654,
+        "raw": [
+          9.61270554860433,
+          15.84463139375051,
+          5.949650605519612
+        ]
+      },
+      "vae_reconstruction": {
+        "mean": 0.9966666666666667,
+        "std": 0.004714045207910321,
+        "raw": [
+          1.0,
+          0.99,
+          1.0
+        ]
+      },
+      "otib": {
+        "id_transf": {
+          "mean": 0.05333333333333334,
+          "std": 0.041096093353126514,
+          "raw": [
+            0.1,
+            0.0,
+            0.06
+          ]
+        },
+        "id_self_ex": {
+          "mean": 0.36000000000000004,
+          "std": 0.27361773821641505,
+          "raw": [
+            0.37,
+            0.02,
+            0.69
+          ]
+        },
+        "comp_transf": {
+          "mean": 0.02666666666666667,
+          "std": 0.004714045207910316,
+          "raw": [
+            0.02,
+            0.03,
+            0.03
+          ]
+        },
+        "comp_self_ex": {
+          "mean": 0.12,
+          "std": 0.06531972647421809,
+          "raw": [
+            0.12,
+            0.04,
+            0.2
+          ]
+        },
+        "length_transf": {
+          "mean": 0.05666666666666667,
+          "std": 0.02357022603955158,
+          "raw": [
+            0.04,
+            0.09,
+            0.04
+          ]
+        },
+        "length_self_ex": {
+          "mean": 0.18000000000000002,
+          "std": 0.061644140029689765,
+          "raw": [
+            0.19,
+            0.1,
+            0.25
+          ]
+        },
+        "id_transf_tts": {
+          "mean": 0.03333333333333333,
+          "std": 0.024944382578492942,
+          "raw": [
+            0.04,
+            0.0,
+            0.06
+          ]
+        },
+        "id_self_ex_tts": {
+          "mean": 0.39999999999999997,
+          "std": 0.3024345659257001,
+          "raw": [
+            0.42,
+            0.02,
+            0.76
+          ]
+        },
+        "comp_transf_tts": {
+          "mean": 0.03333333333333333,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.02,
+            0.04,
+            0.04
+          ]
+        },
+        "comp_self_ex_tts": {
+          "mean": 0.2866666666666667,
+          "std": 0.19136933459209765,
+          "raw": [
+            0.38,
+            0.02,
+            0.46
+          ]
+        },
+        "length_transf_tts": {
+          "mean": 0.05333333333333334,
+          "std": 0.024944382578492946,
+          "raw": [
+            0.02,
+            0.06,
+            0.08
+          ]
+        },
+        "length_self_ex_tts": {
+          "mean": 0.2933333333333333,
+          "std": 0.13888444437333106,
+          "raw": [
+            0.36,
+            0.1,
+            0.42
+          ]
+        }
+      },
+      "physics": {
+        "action_primitiveness": {
+          "mean": 0.18240740740740743,
+          "std": 0.11116511033516722,
+          "raw": [
+            0.18611111111111112,
+            0.044444444444444446,
+            0.31666666666666665
+          ]
+        },
+        "codebook_entropy": {
+          "mean": 0.9034433217398213,
+          "std": 0.7062621050164483,
+          "raw": [
+            0.9863128919606684,
+            -0.0,
+            1.7240170732587958
+          ]
+        },
+        "static_acc_overall": {
+          "mean": 0.12037037037037036,
+          "std": 0.05743726821952157,
+          "raw": [
+            0.13333333333333333,
+            0.044444444444444446,
+            0.18333333333333332
+          ]
+        },
+        "static_acc_interior": {
+          "mean": 0.11979166666666667,
+          "std": 0.04353711848255336,
+          "raw": [
+            0.14453125,
+            0.05859375,
+            0.15625
+          ]
+        },
+        "static_acc_boundary": {
+          "mean": 0.1217948717948718,
+          "std": 0.09878868594501565,
+          "raw": [
+            0.10576923076923077,
+            0.009615384615384616,
+            0.25
+          ]
+        }
+      },
+      "rollouts": {
+        "tf_acc_h1": {
+          "mean": 0.11333333333333333,
+          "std": 0.06798692684790379,
+          "raw": [
+            0.14,
+            0.02,
+            0.18
+          ]
+        },
+        "tf_acc_h3": {
+          "mean": 0.12,
+          "std": 0.08164965809277261,
+          "raw": [
+            0.22,
+            0.02,
+            0.12
+          ]
+        },
+        "tf_acc_h5": {
+          "mean": 0.15333333333333335,
+          "std": 0.08055363982396381,
+          "raw": [
+            0.2,
+            0.04,
+            0.22
+          ]
+        },
+        "ol_acc_h1": {
+          "mean": 0.11333333333333333,
+          "std": 0.06798692684790379,
+          "raw": [
+            0.14,
+            0.02,
+            0.18
+          ]
+        },
+        "ol_acc_h3": {
+          "mean": 0.02,
+          "std": 0.016329931618554522,
+          "raw": [
+            0.02,
+            0.0,
+            0.04
+          ]
+        },
+        "ol_acc_h5": {
+          "mean": 0.013333333333333334,
+          "std": 0.018856180831641266,
+          "raw": [
+            0.0,
+            0.0,
+            0.04
+          ]
+        }
+      },
+      "gates": {
+        "Gate_A_representation": true,
+        "Gate_B_discrete_specialization": false,
+        "Gate_C_otib_functionality": false,
+        "Gate_D_transition_sanity": false,
+        "Gate_F_no_identity_collapse": true
+      },
+      "per_seed_eval": [
+        {
+          "exp_name": "exp_e2_scale050",
+          "seed": 42,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e2_scale050_seed42.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 0.5,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 191.16785788536072,
+          "final_loss": 9.61270554860433,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.37,
+            "id_transf": 0.1,
+            "id_self_ex_tts": 0.42,
+            "id_transf_tts": 0.04,
+            "comp_self_ex": 0.12,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.38,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.19,
+            "length_transf": 0.04,
+            "length_self_ex_tts": 0.36,
+            "length_transf_tts": 0.02
+          },
+          "physics": {
+            "action_primitiveness": 0.18611111111111112,
+            "code_primitive_alignment": [
+              [
+                17,
+                8,
+                6,
+                12
+              ],
+              [
+                18,
+                8,
+                6,
+                10
+              ],
+              [
+                13,
+                9,
+                5,
+                12
+              ],
+              [
+                20,
+                6,
+                2,
+                7
+              ],
+              [
+                17,
+                8,
+                6,
+                12
+              ],
+              [
+                19,
+                10,
+                5,
+                9
+              ]
+            ],
+            "prim_to_code": {
+              "U": 3,
+              "R": 5,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.008333333333333333,
+              0.008333333333333333,
+              0.7194444444444444,
+              0.2611111111111111,
+              0.002777777777777778,
+              0.0
+            ],
+            "codebook_entropy": 0.9863128919606684,
+            "dead_tokens": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "dominant_tokens": [
+              2
+            ],
+            "static_accuracy_overall": 0.13333333333333333,
+            "static_accuracy_per_primitive": {
+              "U": 0.2222222222222222,
+              "R": 0.1111111111111111,
+              "D": 0.06666666666666667,
+              "L": 0.13333333333333333
+            },
+            "static_accuracy_interior": 0.14453125,
+            "static_accuracy_boundary": 0.10576923076923077,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.12,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 17,
+                  "R": 8,
+                  "D": 6,
+                  "L": 12,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.13,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 18,
+                  "R": 8,
+                  "D": 6,
+                  "L": 10,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.08,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.53,
+                "dir_counts": {
+                  "U": 13,
+                  "R": 9,
+                  "D": 5,
+                  "L": 12,
+                  "other": 53
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.1,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.55,
+                "dir_counts": {
+                  "U": 20,
+                  "R": 6,
+                  "D": 2,
+                  "L": 7,
+                  "other": 55
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.13,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.44,
+                "dir_counts": {
+                  "U": 17,
+                  "R": 8,
+                  "D": 6,
+                  "L": 12,
+                  "other": 44
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.11,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.46,
+                "dir_counts": {
+                  "U": 19,
+                  "R": 10,
+                  "D": 5,
+                  "L": 9,
+                  "other": 46
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.14,
+              "2": 0.1,
+              "3": 0.22,
+              "4": 0.2,
+              "5": 0.2
+            },
+            "open_loop_accuracy": {
+              "1": 0.14,
+              "2": 0.04,
+              "3": 0.02,
+              "4": 0.0,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": 0.9863128919606684,
+              "dead_tokens": 4
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.1,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.13333333333333333,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_e2_scale050",
+          "seed": 123,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e2_scale050_seed123.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 0.5,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 172.86291432380676,
+          "final_loss": 15.84463139375051,
+          "vae_reconstruction_acc": 0.99,
+          "otib": {
+            "id_self_ex": 0.02,
+            "id_transf": 0.0,
+            "id_self_ex_tts": 0.02,
+            "id_transf_tts": 0.0,
+            "comp_self_ex": 0.04,
+            "comp_transf": 0.03,
+            "comp_self_ex_tts": 0.02,
+            "comp_transf_tts": 0.04,
+            "length_self_ex": 0.1,
+            "length_transf": 0.09,
+            "length_self_ex_tts": 0.1,
+            "length_transf_tts": 0.06
+          },
+          "physics": {
+            "action_primitiveness": 0.044444444444444446,
+            "code_primitive_alignment": [
+              [
+                5,
+                2,
+                4,
+                1
+              ],
+              [
+                3,
+                6,
+                3,
+                0
+              ],
+              [
+                3,
+                6,
+                3,
+                0
+              ],
+              [
+                3,
+                4,
+                4,
+                0
+              ],
+              [
+                3,
+                6,
+                3,
+                0
+              ],
+              [
+                5,
+                2,
+                4,
+                1
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 1,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "codebook_entropy": -0.0,
+            "dead_tokens": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "dominant_tokens": [
+              5
+            ],
+            "static_accuracy_overall": 0.044444444444444446,
+            "static_accuracy_per_primitive": {
+              "U": 0.05555555555555555,
+              "R": 0.06666666666666667,
+              "D": 0.044444444444444446,
+              "L": 0.011111111111111112
+            },
+            "static_accuracy_interior": 0.05859375,
+            "static_accuracy_boundary": 0.009615384615384616,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.26,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.62,
+                "dir_counts": {
+                  "U": 5,
+                  "R": 2,
+                  "D": 4,
+                  "L": 1,
+                  "other": 62
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.27,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.61,
+                "dir_counts": {
+                  "U": 3,
+                  "R": 6,
+                  "D": 3,
+                  "L": 0,
+                  "other": 61
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.27,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.61,
+                "dir_counts": {
+                  "U": 3,
+                  "R": 6,
+                  "D": 3,
+                  "L": 0,
+                  "other": 61
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.26,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.63,
+                "dir_counts": {
+                  "U": 3,
+                  "R": 4,
+                  "D": 4,
+                  "L": 0,
+                  "other": 63
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.27,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.61,
+                "dir_counts": {
+                  "U": 3,
+                  "R": 6,
+                  "D": 3,
+                  "L": 0,
+                  "other": 61
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.26,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.62,
+                "dir_counts": {
+                  "U": 5,
+                  "R": 2,
+                  "D": 4,
+                  "L": 1,
+                  "other": 62
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.02,
+              "2": 0.04,
+              "3": 0.02,
+              "4": 0.08,
+              "5": 0.04
+            },
+            "open_loop_accuracy": {
+              "1": 0.02,
+              "2": 0.08,
+              "3": 0.0,
+              "4": 0.1,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 0.99,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": -0.0,
+              "dead_tokens": 5
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.0,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.044444444444444446,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_e2_scale050",
+          "seed": 456,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e2_scale050_seed456.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 0.5,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 170.9940903186798,
+          "final_loss": 5.949650605519612,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.69,
+            "id_transf": 0.06,
+            "id_self_ex_tts": 0.76,
+            "id_transf_tts": 0.06,
+            "comp_self_ex": 0.2,
+            "comp_transf": 0.03,
+            "comp_self_ex_tts": 0.46,
+            "comp_transf_tts": 0.04,
+            "length_self_ex": 0.25,
+            "length_transf": 0.04,
+            "length_self_ex_tts": 0.42,
+            "length_transf_tts": 0.08
+          },
+          "physics": {
+            "action_primitiveness": 0.31666666666666665,
+            "code_primitive_alignment": [
+              [
+                20,
+                2,
+                12,
+                12
+              ],
+              [
+                15,
+                1,
+                15,
+                13
+              ],
+              [
+                19,
+                1,
+                13,
+                12
+              ],
+              [
+                16,
+                2,
+                13,
+                14
+              ],
+              [
+                31,
+                0,
+                18,
+                8
+              ],
+              [
+                21,
+                3,
+                17,
+                11
+              ]
+            ],
+            "prim_to_code": {
+              "U": 4,
+              "R": 5,
+              "D": 4,
+              "L": 3
+            },
+            "code_usage_probabilities": [
+              0.06944444444444445,
+              0.030555555555555555,
+              0.05,
+              0.011111111111111112,
+              0.5222222222222223,
+              0.31666666666666665
+            ],
+            "codebook_entropy": 1.7240170732587958,
+            "dead_tokens": [],
+            "dominant_tokens": [
+              4,
+              5
+            ],
+            "static_accuracy_overall": 0.18333333333333332,
+            "static_accuracy_per_primitive": {
+              "U": 0.34444444444444444,
+              "R": 0.03333333333333333,
+              "D": 0.2,
+              "L": 0.15555555555555556
+            },
+            "static_accuracy_interior": 0.15625,
+            "static_accuracy_boundary": 0.25,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.3,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.24,
+                "dir_counts": {
+                  "U": 20,
+                  "R": 2,
+                  "D": 12,
+                  "L": 12,
+                  "other": 24
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.31,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.25,
+                "dir_counts": {
+                  "U": 15,
+                  "R": 1,
+                  "D": 15,
+                  "L": 13,
+                  "other": 25
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.21,
+                "dir_counts": {
+                  "U": 19,
+                  "R": 1,
+                  "D": 13,
+                  "L": 12,
+                  "other": 21
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.32,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.23,
+                "dir_counts": {
+                  "U": 16,
+                  "R": 2,
+                  "D": 13,
+                  "L": 14,
+                  "other": 23
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.22,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.31,
+                "dir_counts": {
+                  "U": 31,
+                  "R": 0,
+                  "D": 18,
+                  "L": 8,
+                  "other": 21
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.23,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.25,
+                "dir_counts": {
+                  "U": 21,
+                  "R": 3,
+                  "D": 17,
+                  "L": 11,
+                  "other": 25
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.18,
+              "2": 0.22,
+              "3": 0.12,
+              "4": 0.2,
+              "5": 0.22
+            },
+            "open_loop_accuracy": {
+              "1": 0.18,
+              "2": 0.06,
+              "3": 0.04,
+              "4": 0.04,
+              "5": 0.04
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": true,
+              "entropy": 1.7240170732587958,
+              "dead_tokens": 0
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.06,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.18333333333333332,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        }
+      ]
+    },
+    "exp_e3_scale100": {
+      "exp_id": "exp_e3_scale100",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "config": {
+        "num_train": 3000,
+        "epochs": 100,
+        "policy_lr_scale": 1.0,
+        "batch_size": 128,
+        "lambda_rec": 1.0,
+        "lambda_vq": 1.0,
+        "lambda_grounding": 0.1,
+        "lambda_mdl": 0.95
+      },
+      "train_time_sec": {
+        "mean": 174.97316916783652,
+        "std": 4.371139020035716,
+        "raw": [
+          180.5985562801361,
+          174.38005876541138,
+          169.94089245796204
+        ]
+      },
+      "final_loss": {
+        "mean": 10.652024646600086,
+        "std": 3.9714679549405365,
+        "raw": [
+          10.470470587412516,
+          15.604294776916504,
+          5.881308575471242
+        ]
+      },
+      "vae_reconstruction": {
+        "mean": 0.9966666666666667,
+        "std": 0.004714045207910321,
+        "raw": [
+          1.0,
+          0.99,
+          1.0
+        ]
+      },
+      "otib": {
+        "id_transf": {
+          "mean": 0.05333333333333334,
+          "std": 0.03858612300930075,
+          "raw": [
+            0.07,
+            0.0,
+            0.09
+          ]
+        },
+        "id_self_ex": {
+          "mean": 0.32666666666666666,
+          "std": 0.23976840677805925,
+          "raw": [
+            0.38,
+            0.01,
+            0.59
+          ]
+        },
+        "comp_transf": {
+          "mean": 0.016666666666666666,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.01,
+            0.01,
+            0.03
+          ]
+        },
+        "comp_self_ex": {
+          "mean": 0.13,
+          "std": 0.05715476066494083,
+          "raw": [
+            0.13,
+            0.06,
+            0.2
+          ]
+        },
+        "length_transf": {
+          "mean": 0.05666666666666667,
+          "std": 0.03299831645537222,
+          "raw": [
+            0.05,
+            0.1,
+            0.02
+          ]
+        },
+        "length_self_ex": {
+          "mean": 0.17,
+          "std": 0.04320493798938574,
+          "raw": [
+            0.15,
+            0.13,
+            0.23
+          ]
+        },
+        "id_transf_tts": {
+          "mean": 0.05333333333333334,
+          "std": 0.049888765156985884,
+          "raw": [
+            0.12,
+            0.0,
+            0.04
+          ]
+        },
+        "id_self_ex_tts": {
+          "mean": 0.4466666666666666,
+          "std": 0.3034615113797611,
+          "raw": [
+            0.62,
+            0.02,
+            0.7
+          ]
+        },
+        "comp_transf_tts": {
+          "mean": 0.013333333333333334,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.0,
+            0.02,
+            0.02
+          ]
+        },
+        "comp_self_ex_tts": {
+          "mean": 0.25333333333333335,
+          "std": 0.1806162291219209,
+          "raw": [
+            0.28,
+            0.02,
+            0.46
+          ]
+        },
+        "length_transf_tts": {
+          "mean": 0.07333333333333333,
+          "std": 0.01885618083164127,
+          "raw": [
+            0.1,
+            0.06,
+            0.06
+          ]
+        },
+        "length_self_ex_tts": {
+          "mean": 0.2933333333333334,
+          "std": 0.1309792180292567,
+          "raw": [
+            0.28,
+            0.14,
+            0.46
+          ]
+        }
+      },
+      "physics": {
+        "action_primitiveness": {
+          "mean": 0.17777777777777778,
+          "std": 0.09215637988717582,
+          "raw": [
+            0.21944444444444444,
+            0.05,
+            0.2638888888888889
+          ]
+        },
+        "codebook_entropy": {
+          "mean": 1.3537952311278982,
+          "std": 0.5383560145537725,
+          "raw": [
+            1.2645722418199652,
+            0.7436012269934464,
+            2.053212224570284
+          ]
+        },
+        "static_acc_overall": {
+          "mean": 0.11203703703703705,
+          "std": 0.048130338586544544,
+          "raw": [
+            0.1388888888888889,
+            0.044444444444444446,
+            0.1527777777777778
+          ]
+        },
+        "static_acc_interior": {
+          "mean": 0.10026041666666667,
+          "std": 0.042472672995573155,
+          "raw": [
+            0.11328125,
+            0.04296875,
+            0.14453125
+          ]
+        },
+        "static_acc_boundary": {
+          "mean": 0.14102564102564102,
+          "std": 0.06677136748717839,
+          "raw": [
+            0.20192307692307693,
+            0.04807692307692308,
+            0.17307692307692307
+          ]
+        }
+      },
+      "rollouts": {
+        "tf_acc_h1": {
+          "mean": 0.12,
+          "std": 0.05887840577551899,
+          "raw": [
+            0.1,
+            0.06,
+            0.2
+          ]
+        },
+        "tf_acc_h3": {
+          "mean": 0.06666666666666667,
+          "std": 0.0339934634239519,
+          "raw": [
+            0.1,
+            0.02,
+            0.08
+          ]
+        },
+        "tf_acc_h5": {
+          "mean": 0.15333333333333332,
+          "std": 0.057348835113617505,
+          "raw": [
+            0.22,
+            0.08,
+            0.16
+          ]
+        },
+        "ol_acc_h1": {
+          "mean": 0.12,
+          "std": 0.05887840577551899,
+          "raw": [
+            0.1,
+            0.06,
+            0.2
+          ]
+        },
+        "ol_acc_h3": {
+          "mean": 0.02666666666666667,
+          "std": 0.009428090415820633,
+          "raw": [
+            0.02,
+            0.02,
+            0.04
+          ]
+        },
+        "ol_acc_h5": {
+          "mean": 0.013333333333333334,
+          "std": 0.018856180831641266,
+          "raw": [
+            0.04,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gates": {
+        "Gate_A_representation": true,
+        "Gate_B_discrete_specialization": false,
+        "Gate_C_otib_functionality": false,
+        "Gate_D_transition_sanity": false,
+        "Gate_F_no_identity_collapse": true
+      },
+      "per_seed_eval": [
+        {
+          "exp_name": "exp_e3_scale100",
+          "seed": 42,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e3_scale100_seed42.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 1.0,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 180.5985562801361,
+          "final_loss": 10.470470587412516,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.38,
+            "id_transf": 0.07,
+            "id_self_ex_tts": 0.62,
+            "id_transf_tts": 0.12,
+            "comp_self_ex": 0.13,
+            "comp_transf": 0.01,
+            "comp_self_ex_tts": 0.28,
+            "comp_transf_tts": 0.0,
+            "length_self_ex": 0.15,
+            "length_transf": 0.05,
+            "length_self_ex_tts": 0.28,
+            "length_transf_tts": 0.1
+          },
+          "physics": {
+            "action_primitiveness": 0.21944444444444444,
+            "code_primitive_alignment": [
+              [
+                20,
+                8,
+                7,
+                9
+              ],
+              [
+                21,
+                8,
+                6,
+                8
+              ],
+              [
+                21,
+                4,
+                0,
+                8
+              ],
+              [
+                11,
+                10,
+                7,
+                12
+              ],
+              [
+                19,
+                8,
+                5,
+                9
+              ],
+              [
+                18,
+                7,
+                7,
+                9
+              ]
+            ],
+            "prim_to_code": {
+              "U": 1,
+              "R": 3,
+              "D": 0,
+              "L": 3
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.09166666666666666,
+              0.6166666666666667,
+              0.0,
+              0.0,
+              0.2916666666666667
+            ],
+            "codebook_entropy": 1.2645722418199652,
+            "dead_tokens": [
+              0,
+              3,
+              4
+            ],
+            "dominant_tokens": [
+              2
+            ],
+            "static_accuracy_overall": 0.1388888888888889,
+            "static_accuracy_per_primitive": {
+              "U": 0.23333333333333334,
+              "R": 0.1111111111111111,
+              "D": 0.07777777777777778,
+              "L": 0.13333333333333333
+            },
+            "static_accuracy_interior": 0.11328125,
+            "static_accuracy_boundary": 0.20192307692307693,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.19,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.37,
+                "dir_counts": {
+                  "U": 20,
+                  "R": 8,
+                  "D": 7,
+                  "L": 9,
+                  "other": 37
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.21,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.36,
+                "dir_counts": {
+                  "U": 21,
+                  "R": 8,
+                  "D": 6,
+                  "L": 8,
+                  "other": 36
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.19,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.48,
+                "dir_counts": {
+                  "U": 21,
+                  "R": 4,
+                  "D": 0,
+                  "L": 8,
+                  "other": 48
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.15,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 10,
+                  "D": 7,
+                  "L": 12,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.18,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.41,
+                "dir_counts": {
+                  "U": 19,
+                  "R": 8,
+                  "D": 5,
+                  "L": 9,
+                  "other": 41
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.16,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.43,
+                "dir_counts": {
+                  "U": 18,
+                  "R": 7,
+                  "D": 7,
+                  "L": 9,
+                  "other": 43
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.1,
+              "2": 0.12,
+              "3": 0.1,
+              "4": 0.04,
+              "5": 0.22
+            },
+            "open_loop_accuracy": {
+              "1": 0.1,
+              "2": 0.16,
+              "3": 0.02,
+              "4": 0.08,
+              "5": 0.04
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": true,
+              "entropy": 1.2645722418199652,
+              "dead_tokens": 3
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.07,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.1388888888888889,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_e3_scale100",
+          "seed": 123,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e3_scale100_seed123.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 1.0,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 174.38005876541138,
+          "final_loss": 15.604294776916504,
+          "vae_reconstruction_acc": 0.99,
+          "otib": {
+            "id_self_ex": 0.01,
+            "id_transf": 0.0,
+            "id_self_ex_tts": 0.02,
+            "id_transf_tts": 0.0,
+            "comp_self_ex": 0.06,
+            "comp_transf": 0.01,
+            "comp_self_ex_tts": 0.02,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.13,
+            "length_transf": 0.1,
+            "length_self_ex_tts": 0.14,
+            "length_transf_tts": 0.06
+          },
+          "physics": {
+            "action_primitiveness": 0.05,
+            "code_primitive_alignment": [
+              [
+                7,
+                3,
+                3,
+                2
+              ],
+              [
+                5,
+                3,
+                2,
+                2
+              ],
+              [
+                7,
+                3,
+                3,
+                2
+              ],
+              [
+                5,
+                3,
+                2,
+                2
+              ],
+              [
+                5,
+                3,
+                2,
+                3
+              ],
+              [
+                6,
+                3,
+                3,
+                2
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 0,
+              "D": 0,
+              "L": 4
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.0,
+              0.2111111111111111,
+              0.0,
+              0.0,
+              0.7888888888888889
+            ],
+            "codebook_entropy": 0.7436012269934464,
+            "dead_tokens": [
+              0,
+              1,
+              3,
+              4
+            ],
+            "dominant_tokens": [
+              5
+            ],
+            "static_accuracy_overall": 0.044444444444444446,
+            "static_accuracy_per_primitive": {
+              "U": 0.07777777777777778,
+              "R": 0.03333333333333333,
+              "D": 0.03333333333333333,
+              "L": 0.03333333333333333
+            },
+            "static_accuracy_interior": 0.04296875,
+            "static_accuracy_boundary": 0.04807692307692308,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.36,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.49,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 3,
+                  "L": 2,
+                  "other": 49
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.51,
+                "dir_counts": {
+                  "U": 5,
+                  "R": 3,
+                  "D": 2,
+                  "L": 2,
+                  "other": 51
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.36,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.49,
+                "dir_counts": {
+                  "U": 7,
+                  "R": 3,
+                  "D": 3,
+                  "L": 2,
+                  "other": 49
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.51,
+                "dir_counts": {
+                  "U": 5,
+                  "R": 3,
+                  "D": 2,
+                  "L": 2,
+                  "other": 51
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.37,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.5,
+                "dir_counts": {
+                  "U": 5,
+                  "R": 3,
+                  "D": 2,
+                  "L": 3,
+                  "other": 50
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.36,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.5,
+                "dir_counts": {
+                  "U": 6,
+                  "R": 3,
+                  "D": 3,
+                  "L": 2,
+                  "other": 50
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.06,
+              "2": 0.08,
+              "3": 0.02,
+              "4": 0.04,
+              "5": 0.08
+            },
+            "open_loop_accuracy": {
+              "1": 0.06,
+              "2": 0.1,
+              "3": 0.02,
+              "4": 0.1,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 0.99,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": 0.7436012269934464,
+              "dead_tokens": 4
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.0,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.044444444444444446,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_e3_scale100",
+          "seed": 456,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_e3_scale100_seed456.pt",
+          "config": {
+            "num_train": 3000,
+            "epochs": 100,
+            "policy_lr_scale": 1.0,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 169.94089245796204,
+          "final_loss": 5.881308575471242,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.59,
+            "id_transf": 0.09,
+            "id_self_ex_tts": 0.7,
+            "id_transf_tts": 0.04,
+            "comp_self_ex": 0.2,
+            "comp_transf": 0.03,
+            "comp_self_ex_tts": 0.46,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.23,
+            "length_transf": 0.02,
+            "length_self_ex_tts": 0.46,
+            "length_transf_tts": 0.06
+          },
+          "physics": {
+            "action_primitiveness": 0.2638888888888889,
+            "code_primitive_alignment": [
+              [
+                26,
+                0,
+                14,
+                10
+              ],
+              [
+                17,
+                1,
+                15,
+                12
+              ],
+              [
+                21,
+                1,
+                11,
+                9
+              ],
+              [
+                20,
+                1,
+                15,
+                12
+              ],
+              [
+                22,
+                1,
+                14,
+                10
+              ],
+              [
+                21,
+                0,
+                13,
+                13
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 1,
+              "D": 1,
+              "L": 5
+            },
+            "code_usage_probabilities": [
+              0.3111111111111111,
+              0.03888888888888889,
+              0.08888888888888889,
+              0.013888888888888888,
+              0.3888888888888889,
+              0.15833333333333333
+            ],
+            "codebook_entropy": 2.053212224570284,
+            "dead_tokens": [],
+            "dominant_tokens": [
+              0,
+              4
+            ],
+            "static_accuracy_overall": 0.1527777777777778,
+            "static_accuracy_per_primitive": {
+              "U": 0.28888888888888886,
+              "R": 0.011111111111111112,
+              "D": 0.16666666666666666,
+              "L": 0.14444444444444443
+            },
+            "static_accuracy_interior": 0.14453125,
+            "static_accuracy_boundary": 0.17307692307692307,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.27,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.26,
+                "dir_counts": {
+                  "U": 26,
+                  "R": 0,
+                  "D": 14,
+                  "L": 10,
+                  "other": 23
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.3,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.25,
+                "dir_counts": {
+                  "U": 17,
+                  "R": 1,
+                  "D": 15,
+                  "L": 12,
+                  "other": 25
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.24,
+                "dir_counts": {
+                  "U": 21,
+                  "R": 1,
+                  "D": 11,
+                  "L": 9,
+                  "other": 24
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.29,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.23,
+                "dir_counts": {
+                  "U": 20,
+                  "R": 1,
+                  "D": 15,
+                  "L": 12,
+                  "other": 23
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.28,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.25,
+                "dir_counts": {
+                  "U": 22,
+                  "R": 1,
+                  "D": 14,
+                  "L": 10,
+                  "other": 25
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.28,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.25,
+                "dir_counts": {
+                  "U": 21,
+                  "R": 0,
+                  "D": 13,
+                  "L": 13,
+                  "other": 25
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.2,
+              "2": 0.18,
+              "3": 0.08,
+              "4": 0.28,
+              "5": 0.16
+            },
+            "open_loop_accuracy": {
+              "1": 0.2,
+              "2": 0.0,
+              "3": 0.04,
+              "4": 0.02,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": true,
+              "entropy": 2.053212224570284,
+              "dead_tokens": 0
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.09,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.1527777777777778,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        }
+      ]
+    },
+    "exp_c_dataset10k": {
+      "exp_id": "exp_c_dataset10k",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "config": {
+        "num_train": 10000,
+        "epochs": 100,
+        "policy_lr_scale": 0.5,
+        "batch_size": 128,
+        "lambda_rec": 1.0,
+        "lambda_vq": 1.0,
+        "lambda_grounding": 0.1,
+        "lambda_mdl": 0.95
+      },
+      "train_time_sec": {
+        "mean": 572.9290045102438,
+        "std": 16.494120850932525,
+        "raw": [
+          565.7994558811188,
+          557.2594037055969,
+          595.7281539440155
+        ]
+      },
+      "final_loss": {
+        "mean": 8.748480963304576,
+        "std": 5.298263030068217,
+        "raw": [
+          8.656311469742015,
+          15.28309522701215,
+          2.3060361931595623
+        ]
+      },
+      "vae_reconstruction": {
+        "mean": 0.9966666666666667,
+        "std": 0.004714045207910321,
+        "raw": [
+          1.0,
+          0.99,
+          1.0
+        ]
+      },
+      "otib": {
+        "id_transf": {
+          "mean": 0.049999999999999996,
+          "std": 0.050990195135927854,
+          "raw": [
+            0.12,
+            0.0,
+            0.03
+          ]
+        },
+        "id_self_ex": {
+          "mean": 0.4533333333333333,
+          "std": 0.37747700445045507,
+          "raw": [
+            0.4,
+            0.02,
+            0.94
+          ]
+        },
+        "comp_transf": {
+          "mean": 0.016666666666666666,
+          "std": 0.004714045207910317,
+          "raw": [
+            0.01,
+            0.02,
+            0.02
+          ]
+        },
+        "comp_self_ex": {
+          "mean": 0.16666666666666666,
+          "std": 0.17211107524567446,
+          "raw": [
+            0.04,
+            0.05,
+            0.41
+          ]
+        },
+        "length_transf": {
+          "mean": 0.06999999999999999,
+          "std": 0.03741657386773942,
+          "raw": [
+            0.06,
+            0.12,
+            0.03
+          ]
+        },
+        "length_self_ex": {
+          "mean": 0.25333333333333335,
+          "std": 0.16027753706895076,
+          "raw": [
+            0.14,
+            0.14,
+            0.48
+          ]
+        },
+        "id_transf_tts": {
+          "mean": 0.03333333333333333,
+          "std": 0.047140452079103175,
+          "raw": [
+            0.1,
+            0.0,
+            0.0
+          ]
+        },
+        "id_self_ex_tts": {
+          "mean": 0.5266666666666667,
+          "std": 0.39203174474637753,
+          "raw": [
+            0.54,
+            0.04,
+            1.0
+          ]
+        },
+        "comp_transf_tts": {
+          "mean": 0.02,
+          "std": 0.016329931618554522,
+          "raw": [
+            0.0,
+            0.02,
+            0.04
+          ]
+        },
+        "comp_self_ex_tts": {
+          "mean": 0.27999999999999997,
+          "std": 0.34097898273451793,
+          "raw": [
+            0.08,
+            0.0,
+            0.76
+          ]
+        },
+        "length_transf_tts": {
+          "mean": 0.03333333333333333,
+          "std": 0.018856180831641266,
+          "raw": [
+            0.02,
+            0.06,
+            0.02
+          ]
+        },
+        "length_self_ex_tts": {
+          "mean": 0.35333333333333333,
+          "std": 0.2876726534718856,
+          "raw": [
+            0.16,
+            0.14,
+            0.76
+          ]
+        }
+      },
+      "physics": {
+        "action_primitiveness": {
+          "mean": 0.2203703703703704,
+          "std": 0.18403811408195386,
+          "raw": [
+            0.125,
+            0.058333333333333334,
+            0.4777777777777778
+          ]
+        },
+        "codebook_entropy": {
+          "mean": 0.6740903138218685,
+          "std": 0.953307664071222,
+          "raw": [
+            -0.0,
+            -0.0,
+            2.0222709414656053
+          ]
+        },
+        "static_acc_overall": {
+          "mean": 0.13055555555555556,
+          "std": 0.07139843573576667,
+          "raw": [
+            0.10555555555555556,
+            0.058333333333333334,
+            0.22777777777777777
+          ]
+        },
+        "static_acc_interior": {
+          "mean": 0.13411458333333334,
+          "std": 0.0970729105188323,
+          "raw": [
+            0.0859375,
+            0.046875,
+            0.26953125
+          ]
+        },
+        "static_acc_boundary": {
+          "mean": 0.1217948717948718,
+          "std": 0.027571555343085346,
+          "raw": [
+            0.15384615384615385,
+            0.08653846153846154,
+            0.125
+          ]
+        }
+      },
+      "rollouts": {
+        "tf_acc_h1": {
+          "mean": 0.13333333333333333,
+          "std": 0.09977753031397177,
+          "raw": [
+            0.16,
+            0.0,
+            0.24
+          ]
+        },
+        "tf_acc_h3": {
+          "mean": 0.11333333333333333,
+          "std": 0.07363574011458174,
+          "raw": [
+            0.2,
+            0.02,
+            0.12
+          ]
+        },
+        "tf_acc_h5": {
+          "mean": 0.10666666666666667,
+          "std": 0.0679869268479038,
+          "raw": [
+            0.08,
+            0.04,
+            0.2
+          ]
+        },
+        "ol_acc_h1": {
+          "mean": 0.13333333333333333,
+          "std": 0.09977753031397177,
+          "raw": [
+            0.16,
+            0.0,
+            0.24
+          ]
+        },
+        "ol_acc_h3": {
+          "mean": 0.02666666666666667,
+          "std": 0.03771236166328253,
+          "raw": [
+            0.08,
+            0.0,
+            0.0
+          ]
+        },
+        "ol_acc_h5": {
+          "mean": 0.02,
+          "std": 0.016329931618554522,
+          "raw": [
+            0.04,
+            0.0,
+            0.02
+          ]
+        }
+      },
+      "gates": {
+        "Gate_A_representation": true,
+        "Gate_B_discrete_specialization": false,
+        "Gate_C_otib_functionality": false,
+        "Gate_D_transition_sanity": false,
+        "Gate_F_no_identity_collapse": true
+      },
+      "per_seed_eval": [
+        {
+          "exp_name": "exp_c_dataset10k",
+          "seed": 42,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_c_dataset10k_seed42.pt",
+          "config": {
+            "num_train": 10000,
+            "epochs": 100,
+            "policy_lr_scale": 0.5,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 565.7994558811188,
+          "final_loss": 8.656311469742015,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.4,
+            "id_transf": 0.12,
+            "id_self_ex_tts": 0.54,
+            "id_transf_tts": 0.1,
+            "comp_self_ex": 0.04,
+            "comp_transf": 0.01,
+            "comp_self_ex_tts": 0.08,
+            "comp_transf_tts": 0.0,
+            "length_self_ex": 0.14,
+            "length_transf": 0.06,
+            "length_self_ex_tts": 0.16,
+            "length_transf_tts": 0.02
+          },
+          "physics": {
+            "action_primitiveness": 0.125,
+            "code_primitive_alignment": [
+              [
+                34,
+                2,
+                0,
+                1
+              ],
+              [
+                33,
+                2,
+                0,
+                2
+              ],
+              [
+                30,
+                2,
+                0,
+                1
+              ],
+              [
+                31,
+                2,
+                0,
+                2
+              ],
+              [
+                33,
+                1,
+                0,
+                2
+              ],
+              [
+                31,
+                2,
+                0,
+                1
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 0,
+              "D": 0,
+              "L": 1
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "codebook_entropy": -0.0,
+            "dead_tokens": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "dominant_tokens": [
+              5
+            ],
+            "static_accuracy_overall": 0.10555555555555556,
+            "static_accuracy_per_primitive": {
+              "U": 0.37777777777777777,
+              "R": 0.022222222222222223,
+              "D": 0.0,
+              "L": 0.022222222222222223
+            },
+            "static_accuracy_interior": 0.0859375,
+            "static_accuracy_boundary": 0.15384615384615385,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.07,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.56,
+                "dir_counts": {
+                  "U": 34,
+                  "R": 2,
+                  "D": 0,
+                  "L": 1,
+                  "other": 56
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.07,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.56,
+                "dir_counts": {
+                  "U": 33,
+                  "R": 2,
+                  "D": 0,
+                  "L": 2,
+                  "other": 56
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.07,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.6,
+                "dir_counts": {
+                  "U": 30,
+                  "R": 2,
+                  "D": 0,
+                  "L": 1,
+                  "other": 60
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.08,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.57,
+                "dir_counts": {
+                  "U": 31,
+                  "R": 2,
+                  "D": 0,
+                  "L": 2,
+                  "other": 57
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.08,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.56,
+                "dir_counts": {
+                  "U": 33,
+                  "R": 1,
+                  "D": 0,
+                  "L": 2,
+                  "other": 56
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.07,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.59,
+                "dir_counts": {
+                  "U": 31,
+                  "R": 2,
+                  "D": 0,
+                  "L": 1,
+                  "other": 59
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.16,
+              "2": 0.08,
+              "3": 0.2,
+              "4": 0.16,
+              "5": 0.08
+            },
+            "open_loop_accuracy": {
+              "1": 0.16,
+              "2": 0.0,
+              "3": 0.08,
+              "4": 0.02,
+              "5": 0.04
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": -0.0,
+              "dead_tokens": 5
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.12,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.10555555555555556,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_c_dataset10k",
+          "seed": 123,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_c_dataset10k_seed123.pt",
+          "config": {
+            "num_train": 10000,
+            "epochs": 100,
+            "policy_lr_scale": 0.5,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 557.2594037055969,
+          "final_loss": 15.28309522701215,
+          "vae_reconstruction_acc": 0.99,
+          "otib": {
+            "id_self_ex": 0.02,
+            "id_transf": 0.0,
+            "id_self_ex_tts": 0.04,
+            "id_transf_tts": 0.0,
+            "comp_self_ex": 0.05,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.0,
+            "comp_transf_tts": 0.02,
+            "length_self_ex": 0.14,
+            "length_transf": 0.12,
+            "length_self_ex_tts": 0.14,
+            "length_transf_tts": 0.06
+          },
+          "physics": {
+            "action_primitiveness": 0.058333333333333334,
+            "code_primitive_alignment": [
+              [
+                11,
+                5,
+                3,
+                2
+              ],
+              [
+                11,
+                5,
+                3,
+                2
+              ],
+              [
+                11,
+                5,
+                3,
+                2
+              ],
+              [
+                11,
+                5,
+                3,
+                2
+              ],
+              [
+                11,
+                5,
+                3,
+                2
+              ],
+              [
+                11,
+                5,
+                3,
+                2
+              ]
+            ],
+            "prim_to_code": {
+              "U": 0,
+              "R": 0,
+              "D": 0,
+              "L": 0
+            },
+            "code_usage_probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "codebook_entropy": -0.0,
+            "dead_tokens": [
+              0,
+              1,
+              2,
+              3,
+              5
+            ],
+            "dominant_tokens": [
+              4
+            ],
+            "static_accuracy_overall": 0.058333333333333334,
+            "static_accuracy_per_primitive": {
+              "U": 0.12222222222222222,
+              "R": 0.05555555555555555,
+              "D": 0.03333333333333333,
+              "L": 0.022222222222222223
+            },
+            "static_accuracy_interior": 0.046875,
+            "static_accuracy_boundary": 0.08653846153846154,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 5,
+                  "D": 3,
+                  "L": 2,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 5,
+                  "D": 3,
+                  "L": 2,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 5,
+                  "D": 3,
+                  "L": 2,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 5,
+                  "D": 3,
+                  "L": 2,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 5,
+                  "D": 3,
+                  "L": 2,
+                  "other": 45
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.34,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.45,
+                "dir_counts": {
+                  "U": 11,
+                  "R": 5,
+                  "D": 3,
+                  "L": 2,
+                  "other": 45
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.0,
+              "2": 0.1,
+              "3": 0.02,
+              "4": 0.04,
+              "5": 0.04
+            },
+            "open_loop_accuracy": {
+              "1": 0.0,
+              "2": 0.16,
+              "3": 0.0,
+              "4": 0.12,
+              "5": 0.0
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 0.99,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": false,
+              "entropy": -0.0,
+              "dead_tokens": 5
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.0,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.058333333333333334,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        },
+        {
+          "exp_name": "exp_c_dataset10k",
+          "seed": 456,
+          "ckpt_path": "C:\\Researches\\Interact\\reproduction\\recovery\\checkpoints\\exp_c_dataset10k_seed456.pt",
+          "config": {
+            "num_train": 10000,
+            "epochs": 100,
+            "policy_lr_scale": 0.5,
+            "batch_size": 128,
+            "lambda_rec": 1.0,
+            "lambda_vq": 1.0,
+            "lambda_grounding": 0.1,
+            "lambda_mdl": 0.95
+          },
+          "train_time_sec": 595.7281539440155,
+          "final_loss": 2.3060361931595623,
+          "vae_reconstruction_acc": 1.0,
+          "otib": {
+            "id_self_ex": 0.94,
+            "id_transf": 0.03,
+            "id_self_ex_tts": 1.0,
+            "id_transf_tts": 0.0,
+            "comp_self_ex": 0.41,
+            "comp_transf": 0.02,
+            "comp_self_ex_tts": 0.76,
+            "comp_transf_tts": 0.04,
+            "length_self_ex": 0.48,
+            "length_transf": 0.03,
+            "length_self_ex_tts": 0.76,
+            "length_transf_tts": 0.02
+          },
+          "physics": {
+            "action_primitiveness": 0.4777777777777778,
+            "code_primitive_alignment": [
+              [
+                8,
+                5,
+                17,
+                11
+              ],
+              [
+                4,
+                11,
+                7,
+                8
+              ],
+              [
+                17,
+                2,
+                13,
+                7
+              ],
+              [
+                4,
+                7,
+                12,
+                17
+              ],
+              [
+                37,
+                4,
+                8,
+                8
+              ],
+              [
+                17,
+                7,
+                10,
+                11
+              ]
+            ],
+            "prim_to_code": {
+              "U": 4,
+              "R": 1,
+              "D": 0,
+              "L": 3
+            },
+            "code_usage_probabilities": [
+              0.1111111111111111,
+              0.075,
+              0.05277777777777778,
+              0.058333333333333334,
+              0.5277777777777778,
+              0.175
+            ],
+            "codebook_entropy": 2.0222709414656053,
+            "dead_tokens": [],
+            "dominant_tokens": [
+              4
+            ],
+            "static_accuracy_overall": 0.22777777777777777,
+            "static_accuracy_per_primitive": {
+              "U": 0.4111111111111111,
+              "R": 0.12222222222222222,
+              "D": 0.18888888888888888,
+              "L": 0.18888888888888888
+            },
+            "static_accuracy_interior": 0.26953125,
+            "static_accuracy_boundary": 0.125,
+            "token_diagnostics": [
+              {
+                "code_idx": 0,
+                "stationary_rate": 0.17,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.42,
+                "dir_counts": {
+                  "U": 8,
+                  "R": 5,
+                  "D": 17,
+                  "L": 11,
+                  "other": 42
+                }
+              },
+              {
+                "code_idx": 1,
+                "stationary_rate": 0.03,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.67,
+                "dir_counts": {
+                  "U": 4,
+                  "R": 11,
+                  "D": 7,
+                  "L": 8,
+                  "other": 67
+                }
+              },
+              {
+                "code_idx": 2,
+                "stationary_rate": 0.26,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.35,
+                "dir_counts": {
+                  "U": 17,
+                  "R": 2,
+                  "D": 13,
+                  "L": 7,
+                  "other": 35
+                }
+              },
+              {
+                "code_idx": 3,
+                "stationary_rate": 0.03,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.57,
+                "dir_counts": {
+                  "U": 4,
+                  "R": 7,
+                  "D": 12,
+                  "L": 17,
+                  "other": 57
+                }
+              },
+              {
+                "code_idx": 4,
+                "stationary_rate": 0.11,
+                "dominant_movement": "U",
+                "dominant_accuracy": 0.37,
+                "dir_counts": {
+                  "U": 37,
+                  "R": 4,
+                  "D": 8,
+                  "L": 8,
+                  "other": 32
+                }
+              },
+              {
+                "code_idx": 5,
+                "stationary_rate": 0.05,
+                "dominant_movement": "other",
+                "dominant_accuracy": 0.5,
+                "dir_counts": {
+                  "U": 17,
+                  "R": 7,
+                  "D": 10,
+                  "L": 11,
+                  "other": 50
+                }
+              }
+            ]
+          },
+          "rollouts": {
+            "teacher_forced_accuracy": {
+              "1": 0.24,
+              "2": 0.24,
+              "3": 0.12,
+              "4": 0.18,
+              "5": 0.2
+            },
+            "open_loop_accuracy": {
+              "1": 0.24,
+              "2": 0.04,
+              "3": 0.0,
+              "4": 0.0,
+              "5": 0.02
+            }
+          },
+          "gates": {
+            "Gate_A_representation": {
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.95
+            },
+            "Gate_B_discrete_specialization": {
+              "passed": true,
+              "entropy": 2.0222709414656053,
+              "dead_tokens": 0
+            },
+            "Gate_C_otib_functionality": {
+              "passed": false,
+              "id_transf": 0.03,
+              "threshold": 0.25
+            },
+            "Gate_D_transition_sanity": {
+              "passed": false,
+              "static_acc": 0.22777777777777777,
+              "threshold": 0.25
+            },
+            "Gate_F_no_identity_collapse": {
+              "passed": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

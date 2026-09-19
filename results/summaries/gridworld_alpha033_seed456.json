@@ -1,0 +1,130 @@
+{
+  "config": {
+    "experiment_name": "gridworld_alpha033",
+    "seed": 42,
+    "domain": "gridworld",
+    "alpha": 0.33,
+    "grid_size": 10,
+    "state_dim": 32,
+    "action_dim": 16,
+    "hidden_dim": 32,
+    "ff_dim": 128,
+    "dropout": 0.1,
+    "codebook_size": 6,
+    "k_train": 4,
+    "k_eval_id": 4,
+    "k_eval_comp": 4,
+    "k_eval_length": 10,
+    "learning_rate": 0.0005,
+    "policy_lr_scale": 0.25,
+    "transition_lr_scale": 1.0,
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 50,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "commitment_cost": 0.25,
+    "gumbel_tau_start": 0.3,
+    "gumbel_tau_end": 0.1,
+    "lambda_rec": 1.0,
+    "lambda_grounding": 0.1,
+    "lambda_vq": 1.0,
+    "lambda_mdl": 0.95,
+    "num_train": 10000,
+    "num_id_test": 1000,
+    "num_comp_test": 1000,
+    "num_length_test": 2000,
+    "tts_budget": 64,
+    "tts_temperature": 1.0,
+    "actual_num_train": 3000,
+    "actual_epochs": 35,
+    "actual_eval_samples": 600
+  },
+  "alpha": 0.33,
+  "seed": 456,
+  "neo_train_time": 104.89917826652527,
+  "methods": {
+    "Disc-Mono": {
+      "id_self_ex": 0.03666666666666667,
+      "id_transf": 0.045,
+      "comp_self_ex": 0.03666666666666667,
+      "comp_transf": 0.041666666666666664,
+      "length_self_ex": 0.025,
+      "length_transf": 0.021666666666666667
+    },
+    "Cont-Mono": {
+      "id_self_ex": 0.94,
+      "id_transf": 0.01,
+      "comp_self_ex": 0.89,
+      "comp_transf": 0.01,
+      "length_self_ex": 0.8733333333333333,
+      "length_transf": 0.011666666666666667
+    },
+    "Cont-Mono-Opt": {
+      "id_self_ex": 0.9816666666666667,
+      "id_transf": 0.011666666666666667,
+      "comp_self_ex": 0.9716666666666667,
+      "comp_transf": 0.011666666666666667,
+      "length_self_ex": 0.9716666666666667,
+      "length_transf": 0.008333333333333333
+    },
+    "NEO": {
+      "id_self_ex": 0.2966666666666667,
+      "id_transf": 0.05,
+      "comp_self_ex": 0.11333333333333333,
+      "comp_transf": 0.02,
+      "length_self_ex": 0.18166666666666667,
+      "length_transf": 0.06333333333333334
+    },
+    "NEO-S": {
+      "id_self_ex": 0.3566666666666667,
+      "id_transf": 0.05,
+      "comp_self_ex": 0.175,
+      "comp_transf": 0.02,
+      "length_self_ex": 0.27666666666666667,
+      "length_transf": 0.06833333333333333
+    }
+  },
+  "neo_primitiveness": 0.18611111111111112,
+  "neo_alignment_matrix": [
+    [
+      19,
+      1,
+      9,
+      5
+    ],
+    [
+      17,
+      1,
+      10,
+      7
+    ],
+    [
+      22,
+      1,
+      10,
+      4
+    ],
+    [
+      15,
+      0,
+      7,
+      7
+    ],
+    [
+      14,
+      2,
+      10,
+      8
+    ],
+    [
+      19,
+      1,
+      8,
+      5
+    ]
+  ],
+  "actual_train_samples": 3000,
+  "actual_epochs": 35,
+  "actual_eval_samples": 600
+}

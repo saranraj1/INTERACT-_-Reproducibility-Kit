@@ -1,0 +1,79 @@
+{
+  "experiment_id": "INTERACT-1A",
+  "protocol_version": "1.0 (Immutable)",
+  "freeze_timestamp": "2026-09-10T14:30:00",
+  "status": "FROZEN",
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "alpha": 0.33,
+  "num_train": 3000,
+  "epochs": 35,
+  "device": "cpu",
+  "architecture": "NeuralTheorizer (StateVAE + TheoryProgrammer + VectorQuantizer + ProgramExecutor)",
+  "intervention_definition": {
+    "affected_primitive": "move_right",
+    "original_vector": [
+      0,
+      1
+    ],
+    "intervened_vector": [
+      0,
+      -1
+    ],
+    "untouched_primitives": [
+      "move_up",
+      "move_down",
+      "move_left"
+    ],
+    "mathematical_identity": "T'(s, R) == T(s, L) for all 100 states"
+  },
+  "primary_results": {
+    "delta_seed42": 0.001676,
+    "delta_seed123": -0.005761,
+    "delta_seed456": -0.025042,
+    "mean_delta_collateral": -0.009709,
+    "sample_sd": 0.01379,
+    "descriptive_se_mean": 0.007961
+  },
+  "epsilon_tiers": {
+    "strict": 0.01,
+    "primary_practical_equiv": 0.025,
+    "relaxed": 0.05
+  },
+  "outcome_classification": "Outcome A (Localized Functional Preservation)",
+  "provenance_status": "SUPPORTED BUT INCOMPLETE",
+  "zero_adaptation_statement": "Zero training, fine-tuning, optimizer updates, loss backward passes, or parameter alterations were executed during INTERACT-1A evaluation. All models were evaluated strictly with frozen weights in eval mode under torch.no_grad.",
+  "checkpoint_hashes": {
+    "neo_seed42": "57c07dd72c9e54916d27d3df2458d5fcd9cd8ca7372918d92274308c7870849b",
+    "neo_seed123": "262e49372473160ee800f1727146edb8ed5506166ef39d841d4ad89f4125f024",
+    "neo_seed456": "9deb1a3035a378dfbb2b73bc093c8b4fac57a020c8d979ffdd4fcbc18191a187",
+    "vae_seed42": "66cc8bc25e5caaeb791edef86254cc6e1ad7967bb6ced1910636a4926384aa14",
+    "vae_seed123": "10fc9d708a9d3bc29de70c3ec72eed52223e7528c545083cbfc42d9394ee86cf",
+    "vae_seed456": "dca1f1643ca53a55165932d09469fc05d9c76fdc69f96eede8f91566537d40b4"
+  },
+  "manifest_hashes": {
+    "manifest_seed42": "128f874c62a99f75d39b49a901b5d7bf9881c3e5e9b3fa8e21e43f84a171dabe",
+    "manifest_seed123": "aa1d6a962b2f1f0d1cbdd91cc3bc776b488f1387044a796ff16542b84f0ef6e0",
+    "manifest_seed456": "06241cfbbc14f31497bc8b5455197ea8d5c640191d87832344938005bea456e3"
+  },
+  "artifact_files": {
+    "report": "INTERACT1A_REPORT.md",
+    "report_sha256": "8c7cd81261ffab7b18df7095a2cb7eacb58cc7fef7b7cf76691ba274ede83eef",
+    "audit": "INTERACT1A_INTEGRITY_AUDIT.md",
+    "audit_sha256": "1bc8b4bf4af2ba7bbf86bc0444b0db7ab9da7231e8a73fb6e4b592abe67986fa",
+    "summary_multiseed": "summary_multiseed.json",
+    "raw_tf_transitions": [
+      "raw_tf_transitions_seed42.json",
+      "raw_tf_transitions_seed123.json",
+      "raw_tf_transitions_seed456.json"
+    ],
+    "raw_ol_trajectories": [
+      "raw_ol_trajectories_seed42.json",
+      "raw_ol_trajectories_seed123.json",
+      "raw_ol_trajectories_seed456.json"
+    ]
+  }
+}
