@@ -11,13 +11,12 @@
 \geometry{margin=1in}
 \setlength{\emergencystretch}{2em}
 
-% Floating element fraction tuning for clean multi-table layout
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.75}
 
-\title{\textbf{Empirical Evaluation of Spatial Grounding, Sample Multiplicity, and Optimizer Exposure in a Continuous-Latent World Model}}
+\title{\textbf{Causal Isolation and Recovery of Compositional Spatial Grounding in a Continuous-Latent World Model}}
 \author{
     \textbf{Saran Raj U} \\
     Department of Artificial Intelligence and Data Science \\
@@ -31,185 +30,161 @@
 \maketitle
 
 \begin{abstract}
-Learning executable spatial dynamics from observation requires grounding discrete transition operators onto continuous perceptual representations. We investigate the failure of the Neural Event Ontology (NEO) framework to achieve out-of-distribution compositional transfer on the Observation-Transition-Induction Benchmark (OTIB). Forensic auditing identified implementation defects, gradient-routing instabilities, and substantial spatial variation within the pre-trained State Variational Autoencoder ($\text{StateVAE}$) latent manifold, where coordinate translations exhibit substantial departures from translation-consistent latent displacement structure. To test whether isolating transition learning could resolve spatial grounding, Experiment E3 trained a FiLM-MLP executor under direct target supervision on 80 training cells. E3 achieved $100.00\%$ stability on synthetic null transitions but failed its pre-registered spatial grounding benchmark on 20 held-out cells ($75.03\% \pm 8.90\%$ vs. $\ge 98.0\%$). Consequently, Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied. To determine whether this deficit was attributable to finite sample multiplicity or optimizer under-exposure, Experiment E4 executed a pre-registered $2 \times 2$ factorial intervention over empirical pool size ($N \in \{2,500, 10,000\}$) and optimizer step budget ($S \in \{1,000, 4,000\}$) across three authorized seeds. Quadrupling empirical pool size produced modest transfer gains ($+4.20\% \pm 6.24\%$), whereas quadrupling optimizer updates yielded no improvement ($-1.50\% \pm 2.36\%$). Under the maximum tested pool size and optimizer exposure ($N=10,000, S=4,000$), held-out cardinal accuracy reached $78.40\% \pm 4.35\%$, and the deficit remained approximately 20 percentage points relative to the 98\% benchmark. These results provide evidence against insufficient sample multiplicity or optimizer exposure as the primary explanation for the spatial deficit within the tested configuration. The findings constrain exposure-based explanations while preserving causal uncertainty regarding the unique underlying failure mechanism.
+Learning executable spatial operators from observational trajectories requires grounding discrete transition codes onto a continuous perceptual representation. We audit and resolve why the Neural Event Ontology (NEO) framework fails compositional out-of-distribution (OOD) transfer on the $10 \times 10$ GridWorld Observation-Transition-Induction Benchmark (OTIB). Forensic source auditing uncovered four baseline implementation defects: inverted Minimum Description Length (MDL) horizon penalties, an identically zero Vector Quantization (VQ) commitment loss, probability clamping prior to logarithm computation, and unseeded dataset sampling. Repairing all four defects across three seeds ($\alpha = 0.33$, $N=3,000$) raised compositional OOD transfer only from $2.44\% \pm 0.52\%$ to $4.28\% \pm 0.63\%$. Decoupled supervision in Experiment E3 (frozen pre-trained StateVAE latents, 56,736-parameter FiLM-MLP executor) achieved $100.00\%$ null stability but stalled at $75.03\% \pm 8.90\%$ held-out cardinal accuracy, failing its pre-registered $98.0\%$ Stage-1 gate. Experiment E4 ($N \in \{2,500, 10,000\}$, $S \in \{1,000, 4,000\}$) and a 10-seed confirmation suite ($51.05\%\text{--}54.97\% \pm 30.40\%$) refuted softmax underflow, validation target overlap ($70.80\%\text{--}74.13\%$), and sample/step scaling as primary causes, exposing severe cross-seed sensitivity governed by StateVAE latent non-equivariance (mean pairwise cosine $+0.0065$, interior norm $\text{CV} = 0.200\text{--}0.254$). Finally, Experiment E5 closes the causal loop: regularizing the identical CNN StateVAE with training-cell transition equivariance ($\cos = 0.996\text{--}0.998$, $\text{CV} = 0.006\text{--}0.014$) raises Stage-1 FiLM-MLP held-out accuracy to $99.17\% \pm 0.72\%$. Across high-exposure ($N=10,000$) OTIB runs, equivariant latents remain insufficient under joint optimization ($34.11\% \pm 16.70\%$ Comp OOD) but achieve $\mathbf{93.94\% \pm 9.64\%}$ Compositional OOD (and $\mathbf{98.56\% \pm 0.69\%}$ under linear coordinate latents) with $100.00\%$ action primitiveness when paired with decoupled two-stage induction. Extending evaluation beyond $10 \times 10$ GridWorld in Experiment E6, staged multi-step equivariant grounding transfers cleanly to a $16 \times 16$ Continuous Gaussian-Blob Visual Arena with continuous sub-pixel jitter and a contiguous $6 \times 6$ holdout ($\mathbf{81.50\% \pm 6.36\%}$ Comp OOD vs.\ $4.72\%$ standard joint and $9.67\%$ equiv-joint), and restores $100.00\%$ held-out Stage-1 execution and $\mathbf{95.67\% \pm 2.18\%}$ \texttt{NEO-S} Comp OOD on 1D perceptual \texttt{OTIB-Arithmetic}, while isolating two structural scope boundaries: local receptive-field dead zones across wide 1D holes ($3.8\%\text{--}5.4\%$) and collinear multi-scale gradient capture in amortized Gumbel-STE ($30.78\%$).
 \end{abstract}
 
 \section{Introduction}
-A central aspiration of neurosymbolic reinforcement learning and cognitive system design is the induction of discrete, causal world models directly from high-dimensional observational streams~\cite{ha2018worldmodels,lake2017building,scholkopf2021toward}. In these paradigms, perceptual neural networks extract continuous state representations, over which a symbolic or neurosymbolic program programmer induces transition rules that explain environment dynamics~\cite{asai2018classical,nye2020learning,baek2026learning}. A core requirement of such world models is systematic spatial generalization: once an action's semantic operation is acquired, its directional effect must generalize across all spatial coordinates, including states unseen during rule induction.
+Neurosymbolic world modeling aims to distill discrete, compositional transition rules from continuous sensory streams~\cite{ha2018worldmodels,lake2017building,scholkopf2021toward}. Architectures such as Classical Latplan~\cite{asai2018classical}, sketch-based program synthesizers~\cite{nye2020learning}, and the Neural Event Ontology (NEO)~\cite{baek2026learning} couple a continuous state encoder~\cite{kingma2013auto} with discrete action quantization~\cite{vandenOord2017neural} and a feature-wise linear modulation (FiLM) transition network~\cite{perez2018film}. A minimal test of systematic generalization in this regime is whether an action operator learned from observational support trajectories transfers reliably when invoked at unseen spatial coordinates.
 
-In the reproduced NEO configuration, joint training of continuous perceptual models and discrete program executors from observational rollouts exhibited collapse into degenerate equilibria. A primary failure mode is identity collapse, wherein discrete action tokens fail to specialize and continuous executors default to identity mapping ($\hat{s}_{t+1} \approx s_t$). Diagnosing such systems purely through end-to-end task completion or visual reconstruction fidelity can be misleading: a representation may achieve low pixel reconstruction loss while failing to preserve the geometric symmetries required for compositional spatial transfer.
-
-The INTERACT research program was initiated to investigate the causal failure modes of the Neural Event Ontology (NEO) architecture on the Observation-Transition-Induction Benchmark (OTIB)~\cite{baek2026learning}. Rather than relying on observational post-hoc analyses, INTERACT executed a series of prospective, frozen interventional experiments. This paper documents the empirical trajectory of the investigation, focusing on decoupled executor grounding (Experiment E3) and the factorial evaluation of empirical sample multiplicity and optimizer exposure (Experiment E4).
+Reproduced NEO baselines exhibited near-total compositional OOD failure ($2.44\% \pm 0.52\%$ transfer at $\alpha=0.33$) despite clean pixel reconstruction in the underlying State Variational Autoencoder (StateVAE). Rather than tuning hyperparameters opportunistically, we executed a forensic codebase audit, pre-registered causal isolation studies (Experiments E3 and E4), a multi-seed confirmation suite, and a closed-loop constructive recovery evaluation (Experiment E5). The overall experimental workflow is summarized in Figure~\ref{fig:pipeline}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figure1_pipeline.pdf}
-\caption{\textbf{INTERACT Experimental Pipeline.} (A) Original joint NEO training pipeline where observational frames $(x, y)$ pass through frozen StateVAE latents to jointly optimize a TheoryProgrammer, a discrete codebook, and a continuous ProgramExecutor. (B) Decoupled Experiment E3 isolating Stage-1 transition grounding under direct target supervision on 80 training cells ($\mathcal{S}_{\text{train}}$) with a strict pre-registered gate ($\ge 98.0\%$). Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied. (C) Experiment E4 evaluating a $2 \times 2$ factorial intervention over sample-pool multiplicity ($N \in \{2,500, 10,000\}$) and optimizer exposure ($S \in \{1,000, 4,000\}$) across three authorized seeds.}
+\caption{\textbf{INTERACT Causal Isolation Pipeline.} (A) Joint NEO baseline on $10 \times 10$ GridWorld ($\alpha=0.33$): repairing four codebase defects lifts compositional OOD transfer only from $2.44\% \pm 0.52\%$ to $4.28\% \pm 0.63\%$. (B) Experiment E3 decouples Stage-1 FiLM-MLP executor grounding over 80 training cells ($320$ valid tuples); failure against the $98.0\%$ held-out cardinal gate halts Stage-2 induction on unregularized StateVAE latents. (C) Experiment E4 ($N \in \{2,500, 10,000\}$, $S \in \{1,000, 4,000\}$) and confirmation controls isolate latent non-equivariance prior to constructive Stage-2 recovery in Experiment E5 (Figure~\ref{fig:e5_closure}).}
 \label{fig:pipeline}
 \end{figure}
 
-\section{NEO Reproduction and Forensic Investigation}
-Reproduction of the original NEO substrate on a deterministic $10 \times 10$ GridWorld recorded 0.00\% accuracy on the evaluated out-of-distribution compositional-transfer conditions across the authorized seeds. Subsequent forensic audits established the following distinct epistemic tiers:
+\section{NEO Reproduction Forensics and Latent Geometry}
 
-\subsection{Directly Verified Empirical Phenotypes}
+\subsection{Verified Baseline Implementation Defects and Repairs}
+Static and dynamic audits of the baseline reproduction repository identified four concrete mathematical and engineering defects summarized in Table~\ref{tab:forensic_findings}:
 \begin{enumerate}
-    \item \textbf{Discrete Codebook Inactivation:} Under joint training, the 6-token discrete vector quantizer collapsed to 1--2 active embeddings, failing to differentiate cardinal directions ($\{U, D, L, R\}$).
-    \item \textbf{Executor Identity Collapse:} The continuous \texttt{ProgramExecutor} (a 56,736-parameter FiLM-MLP) converged to an identity mapping, outputting near-zero displacement norms regardless of the conditioning action token.
-    \item \textbf{Implementation and Loss Anomalies:} Concrete implementation defects were uncovered in the baseline code, including an anomalous Gumbel-Softmax temperature schedule that froze exploration prematurely, uncalibrated scaling between reconstruction and transition objectives, and off-by-one indexing errors at partition boundaries.
-    \item \textbf{Local Task Acquisition:} When the FiLM-MLP executor was isolated from joint training and provided with direct target supervision on training coordinates, it learned single-step training transitions with high accuracy ($>95\%$).
+    \item \textbf{Inverted MDL Horizon Scoring (\texttt{F-01}):} Training and inference scored unrolled horizons $k \in \{1,\dots,K\}$ as $\lambda_{\text{MDL}}^k \cdot \text{NLL}_k$ with $\lambda_{\text{MDL}}=0.95$, shrinking penalty weight on longer sequences rather than imposing an additive $-k \log(\lambda_{\text{MDL}})$ complexity cost.
+    \item \textbf{Zero VQ Commitment Gradient (\texttt{F-02}):} The vector quantizer computed $\beta \| \text{sg}[z_q] - z_q \|_2^2$, which evaluates identically to zero gradient across all legacy seeds ($\mathcal{L}_{\text{vq}} \equiv 0.0$). Restoring active commitment over soft continuous embeddings recovered non-zero VQ gradients and codebook usage.
+    \item \textbf{Clamped Probability Cross-Entropy (\texttt{F-07}):} Reconstruction losses applied softmax followed by clamping ($10^{-7}$) and logarithm instead of log-space \texttt{F.cross\_entropy}.
+    \item \textbf{Unseeded Dataset Sampling (\texttt{F-08}):} \texttt{GridWorldDataset} sampled from Python's global \texttt{random} state rather than isolated per-seed generators.
 \end{enumerate}
+
+To test whether these bugs explained the failure of joint NEO training, we patched all four defects, isolated per-seed generators, and re-ran the 3-seed baseline sweep ($\alpha=0.33$, $N=3,000$, 35 epochs). As shown in Figure~\ref{fig:forensics}A, repairing the implementation raised NEO compositional OOD transfer from $2.44\% \pm 0.52\%$ to $4.28\% \pm 0.63\%$ (NEO-S test-time scaling: $2.39\% \pm 0.55\%$ to $4.11\% \pm 0.86\%$), while action primitiveness shifted from $15.3\%$ to $19.3\%$. Monolithic baselines remained near chance on OOD transfer (Disc-Mono $3.50\% \pm 1.45\%$, Cont-Mono $1.11\% \pm 0.51\%$). Forensic codebook inspection (Figure~\ref{fig:forensics}B) shows that legacy discrete codes partition state positions rather than aligning cleanly with cardinal actions $\{U, R, D, L\}$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figure2_neo_forensics.pdf}
-\caption{\textbf{NEO Forensic Failure Phenotypes.} (A) Discrete codebook utilization at training endpoint, showing complete collapse into Token 4 ($100.0\%$) and total inactivation of Tokens 0, 1, 2, 3, and 5 ($0.0\%$). (B) Continuous ProgramExecutor displacement norm comparison at endpoint, illustrating near-identity collapse ($\|\Delta s\|_2 = 0.02 \pm 0.01$) relative to expected cardinal displacements ($\|\Delta s\|_2 \approx 20.5$). (C) Evaluation discrepancy between high local training fit and zero out-of-distribution compositional transfer ($0.00\%$), showing that local fitting does not yield spatial transfer under the evaluated configuration.}
+\caption{\textbf{Baseline Repairs, Codebook Alignment, and RDG Control Matrix.} (A) Three-seed compositional OOD transfer ($\alpha=0.33$) before and after repairing codebase defects (\texttt{F-01}, \texttt{F-02}, \texttt{F-07}, \texttt{F-08}); repaired NEO remains at $4.28\% \pm 0.63\%$. (B) Legacy Seed-42 code-to-primitive assignment counts (out of 90 valid moves per action) alongside active action primitiveness ($19.4\%, 8.1\%, 14.2\%$) and zero legacy VQ loss. (C) Repaired RDG 4-condition control matrix at calibrated $\alpha=30.66$: auxiliary token displacement supervision (C2) lifts $M_4$ native OTIB transfer only to $6.44\% \pm 2.78\%$ ($M_3 = 7.11\% \pm 3.29\%$).}
 \label{fig:forensics}
 \end{figure}
 
-\subsection{Verified Latent Geometry Phenotypes}
-Auditing the pre-trained continuous representation (\texttt{StateVAE}, $\alpha=0.33$, latent dimension $d=32$) revealed substantial spatial variation in latent displacement geometry across the evaluated coordinates:
-\begin{itemize}
-    \item \textbf{Departures from Translation Equivariance:} Grid coordinate translations do not map to consistent vector displacements in latent space. The mean pairwise cosine similarity between displacement vectors generated by the same cardinal action across different starting cells was approximately $0.00$ (mean $\approx -0.0056$), with pairwise similarities distributed across a broad range (schematically illustrated in Figure~\ref{fig:latent_geometry}A).
-    \item \textbf{Norm Variation:} Displacement vector magnitudes varied substantially across coordinates, exhibiting an empirical coefficient of variation of $\text{CV}_{\text{norm}} \approx 0.33\text{--}0.41$ (Figure~\ref{fig:latent_geometry}B,C).
-\end{itemize}
+\subsection{Empirical StateVAE Latent Geometry}
+Despite achieving high pixel reconstruction accuracy on the 100 canonical grid cells ($100.0\%$ on Seeds 42 and 456; $99.0\%$ on Seed 123; $100.0\%$ across all seven cosine-annealed fresh VAEs), the frozen 32-dimensional \texttt{StateVAE} manifold departs sharply from translation equivariance. Across $48,060$ valid single-step transition pairs drawn from the legacy three-seed VAEs, the empirical pairwise cosine similarity between latent displacement vectors $\Delta s_i = E(x'_i) - E(x_i)$ for identical cardinal actions averages $+0.0065 \pm 0.4654$ ($5\text{th}\text{--}95\text{th}$ percentile interval $[-0.7389, +0.7947]$; median $-0.0023$; Figure~\ref{fig:latent_geometry}A), indistinguishable from orthogonal random vectors rather than the $+1.0$ equivariant ideal.
+
+Measuring displacement magnitude variability across coordinates requires separating interior steps from boundary wall clamping. Excluding clamped self-loops ($s_{t+1}=s_t$), empirical displacement norm coefficient of variation ($\text{CV}_{\text{norm}}$) on held-out validation cells ranges from $0.200\text{--}0.254$ on interior moves and $0.293\text{--}0.381$ on valid boundary moves (versus $0.761\text{--}0.809$ when clamped zero-displacement steps are pooled; Figure~\ref{fig:latent_geometry}B). Mean step magnitudes also vary across seeds and axes (Figure~\ref{fig:latent_geometry}C). Spatial diversity ablations on Seed 456 under the repaired objective confirmed that balancing coordinate coverage across programs raised query transfer only from $4.0\%$ (narrow central starts) and $7.0\%$ (uniform starts) to $10.0\%$ against $80.5\%$ support explainability.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figure3_latent_geometry.pdf}
-\caption{\textbf{StateVAE Latent Geometry Characterization.} (A) Schematic distribution illustrating the dispersion of pairwise displacement cosine similarities for identical cardinal actions across distinct grid cells, parameterized to reflect the diagnostic mean near $0.00$ (mean $\approx -0.0056$) against the equivariant target ($= 1.0$). (B) Empirical coefficient of variation of displacement norms ($\text{CV}_{\text{norm}}$) across vertical and horizontal transitions across Seeds 42, 123, and 456, remaining in the range $0.33\text{--}0.41$. (C) Empirical mean latent displacement norms by direction, documenting substantial scale differences across seeds and spatial axes.}
+\caption{\textbf{Empirical StateVAE Latent Geometry Across Legacy Seeds.} (A) Empirical 30-bin density histogram across $48,060$ valid-move transition pairs ($\text{mean} = +0.0065$, $\text{SD} = 0.4654$, $5\text{--}95\%$ range $[-0.74, +0.79]$) relative to the $+1.0$ equivariant target. (B) Coefficient of variation of latent displacement norms ($\text{CV}_{\text{norm}}$), separating interior valid transitions ($0.200\text{--}0.254$), valid boundary transitions ($0.293\text{--}0.381$), and pooled clamped transitions ($0.761\text{--}0.809$). (C) Directional mean step norms $\|\Delta s\|_2 \pm \text{SD}$ for vertical ($U/D$) and horizontal ($L/R$) moves.}
 \label{fig:latent_geometry}
 \end{figure}
 
-\subsection{Interpretations and Competing Hypotheses}
-While correcting implementation defects eliminated numerical instabilities, it did not restore native OTIB transfer. This motivated two competing hypotheses:
+\section{Auxiliary Grounding Controls: RDG and RTEG}
+Before decoupling Stage-1 execution in E3, we tested whether auxiliary displacement losses over frozen \texttt{StateVAE} latents could induce compositional operators without altering representation geometry:
 \begin{itemize}
-    \item \textbf{Hypothesis $H_{\text{exposure}}$:} The spatial transfer deficit is driven by finite sample multiplicity (e.g., stochastic transition omission) or optimizer under-convergence during gradient descent over the complex latent manifold.
-    \item \textbf{Hypothesis $H_{\text{struct}}$:} Spatial variation in the frozen \texttt{StateVAE} latent displacement geometry may constrain the FiLM-MLP executor's ability to extrapolate consistent spatial operations to unseen coordinates.
+    \item \textbf{Relative Displacement Grounding (RDG):} RDG retained frozen \texttt{StateVAE} latents and attached an auxiliary head $\text{disp\_head}(z_t)$ trained to predict observed grid displacement $(y_{t+1} - x_t)$ at calibrated weight $\alpha = 30.66$. After correcting a Seed-42 checkpoint overwrite defect and recomputing all 12 checkpoints with sample SD ($\text{ddof}=1$), native OTIB transfer ($M_4$) reached only $6.44\% \pm 2.78\%$ under RDG (C2) versus $2.52\% \pm 1.70\%$ (baseline C0), $2.22\% \pm 0.38\%$ (marginal C1), and $2.74\% \pm 0.84\%$ (shuffled C3; Figure~\ref{fig:forensics}C).
+    \item \textbf{Regularized Transition Grounding (RTEG):} RTEG evaluated frozen Stage-C transition regularizers over non-trivial cardinal moves without explicit null-transition terms, likewise leaving compositional OOD transfer severely depressed ($2.52\%$--$6.74\%$ across controls). Additional diagnostic checks verified that local teacher-forced operator edits failed homogeneity criteria across seeds, motivating full Stage-1 decoupling in Experiment E3.
 \end{itemize}
-
-\section{Diagnostic Controls: RDG and RTEG}
-To evaluate the feasibility of continuous latent grounding, two diagnostic controls were investigated:
-\begin{enumerate}
-    \item \textbf{Relative Displacement Grounding (RDG):} RDG replaced continuous \texttt{StateVAE} latents with ground-truth relative spatial coordinates $(\Delta x, \Delta y)$ as a diagnostic coordinate-bypass control. RDG demonstrated that explicit relative displacement information can support spatial grounding when continuous \texttt{StateVAE} latents are bypassed. However, it did not establish recovery of the full native OTIB theory-induction pipeline and therefore functioned primarily as a diagnostic control rather than evidence of end-to-end substrate recovery.
-    \item \textbf{Regularized Transition and Equilibrium Grounding (RTEG):} RTEG introduced synthetic null transitions ($z_{\text{null}} \mapsto \text{identity}$) and decoupled loss regularizers to prevent total codebook collapse. While RTEG enforced null stability, held-out spatial cardinal transfer remained severely depressed.
-\end{enumerate}
 
 \section{Experiment E3: Direct Executor Grounding Under Frozen Latents}
-Experiment E3 (v3.1) was conducted as a prospective, two-stage intervention to isolate spatial transition grounding from downstream symbolic program induction:
-\begin{itemize}
-    \item \textbf{Stage 1 Protocol:} The \texttt{ProgramExecutor} and codebook were trained under direct target supervision on an 80-cell training partition ($\mathcal{S}_{\text{train}}$) over a finite universe of 320 valid single-step transitions ($N=2,500$ sampled tuples, 25 epochs, 1,000 optimizer updates, batch size 64). \texttt{StateVAE} weights were strictly frozen.
-    \item \textbf{Pre-Registered Grounding Gate:} Transition to Stage 2 required satisfying:
-    \begin{equation}
-        \text{Acc}_{\text{cardinal}} \ge 98.0\% \quad \text{AND} \quad \text{Acc}_{\text{null}} \ge 98.0\%.
-    \end{equation}
-\end{itemize}
+Experiment E3 (v3.1) eliminated unsupervised program search and directly supervised single-step transition grounding in the 56,736-parameter FiLM-MLP \texttt{ProgramExecutor} and 96-parameter \texttt{VectorQuantizer} ($M=6, d=16$) over an 80-cell training partition ($\mathcal{S}_{\text{train}}$, containing 320 valid single-step tuples). The pre-trained \texttt{StateVAE} ($d=32$) remained strictly frozen, and Stage-2 \texttt{TheoryProgrammer} (55,430 parameters) induction was gated by the pre-registered Stage-1 requirement:
+\begin{equation}
+    \text{Acc}_{\text{cardinal}} \ge 98.0\% \quad \text{AND} \quad \text{Acc}_{\text{null}} \ge 98.0\% \quad \text{on 20 held-out validation cells.}
+\end{equation}
 
-Stage 1 failed the pre-registered benchmark gate:
-\begin{itemize}
-    \item $\text{Acc}_{\text{null}} = 100.00\% \pm 0.00\%$ across all seeds (Passed).
-    \item $\text{Acc}_{\text{cardinal}} = 75.03\% \pm 8.90\%$ (Seed 42: $85.30\%$, Seed 123: $70.30\%$, Seed 456: $69.50\%$).
-\end{itemize}
-Under the pre-registered protocol, Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied. E3 established that direct executor supervision on training cells does not yield benchmark-level spatial transfer on held-out cells under frozen \texttt{StateVAE} latents.
+Table~\ref{tab:e3_protocol} and Figure~\ref{fig:e3_grounding} report the frozen E3 outcome. Across all three authorized seeds, null-transition stability passed at $100.00\% \pm 0.00\%$, but held-out cardinal accuracy reached only $75.03\% \pm 8.90\%$ (Seed 42: $85.3\%$, Seed 123: $70.3\%$, Seed 456: $69.5\%$), falling $22.97$ percentage points short of the $98.0\%$ threshold. Strong directional anisotropy emerged on Seeds 123 and 456 (horizontal $85.2\%\text{--}83.9\%$ versus vertical $56.7\%\text{--}56.5\%$; Figure~\ref{fig:e3_grounding}B). Per protocol governance, Stage-2 induction was halted.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/figure4_e3_grounding.pdf}
-\caption{\textbf{Experiment E3 Stage-1 Grounding Gate Results.} (A) Evaluative accuracy comparison showing held-out null transition stability ($100.00\% \pm 0.00\%$, passed) versus held-out cardinal spatial transfer accuracy ($75.03\% \pm 8.90\%$, failed) relative to the pre-registered $98.0\%$ gate threshold. (B) Seed-level cardinal accuracy across the three authorized random seeds (Seed 42: $85.30\%$, Seed 123: $70.30\%$, Seed 456: $69.50\%$).}
+\includegraphics[width=0.92\textwidth]{figures/figure4_e3_grounding.pdf}
+\caption{\textbf{Experiment E3 Stage-1 Grounding Evaluation.} (A) Held-out accuracy on 20 disjoint validation cells: synthetic null stability reaches $100.00\%$ across all seeds, whereas cardinal accuracy averages $75.03\% \pm 8.90\%$, failing the $98.0\%$ Stage-1 gate. (B) Vertical versus horizontal cardinal accuracy in baseline C1, documenting marked axis anisotropy in Seeds 123 and 456.}
 \label{fig:e3_grounding}
 \end{figure}
 
-\section{Experiment E4: Factorial Control of Data Multiplicity and Optimizer Exposure}
-Experiment E4 tests whether increasing empirical sample-pool size and optimizer exposure within the finite transition support can substantially improve the observed spatial-transfer deficit. E4 evaluated a prospective $2 \times 2$ factorial matrix across authorized seeds $\{42, 123, 456\}$:
-\begin{itemize}
-    \item \textbf{Factor 1 (Empirical Sample-Pool Size):} $N \in \{2,500, 10,000\}$.
-    \item \textbf{Factor 2 (Optimizer Step Budget):} $S \in \{1,000, 4,000\}$.
-\end{itemize}
+\section{Experiment E4: Sample Multiplicity vs.\ Optimizer Exposure}
+To test whether E3 failed because of finite sampling ($N=2,500$) or under-optimization ($S=1,000$ updates), Experiment E4 executed a nested $2 \times 2$ factorial matrix across $N \in \{2,500, 10,000\}$ and $S \in \{1,000, 4,000\}$ with $D_{2,500}$ as the exact initial prefix of $D_{10,000}$. Because the finite universe contains only $320$ unique $(\text{cell}, \text{action})$ transitions, $D_{2,500}$ already covers $319\text{--}320$ of $320$ unique tuples ($99.69\%\text{--}100.0\%$); Factor 1 therefore manipulates empirical sample-pool multiplicity rather than tuple discovery. Table~\ref{tab:e4_accounting} logs exact presentation counts ($62,500$ to $254,800$ instances).
 
-DataLoader parameters were locked to \texttt{batch\_size=64}, \texttt{shuffle=True}, \texttt{drop\_last=False}. Datasets were nested: $D_{2,500}$ was generated as the exact ordered initial prefix of $D_{10,000}$. Exact presentation accounting certified:
-\begin{itemize}
-    \item \textbf{C1 ($N=2,500, S=1,000$):} 62,500 presentations.
-    \item \textbf{C2 ($N=2,500, S=4,000$):} 250,000 presentations.
-    \item \textbf{C3 ($N=10,000, S=1,000$):} 63,712 presentations.
-    \item \textbf{C4 ($N=10,000, S=4,000$):} 254,800 presentations.
-\end{itemize}
+Across the three frozen seeds (Table~\ref{tab:e4_results}; Figure~\ref{fig:e4_factorial}A), quadrupling optimizer steps yielded negative descriptive shifts at both pool sizes ($C_2 - C_1 = -1.50 \pm 2.36$ pp; $C_4 - C_3 = -0.83 \pm 3.47$ pp), while quadrupling pool multiplicity gave modest, seed-unstable gains ($C_3 - C_1 = +4.20 \pm 6.24$ pp; $C_4 - C_2 = +4.87 \pm 8.57$ pp). Even in C4 ($N=10,000, S=4,000$), held-out cardinal accuracy plateaued at $78.40\% \pm 4.35\%$.
 
-All 12 authorized runs completed successfully:
-\begin{itemize}
-    \item $\text{C1: } 75.03\% \pm 8.90\%$ (Seed 42: $85.30\%$, Seed 123: $70.30\%$, Seed 456: $69.50\%$).
-    \item $\text{C2: } 73.53\% \pm 8.80\%$ (Seed 42: $83.20\%$, Seed 123: $71.40\%$, Seed 456: $66.00\%$).
-    \item $\text{C3: } 79.23\% \pm 7.54\%$ (Seed 42: $85.80\%$, Seed 123: $71.00\%$, Seed 456: $80.90\%$).
-    \item $\text{C4: } 78.40\% \pm 4.35\%$ (Seed 42: $81.30\%$, Seed 123: $73.40\%$, Seed 456: $80.50\%$).
-\end{itemize}
+\section{Confirmation Suite: Loss Sensitivity, $N=10$ Seeds, and Strict Holdout}
+To eliminate four methodological vulnerabilities raised against frozen E3/E4---numerical loss clamping (\texttt{F-07}), small sample size ($N=3$), validation next-state target overlap (\texttt{F-27}), and optimization feasibility---we executed an independent confirmation suite while keeping frozen E3/E4 checkpoints immutable (Table~\ref{tab:e4_confirmation}; Figures~\ref{fig:e4_factorial} and~\ref{fig:evidence_boundary}):
 
-Descriptive paired contrasts across the three authorized seeds revealed:
-\begin{itemize}
-    \item $C_3 - C_1$ (Pool Multiplicity at $S=1,000$): $+4.20\% \pm 6.24\%$ (Seed 42: $+0.50\%$, Seed 123: $+0.70\%$, Seed 456: $+11.40\%$).
-    \item $C_2 - C_1$ (Optimizer Steps at $N=2,500$): $-1.50\% \pm 2.36\%$ (Seed 42: $-2.10\%$, Seed 123: $+1.10\%$, Seed 456: $-3.50\%$).
-    \item $C_4 - C_2$ (Pool Multiplicity at $S=4,000$): $+4.87\% \pm 8.57\%$ (Seed 42: $-1.90\%$, Seed 123: $+2.00\%$, Seed 456: $+14.50\%$).
-    \item $C_4 - C_3$ (Optimizer Steps at $N=10,000$): $-0.83\% \pm 3.47\%$ (Seed 42: $-4.50\%$, Seed 123: $+2.40\%$, Seed 456: $-0.40\%$).
-    \item Factorial Interaction $((C_4 - C_2) - (C_3 - C_1))$: $+0.67\% \pm 2.80\%$.
-\end{itemize}
+\begin{enumerate}
+    \item \textbf{Exact Log-Space Cross-Entropy Refutes Softmax Causality:} Re-running the legacy 3-seed factorial matrix using numerically exact \texttt{F.cross\_entropy} on logits yielded C1 $= 79.50\% \pm 6.01\%$, C2 $= 75.47\% \pm 4.96\%$, C3 $= 77.17\% \pm 6.81\%$, and C4 $= 78.70\% \pm 6.61\%$. Eliminating probability clamping left the $\sim 20$ pp deficit intact.
+    \item \textbf{Expanded $N=10$ Seed Factorial Exposes VAE Geometry Dominance:} Adding seven fresh cosine-annealed VAEs (each achieving $100.0\%$ canonical grid reconstruction) brought total sample size to $N=10$ seeds (Figure~\ref{fig:e4_factorial}B). Condition means dropped to $51.05\% \pm 30.42\%$ (C1, median $60.25\%$) and $54.97\% \pm 30.40\%$ (C4, median $67.45\%$), with individual VAEs spanning $5.7\%$ to $89.0\%$ solely due to unsupervised latent geometry differences. Across all 10 seeds, paired 95\% bootstrap confidence intervals for pool multiplicity crossed zero ($C_3 - C_1 = +0.27$ pp $[-2.02, +3.28]$; $C_4 - C_2 = +1.36$ pp $[-1.12, +3.61]$; interaction $+1.09$ pp $[-1.70, +3.64]$), while optimizer step scaling showed minor improvement only at $N=10\text{k}$ ($C_4 - C_3 = +3.65$ pp $[+1.41, +6.22]$; Figure~\ref{fig:e4_factorial}C). Within-seed scaling ($1\text{--}4$ pp) is dwarfed by an $83$ pp cross-VAE spread.
+    \item \textbf{Strict Target-Disjoint Holdout Rules Out Endpoint Leakage:} Standard E3/E4 held out origin states $s_t \in \mathcal{S}_{\text{val}}$ while permitting $s_{t+1} \in \mathcal{S}_{\text{val}}$ as training targets from adjacent $\mathcal{S}_{\text{train}}$ origins. Enforcing disjointness on \emph{both} $s_t$ and $s_{t+1}$ yielded C1 $= 70.80\% \pm 7.62\%$ and C4 $= 74.13\% \pm 8.70\%$ across legacy seeds, confirming that the plateau is not a target-state memorization artifact.
+    \item \textbf{Minimal 2D Additive-Shift Upper Bound:} A simplified 8-parameter 2D additive-shift model over grid coordinates $(r, c) + \delta_a$ on the exact 80/20 split achieved $\mathbf{100.00\% \pm 0.00\%}$ held-out cardinal accuracy, prompting a direct test of the full 56,736-parameter FiLM-MLP and Stage-2 pipeline under equivariant neural latents in Section~7.
+\end{enumerate}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figure5_e4_factorial.pdf}
-\caption{\textbf{Experiment E4 Factorial Results and Descriptive Paired Contrasts.} (A) $2 \times 2$ factorial interaction plot of optimizer update budget ($S=1,000$ vs. $S=4,000$ steps) across empirical pool sizes $N=2,500$ and $N=10,000$, showing approximately parallel condition profiles and a persistent $\sim 20$ percentage point deficit below the $98.0\%$ benchmark. (B) Seed-level accuracy observations across discrete conditions C1--C4. (C) Descriptive paired contrasts across the $N=3$ authorized seeds with error bars showing sample standard deviation.}
+\caption{\textbf{Experiment E4 and Confirmation Suite Factorial Analysis.} (A) Frozen E4 ($N=3$) compared against exact log-space \texttt{F.cross\_entropy} ($N=3$) and the $100.0\%$ 2D shift upper bound. (B) Individual condition trajectories across all $N=10$ seeds under log-space CE: legacy VAEs ($70.7\text{--}86.3\%$) and fresh VAEs ($5.7\text{--}89.0\%$) remain largely flat within each seed while spanning an $83$ pp range across latent realizations. (C) Paired within-seed contrasts ($N=10$) with 95\% bootstrap confidence intervals.}
 \label{fig:e4_factorial}
 \end{figure}
 
-\section{Scientific Interpretation and Causal Boundaries}
-The central empirical conclusion of Experiment E4 is:
-\begin{quote}
-\textit{E4 provides evidence against insufficient sample multiplicity or optimizer exposure as the primary explanation for the spatial deficit within the tested configuration.}
-\end{quote}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/figure6_evidence_boundary.pdf}
+\caption{\textbf{Empirical Evidence Hierarchy Across Interventions.} Progression from legacy NEO baseline ($2.44\% \pm 0.52\%$) and software-repaired baseline ($4.28\% \pm 0.63\%$) through auxiliary RDG supervision ($6.44\% \pm 2.78\%$), E4/confirmation StateVAE ceilings ($54.97\%\text{--}79.23\%$), and equivariant recovery (detailed for full Stage 1 and Stage 2 in Figure~\ref{fig:e5_closure}).}
+\label{fig:evidence_boundary}
+\end{figure}
 
-Expanding the empirical training pool from 2,500 to 10,000 transitions produced a modest improvement in held-out spatial transfer ($+4.20\% \pm 6.24\%$). Conversely, increasing optimizer updates from 1,000 to 4,000 steps yielded no improvement ($-1.50\% \pm 2.36\%$), providing evidence against insufficient optimization exposure as the primary explanation within the tested learning rate, architecture, data support, and batch semantics. Under the maximum tested pool size and optimizer exposure ($C_4$), the deficit remained approximately 20 percentage points relative to the 98\% benchmark ($78.40\% \pm 4.35\%$).
+\section{Experiment E5: Equivariant StateVAE, High-Exposure Baseline, and Stage-2 Recovery}
+To verify whether enforcing perceptual equivariance restores the exact unmodified FiLM-MLP \texttt{ProgramExecutor} (56,736 params) and unlocks downstream Stage-2 \texttt{TheoryProgrammer} (55,430 params) compositional OOD transfer, we evaluated two strictly pixel-driven equivariant representations alongside a high-exposure ($N=10,000$, 35 epochs) baseline across Seeds $\{42, 123, 456\}$ (Table~\ref{tab:e5_closure}; Figure~\ref{fig:e5_closure}):
+\begin{itemize}
+    \item \textbf{E5-A (Learned Equivariant-Regularized CNN \texttt{StateVAE}):} The identical CNN \texttt{StateVAE} architecture was trained on canonical reconstruction plus a shift-equivariance MSE penalty restricted strictly to non-clamped \emph{training-cell} transitions ($\mathcal{S}_{\text{train}}$), with zero access to $\mathcal{S}_{\text{val}}$. Despite zero architectural changes, equivariance generalized cleanly to held-out $\mathcal{S}_{\text{val}}$ ($100.0\%$ pixel reconstruction, $\overline{\cos} = 0.997$, interior $\text{CV}_{\text{norm}} = 0.010$).
+    \item \textbf{E5-B (Equivariant-Linear \texttt{StateVAE}):} A parameter-free expected-coordinate projection mapped pixel frames orthogonally into $\mathbb{R}^{32}$ ($\overline{\cos} = 1.000$, $\text{CV}_{\text{norm}} = 0.000$) paired with a learned CNN \texttt{StateDecoder} ($100.0\%$ recon).
+\end{itemize}
 
-\subsection{Negative Epistemic Boundaries}
-The completed experiments do \textbf{NOT} establish:
+Feeding E5-A and E5-B latents into the unmodified 56,736-parameter FiLM-MLP yielded immediate Stage-1 gate passage (Figure~\ref{fig:e5_closure}A): E5-A reached $\mathbf{99.17\% \pm 0.72\%}$ ($100.0\%, 98.8\%, 98.8\%$) and E5-B reached $98.75\% \pm 1.25\%$ (and $\mathbf{99.17\% \pm 0.72\%}$ under strict target-disjoint $(s_t, s_{t+1})$ holdout). Executing Stage-2 and high-exposure OTIB training ($N=10,000$, batch size 256, 35 epochs) then revealed a sharp \textbf{two-barrier double dissociation} (Figure~\ref{fig:e5_closure}B; Table~\ref{tab:e5_closure}):
 \begin{enumerate}
-    \item A unique root cause of overall NEO failure.
-    \item Proof that \texttt{StateVAE} non-equivariance is the sole cause of the grounding deficit.
-    \item An asymptotic mathematical ceiling or formal convergence limit.
-    \item Universal failure of the FiLM-MLP executor architecture across other domains.
-    \item Universal failure of continuous latent representations in neurosymbolic models.
-    \item Universal irrelevance of sample size or optimization budgets.
-    \item A formal topological defect at coordinate $(5, 5)$ or elsewhere.
-    \item Downstream \texttt{TheoryProgrammer} induction performance (Stage 2 was unexecuted).
-    \item Population-level statistical claims beyond the three authorized seeds.
+    \item \textbf{Standard \texttt{StateVAE} at Higher Exposure (`S0`):} Increasing baseline training to $N=10,000$ left greedy compositional OOD transfer at $6.61\% \pm 1.99\%$ ($7.44\% \pm 1.18\%$ ID; $5.83\% \pm 1.00\%$ Length OOD), confirming that higher training volume cannot overcome non-equivariant VAEs.
+    \item \textbf{Equivariant \texttt{StateVAE} Under Joint Optimization (`S1`, `S2`):} Enforcing latent equivariance lifted in-distribution transfer dramatically (`S1` $= 82.22\% \pm 18.32\%$ ID; `S2` $= 76.06\% \pm 9.49\%$), yet compositional OOD transfer remained weak (`S1` $= 34.11\% \pm 16.70\%$; `S2` $= 15.94\% \pm 6.80\%$). Jointly optimizing codebook tokens and transition dynamics on short training sequences still admits non-compositional token shortcuts.
+    \item \textbf{Decoupled Stage-1 $\to$ Stage-2 Recovery (`S3A`, `S3`):} Freezing the Stage-1 grounded FiLM-MLP executor and codebook before training \texttt{TheoryProgrammer} completely unlocked compositional generalization: \textbf{S3A (E5-A Learned Equiv-CNN)} achieved $\mathbf{93.06\% \pm 9.50\%}$ ID, $\mathbf{93.94\% \pm 9.64\%}$ Comp OOD (reaching $100.0\%$ on Seed 42 and $99.0\%$ on Seed 456), $\mathbf{93.56\% \pm 10.30\%}$ Length OOD ($K=10$), and $\mathbf{100.00\% \pm 0.00\%}$ action primitiveness. \textbf{S3 (E5-B Equiv-Linear)} achieved $97.06\% \pm 1.11\%$ ID, $\mathbf{98.56\% \pm 0.69\%}$ Comp OOD, $88.33\% \pm 5.77\%$ Length OOD, and $100.00\% \pm 0.00\%$ primitiveness.
 \end{enumerate}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/figure6_evidence_boundary.pdf}
-\caption{\textbf{Scientific Evidence and Epistemic Claim Boundary Map.} Formal four-quadrant partitioning of program findings into: (Top Left) Directly established empirical observations; (Top Right) Conclusions supported within the tested configuration; (Bottom Left) Unsubstantiated extrapolations that are not established; and (Bottom Right) Regimes and questions that were explicitly not tested.}
-\label{fig:evidence_boundary}
+\includegraphics[width=\textwidth]{figures/figure7_equivariant_closure.pdf}
+\caption{\textbf{Experiment E5 Closed-Loop Recovery.} (A) Unmodified 56,736-parameter FiLM-MLP Stage-1 held-out accuracy: enforcing shift equivariance in learned CNN (E5-A) or linear coordinate (E5-B) encoders lifts performance from $75.03\%$ to $98.75\text{--}99.17\%$, passing the $98.0\%$ gate. (B) High-exposure ($N=10,000$, 3 seeds) OTIB transfer: joint training on equivariant latents recovers ID (\texttt{S1}: $82.2\%$) but lags on Comp OOD (\texttt{S1}: $34.1\%$), whereas staged Stage-1 $\to$ Stage-2 induction achieves $\mathbf{93.9\%}$ (\texttt{S3A}) and $\mathbf{98.6\%}$ (\texttt{S3}) Comp OOD.}
+\label{fig:e5_closure}
 \end{figure}
 
-\section{Evidence Hierarchy and Program Synthesis}
-The findings of the INTERACT program are synthesized across five formal epistemic tiers in Table~\ref{tab:evidence_hierarchy}.
+\section{Experiment E6: Cross-Domain Generalization Beyond $10 \times 10$ GridWorld}
+To evaluate whether the two-barrier diagnostic and staged equivariant closure extend beyond discrete $10 \times 10$ one-hot grids without altering the underlying $56,736$-parameter \texttt{ProgramExecutor}, $55,430$-parameter \texttt{TheoryProgrammer}, or $96$-parameter \texttt{VectorQuantizer}, we designed two qualitatively distinct perceptual domains tested across Seeds $\{42, 123, 456\}$ ($N=10,000$, batch size 256, zero held-out transitions during VAE or Stage-1 optimization; Table~\ref{tab:e6_domains}; Figure~\ref{fig:e6_domains}):
 
-\section{Discussion}
-The INTERACT research program demonstrates that local transition fitting on training coordinates ($>95\%$) can coexist with persistent generalization failure on held-out coordinates ($75\%$). In continuous latent representations, local transition fitting does not guarantee translation-consistent spatial operators. Forensic auditing confirmed that rectifying concrete programming errors, while necessary, did not restore compositional spatial transfer. Methodological auditing must separate surface bugs from deeper substrate constraints.
+\subsection{$16 \times 16$ Continuous Gaussian-Blob Visual Arena}
+This environment expands the state manifold to $256$ base coordinates rendered as continuous $(1, 16, 16)$ normalized Gaussian densities ($\sigma = 0.65$) perturbed by continuous sub-pixel coordinate jitter $\delta \sim \mathcal{U}(-0.20, +0.20)$ on every support and query origin, preventing finite one-hot lookup memorization, while holding out a contiguous $6 \times 6$ central quadrant ($[5..10]^2$, $36$ cells vs.\ $220$ training cells). Enforcing shift equivariance on the 2D CNN \texttt{ArenaStateVAE} strictly within training transitions elevated held-out central-quadrant alignment from $\overline{\cos} = 0.468 \pm 0.073$ to $0.943 \pm 0.019$ ($\text{CV}_{\text{norm}} = 0.070 \pm 0.015$). Crucially, single-step Stage-1 cross-entropy achieved $100.0\%$ 1-step accuracy yet drifted to $29.8\%$ over 3-step open-loop rollouts; adding 3-step training-split rollout consistency raised open-loop fidelity to $\mathbf{99.94\% \pm 0.11\%}$ ($100.00\%$ held-out Stage-1 cardinal/null accuracy). Under 50-epoch OTIB induction ($N=10,000$), the exact double dissociation re-emerged: \texttt{Standard CNN Joint} collapsed to $4.72\% \pm 1.50\%$ Comp OOD (\texttt{ID} $8.33\%$), \texttt{Equiv-CNN Joint} recovered \texttt{ID} ($66.00\% \pm 18.49\%$) yet failed \texttt{Comp OOD} ($9.67\% \pm 4.48\%$, primitiveness $20.17\%$), whereas \textbf{staged Stage-1 $\to$ Stage-2 induction} reached $\mathbf{78.06\% \pm 10.00\%}$ ID, $\mathbf{81.50\% \pm 6.36\%}$ Comp OOD, $\mathbf{80.44\% \pm 6.71\%}$ Length OOD ($K=10$), and $\mathbf{100.00\% \pm 0.00\%}$ action primitiveness.
 
-By factorially separating empirical pool size from gradient updates, E4 tests whether increasing empirical sample-pool size and optimizer exposure within the finite transition support can substantially improve the observed spatial-transfer deficit. Under the maximum tested pool size and optimizer exposure, the deficit remained approximately 20 percentage points relative to the 98\% benchmark. When a neural pipeline exhibits compound representation distortions and architectural inductive biases, eliminating training exposure does not automatically identify a single unique root cause. Preserving this boundary is essential for scientific integrity.
+\subsection{1D Perceptual OTIB-Arithmetic ($[0..99]$, Contiguous $[40..59]$ Band Holdout)}
+To probe non-2D algebraic dynamics, we built a 100-bin Gaussian perceptual number line ($\sigma=0.75$, $\pm 0.20$ jitter) with coprime operators $\{+1, -1, +4, -4\}$ (preventing $+3 \equiv A^3$ MDL aliasing) and a contiguous 20-state central band holdout ($[40..59]$). Results expose two clean boundary conditions alongside constructive recovery:
+\begin{enumerate}
+    \item \textbf{Receptive-Field Dead-Zone Barrier:} Unlike the $6 \times 6$ 2D arena bridged by convolutional receptive fields, neither standard MLPs ($\overline{\cos}=0.033$, Stage 1 $= 8.33\%$) nor equivariance-regularized MLPs ($\overline{\cos}=0.038 \pm 0.115$, Stage 1 $= 5.42\%$) extrapolated displacement across the 20-bin empty $[40..59]$ gap. Replacing the encoder with 1D pixel-centroid \texttt{EquivLinearArithmeticVAE} restored $\overline{\cos} = 1.000$ and $\mathbf{100.00\% \pm 0.00\%}$ Stage-1 $[40..59]$ held-out accuracy ($94.21\% \pm 3.66\%$ 3-step rollout).
+    \item \textbf{Amortized Gumbel-STE Scale Collapse vs.\ \texttt{NEO-S} Search:} When \texttt{+1} and \texttt{+4} share the exact same 1D ray, amortized Stage-2 \texttt{TheoryProgrammer} training collapsed onto coarse $\pm 4$ actions ($30.78\% \pm 2.51\%$ Comp OOD despite $99.57\%$ primitiveness). Executing MDL beam search (\texttt{NEO-S}, beam width 16) directly over the grounded Stage-1 \texttt{ProgramExecutor} bypassed Gumbel-STE collapse and achieved $\mathbf{96.33\% \pm 2.59\%}$ ID, $\mathbf{95.67\% \pm 2.18\%}$ Comp OOD, and $\mathbf{95.83\% \pm 2.49\%}$ Length OOD transfer (vs.\ $55.11\% \pm 1.35\%$ search on unregularized MLP Stage-1).
+\end{enumerate}
 
-\section{Limitations}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure8_equivariant_domains.pdf}
+\caption{\textbf{Experiment E6 Cross-Domain Closure Beyond $10 \times 10$ GridWorld ($N=10,000$, 3 Seeds).} (A) $16 \times 16$ Continuous Gaussian Arena ($6 \times 6$ unseen quadrant, $\pm 0.20$ jitter): \texttt{Equiv-CNN Staged} achieves $81.5\%$ Comp OOD and $80.4\%$ Length OOD vs.\ $4.7\%$ (\texttt{Standard Joint}) and $9.7\%$ (\texttt{Equiv-CNN Joint}). (B) 1D perceptual \texttt{OTIB-Arithmetic} ($[0..99]$, $[40..59]$ holdout): \texttt{Equiv-Reg MLP} exposes the dead-zone receptive-field failure ($5.4\%$ Stage 1), whereas \texttt{EquivLinear} restores $100.0\%$ Stage 1 and unlocks $95.7\%$ \texttt{NEO-S} Comp OOD despite amortized collinear Gumbel-STE collapse ($30.8\%$).}
+\label{fig:e6_domains}
+\end{figure}
+
+\section{Discussion, Limitations, and Conclusion}
+Together, Table~\ref{tab:evidence_hierarchy}, Experiment E5, and Experiment E6 establish the necessary conditions and mechanistic scope boundaries for compositional theory induction in continuous-latent world models: (i) \textbf{perceptual displacement equivariance}, without which FiLM transition executors fail spatial transfer ($75.03\%$; $54.97\%$ across $10$ seeds) regardless of optimizer or pool scaling; (ii) \textbf{multi-step rollout consistency plus decoupled operator grounding}, because even on equivariant latents, joint unsupervised training (\texttt{S1}/\texttt{S2} and Arena \texttt{Equiv-CNN Joint}) fails to reliably bind discrete codebook entries to reusable primitives ($9.67\%\text{--}34.11\%$ Comp OOD vs.\ $81.50\%\text{--}98.56\%$ staged); and (iii) \textbf{non-collinear credit assignment} in amortized Gumbel-STE programmers, where collinear multi-scale operators (\texttt{OTIB-Arithmetic} $\{+1, -1, +4, -4\}$) require candidate search (\texttt{NEO-S}) over the grounded executor ($95.67\%$ vs.\ $30.78\%$).
+
+\subsection{Limitations and Scope Boundaries}
 \begin{itemize}
-    \item \textbf{Sample Size:} Conducted across $N=3$ authorized seeds ($\{42, 123, 456\}$), supporting descriptive paired comparisons but precluding population-level statistical testing.
-    \item \textbf{Domain Scope:} Restricted to a deterministic $10 \times 10$ GridWorld with clamp boundary dynamics and a closed 320-transition support.
-    \item \textbf{Fixed Substrate:} Evaluated on pre-trained \texttt{StateVAE} ($\alpha=0.33$) and FiLM-MLP executor.
-    \item \textbf{Finite Range:} Factorial evaluations conducted at $N \in \{2,500, 10,000\}$ and $S \in \{1,000, 4,000\}$; extrapolation beyond these ranges is unsupported.
-    \item \textbf{Stage 2 Unexamined:} Stage 2 TheoryProgrammer induction was not executed because the pre-registered E3 Stage-1 grounding gate was not satisfied.
-    \item \textbf{Causal Indeterminacy:} Experiments do not separate latent metric distortion from MLP inductive biases.
+    \item \textbf{Environment Complexity Scope:} Experiments span deterministic $10 \times 10$ discrete grids, $16 \times 16$ continuous Gaussian visual arenas with sub-pixel jitter and contiguous quadrant holdouts, and 1D perceptual arithmetic; extending equivariant regularization to continuous-control physics or multi-object visual environments remains future work.
+    \item \textbf{Contiguous Dead-Zone vs.\ Collinear Operator Regimes:} E6 shows that local convolutional equivariance bridges $6 \times 6$ 2D holes ($\overline{\cos}=0.943$) but cannot extrapolate across wide 20-bin 1D dead zones devoid of intermediate transition gradients ($\overline{\cos}=0.038$), and amortized Gumbel-STE fails to separate collinear multi-scale steps without explicit test-time search (\texttt{NEO-S}).
+    \item \textbf{Training-Split Action Pairs in E5-A / E6-A:} Learned CNN equivariance utilizes non-clamped training-split action transitions strictly within $\mathcal{S}_{\text{train}}$, isolating sufficient perceptual structure rather than proposing a purely action-free unsupervised regularizer.
+    \item \textbf{Seed Heterogeneity Note:} Legacy frozen StateVAE Seed 123 had $99.0\%$ canonical reconstruction accuracy ($99/100$ cells) vs.\ $100.0\%$ for Seeds 42, 456, and all confirmation/E5 VAEs; Seed 123 also accounts for the single lower Stage-2 CNN run ($82.8\%$ Comp OOD in \texttt{S3A} vs.\ $99.0\text{--}100.0\%$ on Seeds 42/456).
 \end{itemize}
 
 \section{Conclusion}
-The experiments establish a persistent spatial-transfer limitation under the tested NEO-derived representation/executor configuration. E4 provides evidence against insufficient sample multiplicity or optimizer exposure as the primary explanation within that regime. The experiments do not identify a unique causal mechanism or establish universal limitations of the underlying representation or architecture.
+We diagnosed and closed the compositional generalization failure of NEO across $10 \times 10$ GridWorld, a $16 \times 16$ Continuous Gaussian-Blob Visual Arena, and 1D perceptual \texttt{OTIB-Arithmetic}. Baseline software bugs ($2.44\% \to 4.28\%$), softmax probability clamping, validation target overlap, and data/step scaling fail to resolve the spatial deficit because unconstrained pixel VAEs induce non-equivariant latent displacements ($\overline{\cos} = +0.0065$). Regularizing perceptual encoders with training-split shift equivariance and multi-step rollout consistency restores held-out Stage-1 FiLM-MLP execution to $99.17\%\text{--}100.00\%$, unlocking $93.94\%\text{--}98.56\%$ compositional OOD transfer on $10 \times 10$ GridWorld, $81.50\% \pm 6.36\%$ on $16 \times 16$ Continuous Arena, and $95.67\% \pm 2.18\%$ (\texttt{NEO-S}) on \texttt{OTIB-Arithmetic}.
 
-% ==============================================================================
-% PUBLICATION TABLES
-% ==============================================================================
+\section*{Reproducibility and Data Availability Statement}
+All repaired source modules, deterministic tests ($59$ verified unit and integration checks), frozen legacy E3/E4 checkpoints, E5/E6 closure scripts (\texttt{run\_equivariant\_closure\_suite.py}, \texttt{run\_extended\_domains\_suite.py}), programmatic figure/table generators (\texttt{generate\_manuscript\_assets.py}), and automated claim checks (\texttt{verify\_paper\_claims.py}) are archived in the project repository.
 
 \clearpage
 \input{tables/table1_neo_forensics.tex}
@@ -222,7 +197,15 @@ The experiments establish a persistent spatial-transfer limitation under the tes
 \input{tables/table4_e4_results.tex}
 
 \clearpage
+\input{tables/table4b_e4_confirmation.tex}
+\vspace{1em}
+\input{tables/table6_equivariant_stage2.tex}
+
+\clearpage
+\input{tables/table7_extended_domains.tex}
+\vspace{1em}
 \input{tables/table5_claim_boundary.tex}
+
 \clearpage
 \bibliographystyle{plain}
 \bibliography{references}

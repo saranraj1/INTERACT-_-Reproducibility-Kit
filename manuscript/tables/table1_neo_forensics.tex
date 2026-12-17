@@ -1,19 +1,19 @@
 \begin{table}[htbp]
 \centering
 \small
-\caption{\textbf{NEO Reproduction Forensic Findings Summary.}}
+\caption{\textbf{Verified NEO Reproduction Forensic Findings Summary ($\alpha = 0.33$, $N=3$ seeds).}}
 \label{tab:forensic_findings}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Component / Dimension} & \textbf{Identified Baseline Defect} & \textbf{Rectification Applied} & \textbf{Impact on OOD Transfer} \\
+\textbf{Component / Defect} & \textbf{Verified Implementation Defect} & \textbf{Rectification Applied} & \textbf{Empirical Outcome} \\
 \midrule
-Gumbel Temperature Schedule & Decayed prematurely to minimum $\tau$ within first 100 updates & Fixed cosine schedule applied across full training horizon & Numerically stabilized; $0.00\%$ OOD transfer remains \\
+MDL Horizon Selection (\texttt{F-01}) & Score computed as $\lambda_{\text{MDL}}^k \cdot \text{NLL}$ ($\lambda=0.95$), inverting length preference & Monotone penalty $\text{NLL} - k \log(\lambda_{\text{MDL}})$ in \texttt{compute\_mdl\_scores} & Enforces proper short-program selection; Comp OOD stays failed \\
 \addlinespace
-Loss Scaling \& Weighting & Uncalibrated reconstruction vs. transition loss weighting ($\lambda_{\text{ce}}$) & Regularized balanced weighting formula implemented & Codebook collapse slowed; $0.00\%$ OOD transfer remains \\
+VQ Commitment Loss (\texttt{F-02}) & \texttt{quantized.detach() - quantized} identically zeroed $\mathcal{L}_{\text{vq}}$ ($\nabla \equiv 0$) & Restored active MSE $\mathcal{L}_{\text{vq}}$ on soft probabilities in \texttt{codebook.py} & Codebook utilization restored; Repaired V2 Comp OOD: $4.28\% \pm 0.63\%$ \\
 \addlinespace
-Trajectory Coordinate Bounds & Off-by-one index mismatch at partition split boundaries & Aligned coordinate indexing to true grid coordinates & Boundary bugs resolved; $0.00\%$ OOD transfer remains \\
+Log-Likelihood & Post-softmax clamping at $10^{-7}$ instead of log-space CE (\texttt{F-07}) & Exact \texttt{F.cross\_entropy} over raw \texttt{decode\_logits} & Sensitivity check ($N=3$): Stage-1 stays at $75.47\%\text{--}79.50\%$ \\
 \addlinespace
-Perceptual Representation & Substantial spatial variation in StateVAE latent displacement geometry & Evaluated as frozen invariant in E3 and E4 experiments & Unresolved by software bug rectification \\
+Perceptual Substrate & Non-equivariant frozen StateVAE ($\cos \approx +0.0065$, interior $\text{CV}=0.200\text{--}0.254$) & Isolated via E3/E4 and tested against shift-equivariant control & Confirms geometric bottleneck ($100.0\%$ w/ equivariant latent) \\
 \bottomrule
 \end{tabularx}
 \end{table}

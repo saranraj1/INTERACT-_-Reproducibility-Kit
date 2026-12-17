@@ -15,27 +15,27 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 # Ensure repository root is on path
-repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 
-from reproduction.src.models.state_vae import StateVAE
-from reproduction.src.models.neo import NeuralTheorizer
-from reproduction.src.models.codebook import VectorQuantizer
-from reproduction.src.models.networks import TheoryProgrammer, ProgramExecutor
-from reproduction.src.training.trainer import NEOTrainer
-from reproduction.src.training.losses import compute_neo_total_loss
-from reproduction.src.data.gridworld import (
+from src.models.state_vae import StateVAE
+from src.models.neo import NeuralTheorizer
+from src.models.codebook import VectorQuantizer
+from src.models.networks import TheoryProgrammer, ProgramExecutor
+from src.training.trainer import NEOTrainer
+from src.training.losses import compute_neo_total_loss
+from src.data.gridworld import (
     GRID_SIZE, PRIMITIVES, PRIMITIVE_TO_IDX, DELTAS,
     pos_to_tensor, tensor_to_pos, execute_primitive,
     get_primitive_eval_dataset, GridWorldDataset, SPLIT_PROGRAMS
 )
-from reproduction.src.evaluation.metrics import (
+from src.evaluation.metrics import (
     compute_action_primitiveness, compute_code_primitive_alignment
 )
 
-CHECKPOINTS_DIR = os.path.join(repo_root, "reproduction", "checkpoints")
-RESULTS_DIR = os.path.join(repo_root, "reproduction", "results")
+CHECKPOINTS_DIR = os.path.join(repo_root, "checkpoints")
+RESULTS_DIR = os.path.join(repo_root, "results")
 OUTPUT_DIR = os.path.join(RESULTS_DIR, "neo_forensic_audit")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -79,8 +79,8 @@ def audit_checkpoints_integrity() -> Dict[str, Any]:
         neo_match = (neo_hash == expected["neo_sha256"])
 
         # Load checkpoints and verify keys
-        vae_ckpt = torch.load(vae_path, map_location="cpu")
-        neo_ckpt = torch.load(neo_path, map_location="cpu")
+        vae_ckpt = torch.load(vae_path, map_location="cpu", weights_only=True)
+        neo_ckpt = torch.load(neo_path, map_location="cpu", weights_only=True)
 
         vae_keys = list(vae_ckpt.keys())
         neo_keys = list(neo_ckpt.keys())
@@ -145,7 +145,7 @@ def audit_vae_reconstruction() -> Dict[str, Any]:
     for seed in SEEDS:
         vae_path = os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt")
         vae = StateVAE(state_dim=32, beta=1e-5)
-        vae.load_state_dict(torch.load(vae_path, map_location="cpu"))
+        vae.load_state_dict(torch.load(vae_path, map_location="cpu", weights_only=True))
         vae.eval()
 
         with torch.no_grad():
@@ -200,9 +200,9 @@ def audit_codebook_collapse() -> Dict[str, Any]:
 
     for seed in SEEDS:
         vae = StateVAE(state_dim=32, beta=1e-5)
-        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu"))
+        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo = NeuralTheorizer(state_vae=vae, state_dim=32, action_dim=16, hidden_dim=32, ff_dim=128, num_primitives=6)
-        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu"))
+        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo.eval()
 
         weights = neo.codebook.embedding.weight.detach()  # (6, 16)
@@ -261,9 +261,9 @@ def audit_transition_levels() -> Dict[str, Any]:
 
     for seed in SEEDS:
         vae = StateVAE(state_dim=32, beta=1e-5)
-        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu"))
+        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo = NeuralTheorizer(state_vae=vae, state_dim=32, action_dim=16, hidden_dim=32, ff_dim=128, num_primitives=6)
-        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu"))
+        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo.eval()
 
         alignment = compute_code_primitive_alignment(neo, grid_size=10, device="cpu", boundary="clamp")
@@ -406,9 +406,9 @@ def audit_teacher_forced_vs_open_loop() -> Dict[str, Any]:
 
     for seed in SEEDS:
         vae = StateVAE(state_dim=32, beta=1e-5)
-        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu"))
+        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo = NeuralTheorizer(state_vae=vae, state_dim=32, action_dim=16, hidden_dim=32, ff_dim=128, num_primitives=6)
-        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu"))
+        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo.eval()
 
         alignment = compute_code_primitive_alignment(neo, grid_size=10, device="cpu", boundary="clamp")
@@ -507,9 +507,9 @@ def trace_ten_hand_examples() -> List[Dict[str, Any]]:
 
     for seed, r, c, prim in test_cases:
         vae = StateVAE(state_dim=32, beta=1e-5)
-        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu"))
+        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo = NeuralTheorizer(state_vae=vae, state_dim=32, action_dim=16, hidden_dim=32, ff_dim=128, num_primitives=6)
-        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu"))
+        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo.eval()
 
         alignment = compute_code_primitive_alignment(neo, grid_size=10, device="cpu", boundary="clamp")
@@ -576,9 +576,9 @@ def audit_gradient_flow() -> Dict[str, Any]:
 
     for seed in SEEDS:
         vae = StateVAE(state_dim=32, beta=1e-5)
-        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu"))
+        vae.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"state_vae_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
         neo = NeuralTheorizer(state_vae=vae, state_dim=32, action_dim=16, hidden_dim=32, ff_dim=128, num_primitives=6)
-        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu"))
+        neo.load_state_dict(torch.load(os.path.join(CHECKPOINTS_DIR, f"neo_alpha033_seed{seed}.pt"), map_location="cpu", weights_only=True))
 
         # Create trainer to inspect optimizer parameter groups
         trainer = NEOTrainer(model=neo, lr=5e-4, policy_lr_scale=0.25, transition_lr_scale=1.0, device="cpu")

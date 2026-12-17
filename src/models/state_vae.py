@@ -65,10 +65,14 @@ class StateDecoder(nn.Module):
             nn.Conv2d(32, out_channels, kernel_size=3, padding=1)
         )
 
-    def forward(self, s: torch.Tensor) -> torch.Tensor:
+    def forward_logits(self, s: torch.Tensor) -> torch.Tensor:
+        """Decode latent state to unnormalized spatial logits (B, C, H, W)."""
         h = self.fc(s)
         h = h.view(h.size(0), 64, 5, 5)
-        logits = self.deconv(h)
+        return self.deconv(h)
+
+    def forward(self, s: torch.Tensor) -> torch.Tensor:
+        logits = self.forward_logits(s)
         # Normalize over spatial grid so each output is a valid probability map
         B, C, H, W = logits.shape
         flat_logits = logits.view(B, C, -1)
@@ -93,6 +97,10 @@ class StateVAE(nn.Module):
 
     def decode(self, s: torch.Tensor) -> torch.Tensor:
         return self.decoder(s)
+
+    def decode_logits(self, s: torch.Tensor) -> torch.Tensor:
+        """Return unnormalized spatial decoder logits for numerically stable log-space NLL."""
+        return self.decoder.forward_logits(s)
 
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         z, mu, logvar = self.encoder(x)

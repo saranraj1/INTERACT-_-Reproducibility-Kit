@@ -7,7 +7,7 @@ B2: Naive Token PEFT (Unregularized Embedding Tuning without Verification)
 B3: Random-Token Mutation (Specificity Control)
 """
 
-from typing import List, Dict, Tuple, Optional, Any
+from typing import List, Tuple, Optional
 import copy
 import torch
 import torch.nn as nn
@@ -31,9 +31,9 @@ def run_baseline_b1_full_finetuning(
     lr: float = 1e-4
 ) -> Theory:
     """
-    B1: Full Model Fine-Tuning.
-    Unfreezes all parameters (executor theta, codebook E, VAE psi) and trains
-    end-to-end on adaptation observations.
+    B1: Fine-Tuning Baseline.
+    Unfreezes executor theta and codebook E (leaving VAE psi and programmer frozen)
+    and trains on adaptation observations.
     Demonstrates catastrophic interference on untouched operators.
     """
     # Clone underlying model by creating a fresh copy of state_dict
@@ -132,7 +132,9 @@ def run_baseline_b3_random_mutation(
     cloned_theory = theory.clone()
     target_idx = cloned_theory.mapping[chosen_act]
     z_orig = cloned_theory.get_embedding(target_idx)
-    # Add random Gaussian noise
-    z_mutated = z_orig + 0.5 * torch.randn_like(z_orig)
+    # Seeded deterministic Gaussian perturbation
+    gen = torch.Generator(device=z_orig.device).manual_seed(seed)
+    noise = torch.randn(z_orig.shape, generator=gen, device=z_orig.device, dtype=z_orig.dtype)
+    z_mutated = z_orig + 0.5 * noise
     cloned_theory.apply_tier3_prototype(chosen_act, z_mutated)
     return cloned_theory

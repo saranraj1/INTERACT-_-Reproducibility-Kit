@@ -28,13 +28,11 @@ from src.models.neo import NeuralTheorizer
 from src.training.trainer import pretrain_state_vae, NEOTrainer
 from src.evaluation.evaluator import evaluate_model_on_dataset
 from src.evaluation.metrics import compute_action_primitiveness, compute_code_primitive_alignment
+from src.utils.seeding import set_global_seed
 
 
 def set_seed(seed: int):
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
+    set_global_seed(seed)
 
 
 def compute_sha256(filepath: str) -> str:
@@ -63,14 +61,15 @@ def generate_and_save_checkpoint(seed: int, config_path: str, checkpoint_dir: st
 
     train_progs = SPLIT_PROGRAMS[alpha]['train']
     comp_progs = SPLIT_PROGRAMS[alpha]['comp_ood']
-    length_progs = generate_length_ood_programs(num_programs=100, min_len=4, max_len=8)
+    length_progs = generate_length_ood_programs(num_programs=100, min_len=4, max_len=8, seed=seed + 100)
 
-    train_ds = GridWorldDataset(train_progs, num_samples=n_train, is_evaluation=False, boundary=boundary)
-    id_test_ds = GridWorldDataset(train_progs, num_samples=n_eval, is_evaluation=True, boundary=boundary)
-    comp_test_ds = GridWorldDataset(comp_progs, num_samples=n_eval, is_evaluation=True, boundary=boundary) if comp_progs else None
-    len_test_ds = GridWorldDataset(length_progs, num_samples=n_eval, is_evaluation=True, boundary=boundary)
+    train_ds = GridWorldDataset(train_progs, num_samples=n_train, is_evaluation=False, boundary=boundary, seed=seed)
+    id_test_ds = GridWorldDataset(train_progs, num_samples=n_eval, is_evaluation=True, boundary=boundary, seed=seed + 1)
+    comp_test_ds = GridWorldDataset(comp_progs, num_samples=n_eval, is_evaluation=True, boundary=boundary, seed=seed + 2) if comp_progs else None
+    len_test_ds = GridWorldDataset(length_progs, num_samples=n_eval, is_evaluation=True, boundary=boundary, seed=seed + 3)
 
-    train_loader = DataLoader(train_ds, batch_size=cfg.get('batch_size', 128), shuffle=True)
+    dl_gen = torch.Generator().manual_seed(seed)
+    train_loader = DataLoader(train_ds, batch_size=cfg.get('batch_size', 128), shuffle=True, generator=dl_gen)
     id_loader = DataLoader(id_test_ds, batch_size=64)
     comp_loader = DataLoader(comp_test_ds, batch_size=64) if comp_test_ds else None
     len_loader = DataLoader(len_test_ds, batch_size=64)

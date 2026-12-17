@@ -4,12 +4,12 @@ Samples B candidate programs with temperature scaling, filters by support validi
 and selects the most frequent consistent theory by majority voting.
 """
 
-from typing import Tuple, List, Dict
+from typing import Tuple
 from collections import Counter
 import torch
-import torch.nn.functional as F
 
 from ..models.neo import NeuralTheorizer
+from ..training.losses import compute_mdl_scores
 
 
 def select_at_b_tts(
@@ -21,15 +21,13 @@ def select_at_b_tts(
     B: int = 64,
     temperature: float = 1.0,
     K: int = 4,
-    grid_size: int = 10
+    grid_size: int = 10,
+    selection_mode: str = "majority_vote",
 ) -> Tuple[bool, bool, Tuple[int, ...]]:
     """
     Evaluates a single instance (xs, ys, xq, yq) using Algorithm 3 (select@B).
     Vectorizes B candidate rollouts into a single batch for 60x faster test-time search.
-    Returns:
-        self_correct: bool
-        transf_correct: bool
-        selected_program: tuple of primitive indices
+    Supports `selection_mode` in {'majority_vote', 'min_nll'}.
     """
     model.eval()
     device = xs.device
@@ -57,43 +55,49 @@ def select_at_b_tts(
 
         stacked_indices = torch.stack(sampled_indices, dim=0)  # (K, B)
 
-        # Step-wise reconstruction and MDL evaluation
-        all_recs = []
-        losses = []
-        for step_idx, s in enumerate(sampled_states, start=1):
-            rec = model.decode(s)  # (B, 1, 10, 10)
-            all_recs.append(rec)
-            flat_rec = rec.view(B, -1)
-            prob_target = flat_rec[:, gt_s_idx]
-            nll = -torch.log(prob_target + 1e-7)
-            penalized = (model.lambda_mdl ** step_idx) * nll
-            losses.append(penalized)
+        # Step-wise reconstruction and monotone MDL evaluation
+        decoded = [model.decode_logits(s) for s in sampled_states]
+        step_tensors = [item[0] for item in decoded]
+        is_logits = decoded[0][1]
+        all_recs = [model.decode(s) for s in sampled_states] if is_logits else step_tensors
 
-        stacked_losses = torch.stack(losses, dim=0)  # (K, B)
+        ys_expanded = ys.repeat(B, 1, 1, 1)
+        stacked_losses = compute_mdl_scores(
+            step_tensors, ys_expanded, lambda_mdl=model.lambda_mdl, is_logits=is_logits
+        ).t()  # (K, B)
         best_ks = torch.argmin(stacked_losses, dim=0)  # (B,) in 0..K-1
 
-        valid_programs = []
-        all_programs = []
+        if selection_mode == "min_nll":
+            min_losses = stacked_losses[best_ks, torch.arange(B, device=device)]
+            best_b = int(torch.argmin(min_losses).item())
+            k_star = int(best_ks[best_b].item()) + 1
+            selected_prog = tuple(int(stacked_indices[step, best_b].item()) for step in range(k_star))
+            pred_s_pos = torch.argmax(all_recs[k_star - 1][best_b].view(-1)).item()
+            self_correct = (pred_s_pos == gt_s_idx)
+        elif selection_mode == "majority_vote":
+            valid_programs = []
+            all_programs = []
 
-        for b in range(B):
-            k_star = int(best_ks[b].item()) + 1  # 1..K steps
-            prog = tuple(int(stacked_indices[step, b].item()) for step in range(k_star))
-            all_programs.append(prog)
+            for b in range(B):
+                k_star = int(best_ks[b].item()) + 1  # 1..K steps
+                prog = tuple(int(stacked_indices[step, b].item()) for step in range(k_star))
+                all_programs.append(prog)
 
-            rec_star = all_recs[k_star - 1][b]
-            pred_s_pos = torch.argmax(rec_star.view(-1)).item()
-            if pred_s_pos == gt_s_idx:
-                valid_programs.append(prog)
+                rec_star = all_recs[k_star - 1][b]
+                pred_s_pos = torch.argmax(rec_star.view(-1)).item()
+                if pred_s_pos == gt_s_idx:
+                    valid_programs.append(prog)
 
-        # Algorithm 3, Phase 2: Filter and select
-        if valid_programs:
-            counts = Counter(valid_programs)
-            selected_prog, _ = counts.most_common(1)[0]
-            self_correct = True
+            if valid_programs:
+                counts = Counter(valid_programs)
+                selected_prog, _ = counts.most_common(1)[0]
+                self_correct = True
+            else:
+                counts = Counter(all_programs)
+                selected_prog, _ = counts.most_common(1)[0]
+                self_correct = False
         else:
-            counts = Counter(all_programs)
-            selected_prog, _ = counts.most_common(1)[0]
-            self_correct = False
+            raise ValueError(f"Unknown selection_mode: {selection_mode}")
 
         # Algorithm 3, Phase 3: Transfer to query xq
         s_curr = model.encode(xq)

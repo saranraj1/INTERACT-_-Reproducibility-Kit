@@ -263,6 +263,7 @@ class TestInteract2Pipeline(unittest.TestCase):
                 output_path=out_file
             )
 
+            self.assertEqual(manifest['experiment_id'], "TEST_EXP_001")
             self.assertTrue(os.path.exists(out_file))
             with open(out_file, 'r') as f:
                 loaded = json.load(f)
@@ -357,8 +358,12 @@ class TestInteract2Pipeline(unittest.TestCase):
         from scripts.run_interact2 import evaluate_theory_on_bank
         from src.interact2.baselines import (
             run_baseline_b0_frozen,
-            run_baseline_b3_random_mutation
+            run_baseline_b1_full_finetuning,
+            run_baseline_b2_naive_peft,
+            run_baseline_b3_random_mutation,
         )
+        from src.models.neo import NeuralTheorizer
+        from src.models.state_vae import StateVAE
 
         regress_bank = [
             {'start_pos': [2, 2], 'action': 'U', 'target_pos': [1, 2]},
@@ -370,6 +375,18 @@ class TestInteract2Pipeline(unittest.TestCase):
         acc_reg_b0 = evaluate_theory_on_bank(t_b0, regress_bank)
         self.assertIsInstance(acc_reg_b0, float)
         self.assertTrue(0.0 <= acc_reg_b0 <= 1.0)
+
+        # B1 & B2: Gradient-based fine-tuning / PEFT evaluation on real NeuralTheorizer
+        adapt_data = [((1, 1), (1, 0)), ((2, 2), (2, 1))]
+        neo_model = NeuralTheorizer(state_vae=StateVAE(state_dim=32, beta=1e-5))
+        neo_theory = Theory(model=neo_model, mapping={'U': 0, 'R': 1, 'D': 2, 'L': 3}, seed=42)
+        t_b1 = run_baseline_b1_full_finetuning(neo_theory, adapt_data, action='R', steps=2)
+        acc_reg_b1 = evaluate_theory_on_bank(t_b1, regress_bank)
+        self.assertTrue(0.0 <= acc_reg_b1 <= 1.0)
+
+        t_b2 = run_baseline_b2_naive_peft(neo_theory, adapt_data, action='R', steps=2)
+        acc_reg_b2 = evaluate_theory_on_bank(t_b2, regress_bank)
+        self.assertTrue(0.0 <= acc_reg_b2 <= 1.0)
 
         # B3: Random mutation baseline evaluation
         t_b3 = run_baseline_b3_random_mutation(self.theory, seed=42)

@@ -11,11 +11,11 @@ Representation Substrate & StateVAE ($\alpha=0.33, d=32$) & Frozen checkpoint; z
 Executor Architecture & FiLM-MLP (56,736 parameters) & 28 named parameter tensors; initialized per seed \\
 Discrete Codebook & VectorQuantizer ($M=6, d=16$) & 96 parameters; direct target token supervision \\
 Training Partition & 80 spatial grid cells ($\mathcal{S}_{\text{train}}$) & 320 valid single-step transition support \\
-Training Budget & $N=2,500$ tuples, 25 epochs (1,000 $S$) & AdamW ($\text{lr}=10^{-3}$, betas$=(0.9, 0.999)$, $\text{wd}=10^{-4}$) \\
-Grounding Benchmark Threshold & $\text{Acc}_{\text{cardinal}} \ge 98.0\%$, $\text{Acc}_{\text{null}} \ge 98.0\%$ & Mandatory gate precondition for Stage 2 \\
-Held-Out Null Stability ($\text{Acc}_{\text{null}}$) & $100.00\% \pm 0.00\%$ across seeds & Benchmark PASSED \\
-Held-Out Cardinal Accuracy ($\text{Acc}_{\text{cardinal}}$) & $75.03\% \pm 8.90\%$ (42: $85.3\%$, 123: $70.3\%$, 456: $69.5\%$) & Benchmark FAILED (Deficit: $-22.97\%$) \\
-Stage-2 Program Induction Status & TheoryProgrammer (55,430 params) & ABORTED UNDER PRE-REGISTERED GATE INVARIANT \\
+Training Budget & $N=2,500$ tuples, 25 epochs (1,000 $S$) & AdamW ($\text{lr}=10^{-3}$, $\beta=(0.9, 0.999)$, $\text{wd}=10^{-4}$) \\
+Grounding Threshold & $\text{Acc}_{\text{cardinal}} \ge 98.0\%$, $\text{Acc}_{\text{null}} \ge 98.0\%$ & Mandatory gate precondition for Stage 2 \\
+Held-Out Null ($\text{Acc}_{\text{null}}$) & $100.00\% \pm 0.00\%$ across seeds & Benchmark PASSED \\
+Held-Out Cardinal ($\text{Acc}_{\text{cardinal}}$) & $75.03\% \pm 8.90\%$ (42: $85.3\%$, 123: $70.3\%$, 456: $69.5\%$) & Benchmark FAILED (Deficit: $-22.97$ pp) \\
+Stage-2 Program Induction & TheoryProgrammer (55,430 params) & ABORTED UNDER PRE-REGISTERED GATE INVARIANT \\
 \bottomrule
 \end{tabularx}
 \end{table}

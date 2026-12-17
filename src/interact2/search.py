@@ -6,11 +6,10 @@ Tier 2: Length-2 Composition Search (0 continuous params)
 Tier 3: Constrained Continuous Prototype Induction (16 continuous params)
 """
 
-from typing import List, Dict, Tuple, Optional, Any
+from typing import List, Dict, Tuple, Any
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import numpy as np
 
 from src.data.gridworld import pos_to_tensor, tensor_to_pos
 from .theory import Theory

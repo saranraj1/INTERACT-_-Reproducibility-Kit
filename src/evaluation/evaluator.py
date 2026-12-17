@@ -7,13 +7,11 @@ Benchmark Evaluator running full OTIB evaluation protocol across:
 - Alignment Matrix
 """
 
-from typing import Dict, Any, List
-import numpy as np
+from typing import Dict, Any
 import torch
 from torch.utils.data import DataLoader
 
 from ..models.neo import NeuralTheorizer
-from .metrics import compute_action_primitiveness, compute_code_primitive_alignment
 from .tts import select_at_b_tts
 
 
@@ -23,7 +21,8 @@ def evaluate_model_on_dataset(
     K: int = 4,
     device: str = "cpu",
     use_tts: bool = False,
-    tts_budget: int = 64
+    tts_budget: int = 64,
+    tts_temperature: float = 1.0,
 ) -> Dict[str, float]:
     """
     Evaluates self-explainability and transferability on a given dataset split.
@@ -48,7 +47,7 @@ def evaluate_model_on_dataset(
                         xs[b:b+1], ys[b:b+1],
                         xq[b:b+1], yq[b:b+1],
                         B=tts_budget,
-                        temperature=1.0,
+                        temperature=tts_temperature,
                         K=K
                     )
                     self_correct_count += int(s_corr)

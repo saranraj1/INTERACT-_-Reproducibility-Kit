@@ -9,13 +9,12 @@ NEO receives NO intervention metadata or altered physics definitions.
 """
 
 from typing import List, Dict, Any, Tuple, Optional
-import os
 import torch
 import numpy as np
 
 from src.models.neo import NeuralTheorizer
 from src.models.state_vae import StateVAE
-from src.data.gridworld import pos_to_tensor, tensor_to_pos, PRIMITIVES, PRIMITIVE_TO_IDX
+from src.data.gridworld import pos_to_tensor, tensor_to_pos, PRIMITIVE_TO_IDX
 from src.evaluation.metrics import compute_code_primitive_alignment
 
 
@@ -40,8 +39,11 @@ def load_frozen_neo(
         lambda_mdl=0.95
     )
 
-    state_dict = torch.load(neo_checkpoint_path, map_location=device)
+    state_dict = torch.load(neo_checkpoint_path, map_location=device, weights_only=True)
     neo.load_state_dict(state_dict)
+    if vae_checkpoint_path is not None:
+        vae_sd = torch.load(vae_checkpoint_path, map_location=device, weights_only=True)
+        neo.state_vae.load_state_dict(vae_sd)
     neo.to(device)
     neo.eval()
 
@@ -93,11 +95,47 @@ def evaluate_single_step(
     return pred_pos
 
 
+def _rollout_open_loop(
+    model: NeuralTheorizer,
+    start_state: Tuple[int, int],
+    program: str,
+    prim_to_code: Dict[str, int],
+    device: str = "cpu",
+    rollout_mode: str = "latent",
+) -> List[Tuple[int, int]]:
+    """
+    Roll out an open-loop trajectory from `start_state` over `program`.
+    `latent` mode propagates `s_{t+1} = executor(s_t, z)` continuously matching `neo.execute_program`;
+    `decoded` mode re-encodes decoded discrete coordinates at every step.
+    """
+    traj = [start_state]
+    if rollout_mode == "latent":
+        with torch.no_grad():
+            curr_latent = model.encode(pos_to_tensor(start_state[0], start_state[1]).unsqueeze(0).to(device))
+            for prim in program:
+                code_tensor = torch.tensor([prim_to_code[prim]], device=device)
+                z = model.codebook.get_embedding(code_tensor)
+                curr_latent = model.executor(curr_latent, z)
+                y_hat = model.decode(curr_latent)
+                traj.append(tensor_to_pos(y_hat.squeeze(0)))
+        return traj
+
+    if rollout_mode == "decoded":
+        curr_s = start_state
+        for prim in program:
+            curr_s = evaluate_single_step(model, curr_s, prim, prim_to_code, device=device)
+            traj.append(curr_s)
+        return traj
+
+    raise ValueError(f"Unknown rollout_mode: {rollout_mode}")
+
+
 def evaluate_manifest_instance(
     model: NeuralTheorizer,
     instance: Dict[str, Any],
     prim_to_code: Dict[str, int],
-    device: str = "cpu"
+    device: str = "cpu",
+    rollout_mode: str = "latent",
 ) -> Dict[str, Any]:
     """
     Evaluate a single manifest instance under both Condition T and Condition T'.
@@ -187,25 +225,15 @@ def evaluate_manifest_instance(
     # -------------------------------------------------------------
     # 2. OPEN-LOOP EVALUATION (SECONDARY)
     # -------------------------------------------------------------
-    # Condition T Rollout
-    ol_traj_t = [start_state]
-    curr_s = start_state
-    for t in range(prog_len):
-        prim = program[t]
-        curr_s = evaluate_single_step(model, curr_s, prim, prim_to_code, device=device)
-        ol_traj_t.append(curr_s)
+    # Frozen model rollout (Condition T vs Condition T' share identical frozen model dynamics)
+    ol_traj_model = _rollout_open_loop(
+        model, start_state, program, prim_to_code, device=device, rollout_mode=rollout_mode
+    )
+    ol_traj_t = ol_traj_model
+    ol_traj_t_prime = ol_traj_model
 
     ol_endpoint_corr_t = (ol_traj_t[-1] == orig_traj[-1])
     ol_exact_traj_corr_t = (ol_traj_t == orig_traj)
-
-    # Condition T' Rollout
-    ol_traj_t_prime = [start_state]
-    curr_s = start_state
-    for t in range(prog_len):
-        prim = program[t]
-        curr_s = evaluate_single_step(model, curr_s, prim, prim_to_code, device=device)
-        ol_traj_t_prime.append(curr_s)
-
     ol_endpoint_corr_t_prime = (ol_traj_t_prime[-1] == inter_traj[-1])
     ol_exact_traj_corr_t_prime = (ol_traj_t_prime == inter_traj)
 

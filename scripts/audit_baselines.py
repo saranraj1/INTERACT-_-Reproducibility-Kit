@@ -26,19 +26,19 @@ from src.data.gridworld import (
     generate_length_ood_programs,
     tensor_to_pos
 )
+from src.utils.seeding import set_global_seed
 
 
 def evaluate_baselines_on_split(alpha: float, seed: int, num_samples: int = 600):
-    torch.manual_seed(seed)
-    np.random.seed(seed)
+    set_global_seed(seed)
 
     train_progs = SPLIT_PROGRAMS[alpha]['train']
     comp_progs = SPLIT_PROGRAMS[alpha]['comp_ood']
-    length_progs = generate_length_ood_programs(num_programs=100, min_len=4, max_len=8)
+    length_progs = generate_length_ood_programs(num_programs=100, min_len=4, max_len=8, seed=seed + 100)
 
-    id_ds = GridWorldDataset(train_progs, num_samples=num_samples, is_evaluation=True)
-    comp_ds = GridWorldDataset(comp_progs, num_samples=num_samples, is_evaluation=True) if comp_progs else None
-    len_ds = GridWorldDataset(length_progs, num_samples=num_samples, is_evaluation=True)
+    id_ds = GridWorldDataset(train_progs, num_samples=num_samples, is_evaluation=True, seed=seed)
+    comp_ds = GridWorldDataset(comp_progs, num_samples=num_samples, is_evaluation=True, seed=seed + 2) if comp_progs else None
+    len_ds = GridWorldDataset(length_progs, num_samples=num_samples, is_evaluation=True, seed=seed + 3)
 
     datasets = {'In-Distribution': id_ds, 'Length OOD': len_ds}
     if comp_ds:

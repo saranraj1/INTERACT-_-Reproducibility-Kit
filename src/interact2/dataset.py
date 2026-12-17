@@ -4,9 +4,8 @@ Enforces strict spatial train/test disjointness, adaptation budget sampling,
 regression bank generation, and negative control suite creation.
 """
 
-from typing import List, Dict, Tuple, Optional, Any, Set
+from typing import List, Dict, Tuple, Optional, Any
 import random
-import numpy as np
 
 from src.data.gridworld import DELTAS, GRID_SIZE
 
@@ -56,12 +55,14 @@ class PartitionedGridWorldDataset:
     S_test  = { (r, c) | r >= 5 } (Bottom Half, 50 states)
     """
 
-    def __init__(self, seed: int = 42):
+    def __init__(self, seed: int = 42, grid_size: int = GRID_SIZE):
         self.seed = seed
+        self.grid_size = grid_size
         self.rng = random.Random(seed)
 
-        self.s_adapt_all = [(r, c) for r in range(5) for c in range(10)]
-        self.s_test_all = [(r, c) for r in range(5, 10) for c in range(10)]
+        half_r = grid_size // 2
+        self.s_adapt_all = [(r, c) for r in range(half_r) for c in range(grid_size)]
+        self.s_test_all = [(r, c) for r in range(half_r, grid_size) for c in range(grid_size)]
 
         # Verify disjointness invariant at initialization
         assert set(self.s_adapt_all).isdisjoint(set(self.s_test_all)), \
@@ -146,9 +147,12 @@ class PartitionedGridWorldDataset:
         from src.data.gridworld import PRIMITIVES
         programs = []
         untouched = [p for p in PRIMITIVES if p != affected_action]
+        min_len = max(2, program_length_range[0])
+        max_len = max(min_len, program_length_range[1])
         for _ in range(n_programs):
-            pre_len = rng.randint(1, 3)
-            post_len = rng.randint(1, 2)
+            total_len = rng.randint(min_len, max_len)
+            pre_len = rng.randint(1, total_len - 1)
+            post_len = total_len - pre_len
             pre_prog = "".join(rng.choice(untouched) for _ in range(pre_len))
             post_prog = affected_action + "".join(rng.choice(PRIMITIVES) for _ in range(post_len - 1))
             prog = pre_prog + post_prog
@@ -157,7 +161,9 @@ class PartitionedGridWorldDataset:
             states = [[r, c]]
             curr_r, curr_c = r, c
             for act in prog:
-                curr_r, curr_c = execute_ground_truth(curr_r, curr_c, act, scenario='baseline_stationary')
+                curr_r, curr_c = execute_ground_truth(
+                    curr_r, curr_c, act, scenario='baseline_stationary', grid_size=self.grid_size
+                )
                 states.append([curr_r, curr_c])
 
             programs.append({
@@ -222,17 +228,26 @@ def generate_regression_bank(
                 'region': 'boundary'
             })
 
-    # Fill any remainder deterministically to reach total_samples
-    while len(bank) < total_samples:
+    # Fill any remainder deterministically balancing interior vs boundary to hit 50/50 split
+    target_half = total_samples // 2
+    n_interior = sum(1 for item in bank if item['region'] == 'interior')
+    n_boundary = sum(1 for item in bank if item['region'] == 'boundary')
+    while n_interior < target_half:
         act = rng.choice(untouched_actions)
         r, c = rng.choice(interior_states)
         nr, nc = execute_ground_truth(r, c, act, scenario='baseline_stationary')
         bank.append({
-            'start_pos': [r, c],
-            'action': act,
-            'target_pos': [nr, nc],
-            'region': 'interior'
+            'start_pos': [r, c], 'action': act, 'target_pos': [nr, nc], 'region': 'interior'
         })
+        n_interior += 1
+    while n_boundary < (total_samples - target_half):
+        act = rng.choice(untouched_actions)
+        r, c = rng.choice(boundary_states)
+        nr, nc = execute_ground_truth(r, c, act, scenario='baseline_stationary')
+        bank.append({
+            'start_pos': [r, c], 'action': act, 'target_pos': [nr, nc], 'region': 'boundary'
+        })
+        n_boundary += 1
 
     return bank
 

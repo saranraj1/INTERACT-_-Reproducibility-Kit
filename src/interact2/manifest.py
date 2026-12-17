@@ -61,7 +61,8 @@ def generate_interact2_manifest(
     }
 
     if output_path:
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        parent = os.path.dirname(os.path.abspath(output_path))
+        os.makedirs(parent, exist_ok=True)
         with open(output_path, 'w') as f:
             json.dump(manifest, f, indent=2)
 

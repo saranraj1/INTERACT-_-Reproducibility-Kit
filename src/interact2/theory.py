@@ -3,11 +3,9 @@ Theory Representation Module for INTERACT-2.
 Formalizes T = <E, f_theta, q_phi, VAE_psi, M> with strict immutability contracts.
 """
 
-from typing import Dict, Tuple, Optional, Any
-import copy
+from typing import Dict, Tuple
 import os
 import torch
-import torch.nn as nn
 import numpy as np
 
 from src.models.neo import NeuralTheorizer
@@ -74,7 +72,7 @@ class Theory:
             lambda_mdl=0.95
         )
 
-        state_dict = torch.load(neo_path, map_location=device)
+        state_dict = torch.load(neo_path, map_location=device, weights_only=True)
         neo.load_state_dict(state_dict)
         neo.to(device)
         neo.eval()

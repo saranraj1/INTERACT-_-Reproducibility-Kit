@@ -25,7 +25,6 @@ import os
 import sys
 import unittest
 import torch
-import numpy as np
 
 repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if repo_root not in sys.path:
@@ -39,9 +38,7 @@ from src.interact2.localization import AbductiveFaultLocalizer
 from src.interact2.search import AGMHypothesisSearch
 from src.interact2.verification import VerificationGate, check_contradictory_evidence
 from src.interact2.dataset import (
-    PartitionedGridWorldDataset,
-    generate_regression_bank,
-    execute_ground_truth
+    PartitionedGridWorldDataset
 )
 
 
@@ -182,6 +179,9 @@ class TestInteract2Components(unittest.TestCase):
         ]
         res_tf = localizer.localize(traces, is_teacher_forced=True)
         res_ol = localizer.localize(traces, is_teacher_forced=False)
+        # In teacher-forced mode, U and D after R failure are still counted
+        self.assertEqual(res_tf['counts_total']['U'], 1)
+        self.assertEqual(res_tf['counts_total']['D'], 1)
         # In open loop, U and D occur after R fails (at t=0), so they should have 0 total counts
         self.assertEqual(res_ol['counts_total']['U'], 0)
         self.assertEqual(res_ol['counts_total']['D'], 0)
@@ -261,6 +261,7 @@ class TestInteract2Components(unittest.TestCase):
         searcher = AGMHypothesisSearch(real_theory, adapt_tolerance=0.05, tier3_max_steps=2)
         adapt_data = [((1, 1), (1, 2))]
         res = searcher.search_tier3('R', adapt_data)
+        self.assertIn('tier', res)
 
         # Check again: ABSOLUTELY ZERO model parameters must have gradients or be modified
         for name, param in real_theory.model.named_parameters():

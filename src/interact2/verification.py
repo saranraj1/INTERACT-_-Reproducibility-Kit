@@ -8,6 +8,31 @@ from typing import List, Dict, Tuple, Optional, Any
 from .theory import Theory
 
 
+def evaluate_regression_bank(
+    base_theory: Theory,
+    candidate_theory: Theory,
+    regression_bank: List[Dict[str, Any]],
+) -> Tuple[float, float, float]:
+    """Evaluate base and candidate accuracies on `regression_bank` and return (base_acc, cand_acc, delta)."""
+    base_regress_correct = 0
+    cand_regress_correct = 0
+    n_regress = len(regression_bank)
+
+    for item in regression_bank:
+        start_pos = tuple(item['start_pos'])
+        act = item['action']
+        true_pos = tuple(item['target_pos'])
+
+        if base_theory.predict_next_pos(start_pos, act) == true_pos:
+            base_regress_correct += 1
+        if candidate_theory.predict_next_pos(start_pos, act) == true_pos:
+            cand_regress_correct += 1
+
+    acc_base = base_regress_correct / n_regress if n_regress > 0 else 1.0
+    acc_cand = cand_regress_correct / n_regress if n_regress > 0 else 1.0
+    return acc_base, acc_cand, (acc_base - acc_cand)
+
+
 class VerificationGate:
     """
     Automated Verification Gate enforcing regression invariance, held-out
@@ -37,27 +62,9 @@ class VerificationGate:
         # -------------------------------------------------------------
         # TEST 1: REGRESSION BANK INVARIANCE
         # -------------------------------------------------------------
-        base_regress_correct = 0
-        cand_regress_correct = 0
-        n_regress = len(regression_bank)
-
-        for item in regression_bank:
-            start_pos = tuple(item['start_pos'])
-            act = item['action']
-            true_pos = tuple(item['target_pos'])
-
-            base_pred = base_theory.predict_next_pos(start_pos, act)
-            cand_pred = candidate_theory.predict_next_pos(start_pos, act)
-
-            if base_pred == true_pos:
-                base_regress_correct += 1
-            if cand_pred == true_pos:
-                cand_regress_correct += 1
-
-        acc_base_regress = base_regress_correct / n_regress if n_regress > 0 else 1.0
-        acc_cand_regress = cand_regress_correct / n_regress if n_regress > 0 else 1.0
-        delta_regress = acc_base_regress - acc_cand_regress
-
+        acc_base_regress, acc_cand_regress, delta_regress = evaluate_regression_bank(
+            base_theory, candidate_theory, regression_bank
+        )
         passes_regression = (delta_regress <= self.epsilon_equiv)
 
         if not passes_regression:

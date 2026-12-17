@@ -20,7 +20,7 @@ Implements the strictly frozen prospective specification:
 - Evaluation: Primary endpoint = Held-out spatial cardinal transfer on 20 val cells (1,000 transitions)
 - Secondary diagnostics: Null stability, latent MSE, delta MSE, target margin, directional accuracies,
   per-cell spatial accuracy, counterexample tracking, latent geometry correlations, and codebook metrics.
-- Complete output isolation under: reproduction/neo_causal_isolation_v2_1/execution/E4_results/
+- Complete output isolation under: experiments/e4_factorial_multiplicity/
 """
 
 import os
@@ -39,18 +39,18 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 
-REPO_ROOT = Path(r"c:\Researches\Interact")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from reproduction.src.models.state_vae import StateVAE
-from reproduction.src.models.networks import ProgramExecutor
-from reproduction.src.models.codebook import VectorQuantizer
-from reproduction.src.data.gridworld import (
+from src.models.state_vae import StateVAE
+from src.models.networks import ProgramExecutor
+from src.models.codebook import VectorQuantizer
+from src.data.gridworld import (
     GRID_SIZE, pos_to_tensor, execute_primitive
 )
 
-E4_RESULTS_DIR = REPO_ROOT / "reproduction" / "neo_causal_isolation_v2_1" / "execution" / "E4_results"
+E4_RESULTS_DIR = Path(__file__).resolve().parent
 CKPT_DIR = E4_RESULTS_DIR / "checkpoints"
 LOG_DIR = E4_RESULTS_DIR / "logs"
 RESULTS_DIR = E4_RESULTS_DIR / "results"
@@ -100,7 +100,7 @@ def run_pre_flight_checks() -> Dict[str, Any]:
 
     # Check StateVAE checkpoints
     for seed in SEEDS:
-        vae_p = REPO_ROOT / "reproduction" / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
+        vae_p = REPO_ROOT / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
         assert vae_p.exists(), f"Missing StateVAE checkpoint: {vae_p}"
         actual_hash = sha256_file(vae_p)
         expected_hash = EXPECTED_STATE_VAE_HASHES[seed]
@@ -109,7 +109,7 @@ def run_pre_flight_checks() -> Dict[str, Any]:
         print(f"[PRE-FLIGHT PASS] StateVAE seed {seed}: {vae_p.name} verified (SHA: {actual_hash[:16]}...)")
 
     # Check network definitions file
-    net_p = REPO_ROOT / "reproduction" / "src" / "models" / "networks.py"
+    net_p = REPO_ROOT / "src" / "models" / "networks.py"
     actual_net_hash = sha256_file(net_p)
     assert actual_net_hash == EXPECTED_NETWORKS_HASH, f"networks.py hash mismatch: {actual_net_hash}"
     report["networks_py_hash"] = actual_net_hash
@@ -252,10 +252,10 @@ def compute_latent_geometry_descriptors(vae: StateVAE, val_cells: List[Tuple[int
         centroid_dist = torch.norm(s_curr - s_bar).item()
         centroid_cos = torch.dot(s_curr, s_bar).item() / (s_curr_norm * s_bar_norm + 1e-7)
 
-        # Cardinal moves from (r, c)
+        # Cardinal moves from (r, c): separate valid moves from boundary clamped self-loops
         disps = []
         disp_norms = []
-        neighbor_dists = []
+        valid_disp_norms = []
         for prim in ['U', 'D', 'L', 'R']:
             nr, nc = execute_primitive(r, c, prim, GRID_SIZE, boundary='clamp')
             s_next = all_latents[(nr, nc)]
@@ -264,13 +264,14 @@ def compute_latent_geometry_descriptors(vae: StateVAE, val_cells: List[Tuple[int
             d_norm = torch.norm(disp).item()
             disp_norms.append(d_norm)
             if (nr, nc) != (r, c):
-                neighbor_dists.append(d_norm)
+                valid_disp_norms.append(d_norm)
 
-        mean_disp_norm = float(np.mean(disp_norms))
-        std_disp_norm = float(np.std(disp_norms))
+        mean_disp_norm = float(np.mean(valid_disp_norms)) if valid_disp_norms else 0.0
+        std_disp_norm = float(np.std(valid_disp_norms)) if valid_disp_norms else 0.0
         norm_cv = std_disp_norm / (mean_disp_norm + 1e-7)
+        full_norm_cv = float(np.std(disp_norms)) / (float(np.mean(disp_norms)) + 1e-7)
 
-        min_neighbor_sep = float(np.min(neighbor_dists)) if len(neighbor_dists) > 0 else 0.0
+        min_neighbor_sep = float(np.min(valid_disp_norms)) if len(valid_disp_norms) > 0 else 0.0
 
         # Pairwise displacement cosine similarities
         cos_sims = []
@@ -286,6 +287,7 @@ def compute_latent_geometry_descriptors(vae: StateVAE, val_cells: List[Tuple[int
         descriptors[(r, c)] = {
             'disp_norm': mean_disp_norm,
             'norm_cv': norm_cv,
+            'full_norm_cv_with_self_loops': full_norm_cv,
             'centroid_dist': centroid_dist,
             'centroid_cos': centroid_cos,
             'min_neighbor_sep': min_neighbor_sep,
@@ -455,16 +457,19 @@ def evaluate_condition_run(
             r = 0.0
         correlations[k] = r
 
-    # Codebook metrics
+    # Codebook metrics: empirical distinct vectors (L2 separation > 1e-3)
     with torch.no_grad():
         cb_weight = codebook.embedding.weight.detach().cpu()
-        # active count: non-identical embeddings
         diffs = []
-        for i in range(6):
-            for j in range(i+1, 6):
+        distinct_reps = []
+        for i in range(cb_weight.shape[0]):
+            vec = cb_weight[i]
+            if all(torch.norm(vec - rep).item() > 1e-3 for rep in distinct_reps):
+                distinct_reps.append(vec)
+            for j in range(i + 1, cb_weight.shape[0]):
                 diffs.append(torch.norm(cb_weight[i] - cb_weight[j]).item())
-        mean_token_dist = float(np.mean(diffs))
-        active_tokens = 6  # M=6
+        mean_token_dist = float(np.mean(diffs)) if diffs else 0.0
+        active_tokens = len(distinct_reps)
 
     return {
         'acc_cardinal': acc_cardinal,
@@ -536,9 +541,9 @@ def run_e4_pipeline(device: str = "cpu") -> Dict[str, Any]:
     # Pre-compute latent geometry descriptors for each seed's StateVAE
     latent_descriptors_by_seed = {}
     for seed in SEEDS:
-        vae_path = REPO_ROOT / "reproduction" / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
+        vae_path = REPO_ROOT / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
         vae = StateVAE(state_dim=32)
-        vae.load_state_dict(torch.load(vae_path, map_location=device))
+        vae.load_state_dict(torch.load(vae_path, map_location=device, weights_only=True))
         vae.to(device)
         latent_descriptors_by_seed[seed] = compute_latent_geometry_descriptors(vae, val_cells, device=device)
 
@@ -580,9 +585,9 @@ def run_e4_pipeline(device: str = "cpu") -> Dict[str, Any]:
             val_loader = DataLoader(val_ds, batch_size=100, shuffle=False)
 
             # Load frozen StateVAE
-            vae_path = REPO_ROOT / "reproduction" / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
+            vae_path = REPO_ROOT / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
             vae = StateVAE(state_dim=32)
-            vae.load_state_dict(torch.load(vae_path, map_location=device))
+            vae.load_state_dict(torch.load(vae_path, map_location=device, weights_only=True))
             vae.to(device)
             vae.eval()
             for p in vae.parameters():

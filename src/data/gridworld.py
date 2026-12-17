@@ -5,7 +5,6 @@ Faithfully implements Section 5.1, Section 5.3, and Appendix C.3 from Baek et al
 
 import random
 from typing import List, Tuple, Dict, Optional
-import numpy as np
 import torch
 from torch.utils.data import Dataset
 
@@ -105,10 +104,16 @@ def is_valid_trajectory(r: int, c: int, program: str, grid_size: int = GRID_SIZE
     return True
 
 
-def sample_valid_start_pos(program: str, grid_size: int = GRID_SIZE, boundary: str = 'clamp') -> Tuple[int, int]:
+def sample_valid_start_pos(
+    program: str,
+    grid_size: int = GRID_SIZE,
+    boundary: str = 'clamp',
+    rng: Optional[random.Random] = None,
+) -> Tuple[int, int]:
     """Sample an initial position (r, c) such that the program stays on the grid."""
+    r_gen = rng if rng is not None else random
     if boundary == 'wrap':
-        return random.randint(0, grid_size - 1), random.randint(0, grid_size - 1)
+        return r_gen.randint(0, grid_size - 1), r_gen.randint(0, grid_size - 1)
 
     valid_starts = [
         (r, c)
@@ -117,21 +122,23 @@ def sample_valid_start_pos(program: str, grid_size: int = GRID_SIZE, boundary: s
         if is_valid_trajectory(r, c, program, grid_size, boundary=boundary)
     ]
     if not valid_starts:
-        return random.randint(0, grid_size - 1), random.randint(0, grid_size - 1)
-    return random.choice(valid_starts)
+        return r_gen.randint(0, grid_size - 1), r_gen.randint(0, grid_size - 1)
+    return r_gen.choice(valid_starts)
 
 
 def sample_support_query_pair(
     program: str,
     grid_size: int = GRID_SIZE,
-    boundary: str = 'clamp'
+    boundary: str = 'clamp',
+    rng: Optional[random.Random] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """
     Generate a support-query pair (xs, ys, xq, yq) sharing the same latent program.
     xs, xq have distinct initial positions if possible.
     """
+    r_gen = rng if rng is not None else random
     # Support pair
-    r_s, c_s = sample_valid_start_pos(program, grid_size, boundary=boundary)
+    r_s, c_s = sample_valid_start_pos(program, grid_size, boundary=boundary, rng=r_gen)
     r_sy, c_sy = execute_program(r_s, c_s, program, grid_size, boundary=boundary)
     xs = pos_to_tensor(r_s, c_s, grid_size)
     ys = pos_to_tensor(r_sy, c_sy, grid_size)
@@ -153,9 +160,9 @@ def sample_support_query_pair(
         ]
 
     if valid_starts:
-        r_q, c_q = random.choice(valid_starts)
+        r_q, c_q = r_gen.choice(valid_starts)
     else:
-        r_q, c_q = sample_valid_start_pos(program, grid_size, boundary=boundary)
+        r_q, c_q = sample_valid_start_pos(program, grid_size, boundary=boundary, rng=r_gen)
 
     r_qy, c_qy = execute_program(r_q, c_q, program, grid_size, boundary=boundary)
     xq = pos_to_tensor(r_q, c_q, grid_size)
@@ -174,21 +181,25 @@ class GridWorldDataset(Dataset):
         num_samples: int,
         grid_size: int = GRID_SIZE,
         is_evaluation: bool = False,
-        boundary: str = 'clamp'
+        boundary: str = 'clamp',
+        seed: Optional[int] = None,
+        rng: Optional[random.Random] = None,
     ):
         self.programs = programs
         self.num_samples = num_samples
         self.grid_size = grid_size
         self.is_evaluation = is_evaluation
         self.boundary = boundary
+        self._rng = rng if rng is not None else (random.Random(seed) if seed is not None else None)
         self.data = []
         self._generate()
 
     def _generate(self):
+        r_gen = self._rng if self._rng is not None else random
         for _ in range(self.num_samples):
-            prog = random.choice(self.programs)
+            prog = r_gen.choice(self.programs)
             if self.is_evaluation:
-                xs, ys, xq, yq = sample_support_query_pair(prog, self.grid_size, boundary=self.boundary)
+                xs, ys, xq, yq = sample_support_query_pair(prog, self.grid_size, boundary=self.boundary, rng=r_gen)
                 self.data.append({
                     'xs': xs, 'ys': ys,
                     'xq': xq, 'yq': yq,
@@ -196,7 +207,7 @@ class GridWorldDataset(Dataset):
                     'length': len(prog)
                 })
             else:
-                r, c = sample_valid_start_pos(prog, self.grid_size, boundary=self.boundary)
+                r, c = sample_valid_start_pos(prog, self.grid_size, boundary=self.boundary, rng=r_gen)
                 r_y, c_y = execute_program(r, c, prog, self.grid_size, boundary=self.boundary)
                 x = pos_to_tensor(r, c, self.grid_size)
                 y = pos_to_tensor(r_y, c_y, self.grid_size)
@@ -213,12 +224,19 @@ class GridWorldDataset(Dataset):
         return self.data[idx]
 
 
-def generate_length_ood_programs(num_programs: int = 100, min_len: int = 4, max_len: int = 8) -> List[str]:
+def generate_length_ood_programs(
+    num_programs: int = 100,
+    min_len: int = 4,
+    max_len: int = 8,
+    seed: Optional[int] = None,
+    rng: Optional[random.Random] = None,
+) -> List[str]:
     """Generate programs of length 4-8 steps for length OOD evaluation."""
+    r_gen = rng if rng is not None else (random.Random(seed) if seed is not None else random)
     progs = []
     for _ in range(num_programs):
-        length = random.randint(min_len, max_len)
-        prog = ''.join(random.choices(PRIMITIVES, k=length))
+        length = r_gen.randint(min_len, max_len)
+        prog = ''.join(r_gen.choices(PRIMITIVES, k=length))
         progs.append(prog)
     return progs
 

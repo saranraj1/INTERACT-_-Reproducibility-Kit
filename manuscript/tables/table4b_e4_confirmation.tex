@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Confirmation Suite: Log-Space Loss Sensitivity, Expanded $N=10$ Seeds, Strict Holdout, and Equivariant Control.}}
+\label{tab:e4_confirmation}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xcc}
+\toprule
+\textbf{Confirmation Experiment / Contrast} & \textbf{Mean $\pm$ SD ($\text{ddof}=1$)} & \textbf{Median [IQR] or 95\% Bootstrap CI} \\
+\midrule
+Log-Space CE Sensitivity C1 / C4 ($N=3$ legacy VAEs) & $79.50\% \pm 6.01\%$ / $78.70\% \pm 6.61\%$ & Median $77.3\%$ / $76.6\%$ \\
+Expanded $N=10$ Factorial: C1 ($N=2.5\text{k}, S=1\text{k}$) & $51.05\% \pm 30.42\%$ & Median $60.25\%$ [IQR $47.68$] \\
+Expanded $N=10$ Factorial: C2 ($N=2.5\text{k}, S=4\text{k}$) & $53.61\% \pm 29.08\%$ & Median $65.65\%$ [IQR $38.62$] \\
+Expanded $N=10$ Factorial: C3 ($N=10\text{k}, S=1\text{k}$) & $51.32\% \pm 30.26\%$ & Median $62.50\%$ [IQR $44.68$] \\
+Expanded $N=10$ Factorial: C4 ($N=10\text{k}, S=4\text{k}$) & $54.97\% \pm 30.40\%$ & Median $67.45\%$ [IQR $43.47$] \\
+\midrule
+$N=10$ Paired Pool Effect at $S=1\text{k}$ ($C_3 - C_1$) & $+0.27 \pm 4.54$ pp & $+0.27$ [$ -2.02, +3.28 $] pp \\
+$N=10$ Paired Pool Effect at $S=4\text{k}$ ($C_4 - C_2$) & $+1.36 \pm 4.05$ pp & $+1.36$ [$ -1.12, +3.61 $] pp \\
+$N=10$ Paired Step Effect at $N=2.5\text{k}$ ($C_2 - C_1$) & $+2.56 \pm 5.06$ pp & $+2.56$ [$ -0.49, +5.42 $] pp \\
+$N=10$ Paired Step Effect at $N=10\text{k}$ ($C_4 - C_3$) & $+3.65 \pm 4.11$ pp & $+3.65$ [$ +1.41, +6.22 $] pp \\
+$N=10$ Factorial Interaction & $+1.09 \pm 4.59$ pp & $+1.09$ [$ -1.70, +3.64 $] pp \\
+\midrule
+Strict Target-Disjoint Holdout C1 / C4 ($N=3$) & $70.80\% \pm 7.62\%$ / $74.13\% \pm 8.70\%$ & Disjoint $(s_t, s_{t+1})$ check \\
+2D Additive-Shift Positive Control (8 params, $N=3$) & $\mathbf{100.00\% \pm 0.00\%}$ & Upper bound; see Table~\ref{tab:e5_closure} for FiLM-MLP \\
+\bottomrule
+\end{tabularx}
+\end{table}

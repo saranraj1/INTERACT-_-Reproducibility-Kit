@@ -4,7 +4,7 @@ Faithfully implements Algorithm 1 (Training), Algorithm 2 (Transfer Inference),
 and Algorithm 3 (Test-Time Scaling NEO-S) from Baek et al. (ICML 2026).
 """
 
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -12,6 +12,7 @@ import torch.nn.functional as F
 from .state_vae import StateVAE
 from .codebook import VectorQuantizer
 from .networks import TheoryProgrammer, ProgramExecutor
+from ..training.losses import compute_mdl_scores
 
 
 class NeuralTheorizer(nn.Module):
@@ -64,6 +65,12 @@ class NeuralTheorizer(nn.Module):
         """Decode latent state to observation distribution."""
         return self.state_vae.decode(s)
 
+    def decode_logits(self, s: torch.Tensor) -> Tuple[torch.Tensor, bool]:
+        """Decode latent state to raw spatial logits if supported, otherwise probabilities."""
+        if hasattr(self.state_vae, "decode_logits"):
+            return self.state_vae.decode_logits(s), True
+        return self.state_vae.decode(s), False
+
     def forward_train(
         self,
         x: torch.Tensor,
@@ -97,24 +104,26 @@ class NeuralTheorizer(nn.Module):
             curr_s = next_s
 
         # Decode all intermediate states s_2 .. s_{K+1}
-        reconstructions = [self.decode(s) for s in states]
+        decoded_logits_or_probs = [self.decode_logits(s) for s in states]
+        step_tensors = [item[0] for item in decoded_logits_or_probs]
+        is_logits = decoded_logits_or_probs[0][1]
+        reconstructions = (
+            [F.softmax(t.view(B, t.shape[1], -1), dim=-1).view_as(t) for t in step_tensors]
+            if is_logits
+            else step_tensors
+        )
 
-        # MDL length selection per instance in batch (Eq. 5 / Algorithm 1 line 607)
-        target_idx = torch.argmax(y.view(B, -1), dim=-1)
-        losses_per_step = []
-        for step_idx, rec in enumerate(reconstructions, start=1):
-            flat_rec = rec.view(B, -1)
-            prob_target = flat_rec[torch.arange(B, device=y.device), target_idx]
-            nll = -torch.log(prob_target + 1e-7)
-            penalized_err = (self.lambda_mdl ** step_idx) * nll
-            losses_per_step.append(penalized_err)
-
-        stacked_penalized = torch.stack(losses_per_step, dim=1)  # (B, K)
+        # Monotone MDL length selection per instance in batch
+        stacked_penalized = compute_mdl_scores(
+            step_tensors, y, lambda_mdl=self.lambda_mdl, is_logits=is_logits
+        )  # (B, K)
         k_star = torch.argmin(stacked_penalized, dim=1)  # (B,) in 0..K-1 (steps 1..K)
 
-        # Differentiable gather of reconstruction at selected k^*
-        stacked_recons = torch.stack(reconstructions, dim=1)  # (B, K, 1, 10, 10)
+        # Differentiable gather of reconstruction and logits at selected k^*
+        stacked_recons = torch.stack(reconstructions, dim=1)  # (B, K, 1, H, W)
         best_recon = stacked_recons[torch.arange(B, device=y.device), k_star]
+        stacked_raw = torch.stack(step_tensors, dim=1)
+        best_recon_raw = stacked_raw[torch.arange(B, device=y.device), k_star]
 
         # Total VQ loss
         total_vq_loss = torch.stack(vq_losses).mean()
@@ -124,6 +133,7 @@ class NeuralTheorizer(nn.Module):
             'reconstructions': reconstructions,
             'k_star': k_star,
             'best_recon': best_recon,
+            'best_recon_logits': best_recon_raw if is_logits else None,
             'vq_loss': total_vq_loss,
             'indices': torch.stack(indices_list, dim=1)
         }
@@ -141,7 +151,6 @@ class NeuralTheorizer(nn.Module):
             k_star: (B,) tensor of program lengths (in 0..K-1, meaning 1..K steps)
             selected_indices: List of length K containing (B,) code indices
         """
-        B = xs.shape[0]
         s_1 = self.encode(xs)
         s_y = self.encode(ys)
 
@@ -159,17 +168,13 @@ class NeuralTheorizer(nn.Module):
             indices.append(idx_k)
             curr_s = next_s
 
-        # Decode and select length via MDL (Algorithm 2 line 631)
-        reconstructions = [self.decode(s) for s in states]
-        target_idx = torch.argmax(ys.view(B, -1), dim=-1)
-        losses_per_step = []
-        for step_idx, rec in enumerate(reconstructions, start=1):
-            flat_rec = rec.view(B, -1)
-            prob_target = flat_rec[torch.arange(B, device=ys.device), target_idx]
-            nll = -torch.log(prob_target + 1e-7)
-            losses_per_step.append((self.lambda_mdl ** step_idx) * nll)
-
-        stacked_penalized = torch.stack(losses_per_step, dim=1)
+        # Decode and select length via monotone MDL
+        decoded = [self.decode_logits(s) for s in states]
+        step_tensors = [item[0] for item in decoded]
+        is_logits = decoded[0][1]
+        stacked_penalized = compute_mdl_scores(
+            step_tensors, ys, lambda_mdl=self.lambda_mdl, is_logits=is_logits
+        )
         k_star = torch.argmin(stacked_penalized, dim=1)
 
         return prims, k_star, indices

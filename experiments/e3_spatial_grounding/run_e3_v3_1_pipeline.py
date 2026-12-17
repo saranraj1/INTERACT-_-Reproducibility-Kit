@@ -26,21 +26,21 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 
-REPO_ROOT = Path(r"c:\Researches\Interact")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from reproduction.src.models.state_vae import StateVAE
-from reproduction.src.models.networks import TheoryProgrammer, ProgramExecutor
-from reproduction.src.models.codebook import VectorQuantizer
-from reproduction.src.models.neo import NeuralTheorizer
-from reproduction.src.data.gridworld import (
+from src.models.state_vae import StateVAE
+from src.models.networks import TheoryProgrammer, ProgramExecutor
+from src.models.codebook import VectorQuantizer
+from src.models.neo import NeuralTheorizer
+from src.data.gridworld import (
     SPLIT_PROGRAMS, PRIMITIVES, GRID_SIZE, DELTAS,
     pos_to_tensor, execute_primitive, execute_program,
     sample_valid_start_pos, is_valid_trajectory, get_primitive_eval_dataset
 )
 
-EXEC_DIR = REPO_ROOT / "reproduction" / "neo_causal_isolation_v2_1" / "execution"
+EXEC_DIR = Path(__file__).resolve().parent
 CKPT_DIR = EXEC_DIR / "checkpoints"
 LOG_DIR = EXEC_DIR / "logs"
 RESULTS_DIR = EXEC_DIR / "results"
@@ -81,14 +81,14 @@ def run_pre_flight_checks() -> Dict[str, Any]:
 
     # Check StateVAE checkpoints
     for seed in SEEDS:
-        vae_p = REPO_ROOT / "reproduction" / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
+        vae_p = REPO_ROOT / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
         assert vae_p.exists(), f"Missing StateVAE checkpoint: {vae_p}"
         report[f"state_vae_seed{seed}"] = sha256_file(vae_p)
         print(f"[PRE-FLIGHT PASS] StateVAE seed {seed}: {vae_p.name} verified")
 
     # Check Baseline C0 checkpoints
     for seed in SEEDS:
-        c0_p = REPO_ROOT / "reproduction" / "rteg_causal_decomposition" / "checkpoints" / f"C0_seed{seed}.pt"
+        c0_p = REPO_ROOT / "checkpoints" / "rteg_c0" / f"C0_seed{seed}.pt"
         assert c0_p.exists(), f"Missing C0 checkpoint: {c0_p}"
         report[f"c0_seed{seed}"] = sha256_file(c0_p)
         print(f"[PRE-FLIGHT PASS] Baseline C0 seed {seed}: {c0_p.name} verified")
@@ -179,9 +179,9 @@ def run_stage1_seed(seed: int, device: str = "cpu") -> Dict[str, Any]:
     train_loader = DataLoader(train_ds, batch_size=64, shuffle=True, generator=gen)
 
     # Load frozen StateVAE
-    vae_path = REPO_ROOT / "reproduction" / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
+    vae_path = REPO_ROOT / "checkpoints" / f"state_vae_alpha033_seed{seed}.pt"
     vae = StateVAE(state_dim=32)
-    vae.load_state_dict(torch.load(vae_path, map_location=device))
+    vae.load_state_dict(torch.load(vae_path, map_location=device, weights_only=True))
     vae.eval()
     for p in vae.parameters():
         p.requires_grad = False

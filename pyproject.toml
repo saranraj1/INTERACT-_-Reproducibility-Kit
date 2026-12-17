@@ -1,27 +1,47 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "interact-world-model"
-version = "1.0.0"
-description = "Empirical Evaluation of Spatial Grounding, Sample Multiplicity, and Optimizer Exposure in a Continuous-Latent World Model"
+version = "1.2.0"
+description = "Causal Isolation and Recovery of Compositional Spatial Grounding in a Continuous-Latent World Model"
 readme = "README.md"
 authors = [{ name = "Saran Raj U", email = "saran17102005@gmail.com" }]
 license = { text = "MIT" }
-requires-python = ">=3.10"
+requires-python = ">=3.11,<3.12"
 dependencies = [
-    "torch>=2.0.0",
-    "torchvision>=0.15.0",
-    "numpy>=1.24.0",
-    "scipy>=1.10.0",
-    "scikit-learn>=1.2.0",
-    "pyyaml>=6.0",
-    "tqdm>=4.65.0",
-    "matplotlib>=3.7.0",
-    "seaborn>=0.12.0",
+    "torch==2.5.1",
+    "numpy==2.2.6",
+    "scipy==1.17.1",
+    "matplotlib==3.10.1",
+    "pyyaml==6.0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "ruff==0.15.10",
 ]
 
 [project.urls]
 Homepage = "https://github.com/saranraj1/interact-world-model"
 Repository = "https://github.com/saranraj1/interact-world-model"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:aegis -v --tb=short"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"tests/*.py" = ["E402"]
+"experiments/**/*.py" = ["E402"]

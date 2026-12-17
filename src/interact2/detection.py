@@ -5,8 +5,6 @@ calibrated strictly on stationary baseline observations.
 """
 
 from typing import List, Dict, Tuple, Any, Optional
-import torch
-import torch.nn.functional as F
 import numpy as np
 
 from src.data.gridworld import pos_to_tensor, tensor_to_pos
@@ -37,9 +35,10 @@ def compute_step_residual(
     # 2. Categorical NLL on true coordinate
     true_r, true_c = x_next_true
     flat_dist = y_hat_dist.view(-1)
-    true_idx = true_r * 10 + true_c
+    grid_size = int(np.sqrt(flat_dist.numel()))
+    true_idx = true_r * grid_size + true_c
     prob_true = float(flat_dist[true_idx].item())
-    delta_nll = float(-np.log(prob_true + 1e-7))
+    delta_nll = float(-np.log(max(prob_true, 1e-12)))
 
     # Normalized combination
     delta = float(alpha_disc * delta_coord + (1.0 - alpha_disc) * min(delta_nll, 10.0))
@@ -150,15 +149,35 @@ class AnomalyDetector:
     def monitor_trajectory(
         self,
         program: str,
-        states: List[Tuple[int, int]]
+        states: List[Tuple[int, int]],
+        reset_state: bool = True,
     ) -> Tuple[bool, Optional[int], List[float]]:
         """
         Monitor a complete trajectory.
         Returns (anomaly_flag, first_flagged_timestep, cusum_trajectory).
+        When `reset_state=False`, accumulates CUSUM sequentially across traces.
         """
-        self.reset()
+        if reset_state:
+            self.reset()
         for t in range(len(program)):
             flag, delta, cusum = self.process_step(states[t], program[t], states[t + 1])
             if flag:
                 return True, t, list(self.step_history)
+        return False, None, list(self.step_history)
+
+    def monitor_traces_stream(
+        self,
+        traces: List[Dict[str, Any]],
+    ) -> Tuple[bool, Optional[int], List[float]]:
+        """Monitor a list of observation traces sequentially without resetting CUSUM per length-1 trace."""
+        self.reset()
+        global_step = 0
+        for trace in traces:
+            prog = trace['program']
+            states = [tuple(s) for s in trace['states']]
+            for t in range(len(prog)):
+                flag, _, _ = self.process_step(states[t], prog[t], states[t + 1])
+                if flag:
+                    return True, global_step, list(self.step_history)
+                global_step += 1
         return False, None, list(self.step_history)

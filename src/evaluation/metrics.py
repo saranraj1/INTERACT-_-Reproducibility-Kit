@@ -6,12 +6,10 @@ Evaluation metrics for L2T / NEO:
 4. Code-Primitive Alignment Matrix (Appendix C.2.1)
 """
 
-from typing import Dict, List, Tuple
 import numpy as np
 import torch
-import torch.nn.functional as F
 
-from ..data.gridworld import PRIMITIVES, PRIMITIVE_TO_IDX, get_primitive_eval_dataset
+from ..data.gridworld import PRIMITIVES, get_primitive_eval_dataset
 from ..models.neo import NeuralTheorizer
 
 

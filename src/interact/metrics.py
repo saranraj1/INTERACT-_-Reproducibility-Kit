@@ -9,7 +9,7 @@ Calculates all pre-registered metrics from raw transition and trajectory records
 - Four-way outcome classification (Outcome A, B, C, D)
 """
 
-from typing import List, Dict, Any, Tuple, Optional
+from typing import List, Dict, Any
 import numpy as np
 
 
@@ -246,28 +246,28 @@ def aggregate_multiseed_results(
     }
     sensitivity = {}
     for name, eps in margins.items():
-        all_seeds_within = all(d <= eps for d in deltas)
-        mean_within = (mean_delta <= eps)
+        all_seeds_within = all(abs(d) <= eps for d in deltas)
+        mean_within = (abs(mean_delta) <= eps)
         sensitivity[name] = {
             'margin': eps,
             'mean_within_margin': bool(mean_within),
             'all_seeds_within_margin': bool(all_seeds_within),
-            'seed_checks': {s['seed']: bool(d <= eps) for s, d in zip(seed_summaries, deltas)}
+            'seed_checks': {s['seed']: bool(abs(d) <= eps) for s, d in zip(seed_summaries, deltas)}
         }
 
     # 4-Way Diagnostic Outcome Classification
-    # Outcome A: mean_delta <= 0.025 and all seeds <= 0.025
-    # Outcome B: mean_delta > 0.025 consistently across seeds
-    # Outcome C: unexpected affected-step resilience (aff_acc_Tp substantially > 0.20)
+    # Outcome A: |mean_delta| <= 0.025 and all seeds |d| <= 0.025
+    # Outcome B: |mean_delta| > 0.025 consistently across seeds
+    # Outcome C: unexpected affected-step resilience (aff_acc_Tp substantially > 0.25)
     # Outcome D: high seed heterogeneity (contradictory mechanisms across seeds)
     eps_primary = 0.025
     if any(a > 0.25 for a in aff_acc_Tp):
         outcome = "Outcome C (Unexpected Resilience / Alias-Compatible Behavior)"
         outcome_desc = "Affected-step performance remains substantially above expected failure; requires R->L alias decomposition."
-    elif all(d <= eps_primary for d in deltas) and mean_delta <= eps_primary:
+    elif all(abs(d) <= eps_primary for d in deltas) and abs(mean_delta) <= eps_primary:
         outcome = "Outcome A (Localized Functional Preservation)"
         outcome_desc = "Teacher-forced untouched-operator collateral degradation remains within practical equivalence margin (0.025) across all seeds."
-    elif all(d > eps_primary for d in deltas) and mean_delta > eps_primary:
+    elif all(abs(d) > eps_primary for d in deltas) and abs(mean_delta) > eps_primary:
         outcome = "Outcome B (Non-Local Functional Degradation)"
         outcome_desc = "Teacher-forced untouched-operator collateral degradation consistently exceeds practical equivalence margin (0.025) across seeds."
     else:

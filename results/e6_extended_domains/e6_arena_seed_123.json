@@ -1,0 +1,57 @@
+{
+  "domain": "arena",
+  "seed": 123,
+  "geometry": {
+    "standard_vae": {
+      "recon_acc": 100.0,
+      "val_mean_pairwise_cos": 0.5495933506730205,
+      "val_norm_cv": 0.12700289286428829
+    },
+    "equivariant_vae": {
+      "recon_acc": 100.0,
+      "val_mean_pairwise_cos": 0.9406105300263753,
+      "val_norm_cv": 0.06263135628299094
+    }
+  },
+  "stage1_film_mlp": {
+    "standard_vae": {
+      "acc_cardinal": 100.0,
+      "acc_null": 100.0,
+      "acc_rollout3": 99.8046875
+    },
+    "equivariant_vae": {
+      "acc_cardinal": 100.0,
+      "acc_null": 100.0,
+      "acc_rollout3": 100.0
+    }
+  },
+  "otib": {
+    "standard_joint": {
+      "id_self_ex": 56.166666746139526,
+      "id_transf": 10.999999940395355,
+      "comp_self_ex": 35.333335399627686,
+      "comp_transf": 6.166666746139526,
+      "length_self_ex": 43.00000071525574,
+      "length_transf": 7.333333790302277,
+      "primitiveness": 33.22916924953461
+    },
+    "equivariant_joint": {
+      "id_self_ex": 87.99999952316284,
+      "id_transf": 75.99999904632568,
+      "comp_self_ex": 21.000000834465027,
+      "comp_transf": 14.8333340883255,
+      "length_self_ex": 41.66666865348816,
+      "length_transf": 28.333333134651184,
+      "primitiveness": 27.916666865348816
+    },
+    "equivariant_staged": {
+      "id_self_ex": 81.83333277702332,
+      "id_transf": 78.16666960716248,
+      "comp_self_ex": 80.33333420753479,
+      "comp_transf": 78.16666960716248,
+      "length_self_ex": 85.66666841506958,
+      "length_transf": 81.33333325386047,
+      "primitiveness": 100.0
+    }
+  }
+}

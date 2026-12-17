@@ -15,8 +15,6 @@ from src.interact.environment import (
     GRID_SIZE,
     step_original,
     step_intervened,
-    execute_trajectory_original,
-    execute_trajectory_intervened,
     ORIGINAL_DELTAS,
     INTERVENED_DELTAS,
 )

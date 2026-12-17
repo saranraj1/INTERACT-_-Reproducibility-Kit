@@ -1,0 +1,76 @@
+{
+  "seed": 456,
+  "vae_geometry": {
+    "E5A_equivariant_cnn": {
+      "val_mean_pairwise_cos": 0.9983949613532209,
+      "val_interior_norm_cv": 0.006316991418552283,
+      "recon_acc": 100.0
+    },
+    "E5B_equivariant_linear": {
+      "val_mean_pairwise_cos": 1.000000004187908,
+      "val_interior_norm_cv": 6.847843492195894e-08,
+      "recon_acc": 100.0
+    }
+  },
+  "stage1_film_mlp": {
+    "E5A_equivariant_cnn": {
+      "acc_cardinal": 98.7500011920929,
+      "acc_null": 100.0
+    },
+    "E5B_equivariant_linear": {
+      "acc_cardinal": 100.0,
+      "acc_null": 100.0
+    },
+    "E5B_strict_disjoint": {
+      "acc_cardinal": 98.7500011920929,
+      "acc_null": 100.0
+    }
+  },
+  "otib": {
+    "S0_standard_vae_joint": {
+      "id_self_ex": 75.16666650772095,
+      "id_transf": 6.166666746139526,
+      "comp_self_ex": 33.83333384990692,
+      "comp_transf": 4.333333298563957,
+      "length_self_ex": 51.66666507720947,
+      "length_transf": 4.833333194255829,
+      "primitiveness": 24.72222222222222
+    },
+    "S1_equiv_cnn_vae_joint": {
+      "id_self_ex": 100.0,
+      "id_transf": 94.49999928474426,
+      "comp_self_ex": 39.66666758060455,
+      "comp_transf": 31.833332777023315,
+      "length_self_ex": 51.83333158493042,
+      "length_transf": 42.500001192092896,
+      "primitiveness": 48.05555555555556
+    },
+    "S2_equiv_linear_vae_joint": {
+      "id_self_ex": 99.33333396911621,
+      "id_transf": 74.6666669845581,
+      "comp_self_ex": 41.16666615009308,
+      "comp_transf": 23.666666448116302,
+      "length_self_ex": 42.500001192092896,
+      "length_transf": 20.666666328907013,
+      "primitiveness": 30.277777777777775
+    },
+    "S3A_equiv_cnn_stage2_decoupled": {
+      "id_self_ex": 97.83333539962769,
+      "id_transf": 97.33333587646484,
+      "comp_self_ex": 99.33333396911621,
+      "comp_transf": 99.00000095367432,
+      "length_self_ex": 100.0,
+      "length_transf": 99.83333349227905,
+      "primitiveness": 100.0
+    },
+    "S3_equiv_linear_stage2_decoupled": {
+      "id_self_ex": 99.50000047683716,
+      "id_transf": 95.83333134651184,
+      "comp_self_ex": 99.83333349227905,
+      "comp_transf": 99.33333396911621,
+      "length_self_ex": 98.16666841506958,
+      "length_transf": 90.3333306312561,
+      "primitiveness": 100.0
+    }
+  }
+}

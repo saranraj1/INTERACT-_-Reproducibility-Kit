@@ -4,11 +4,19 @@ Aggregates seeds 42, 123, 456 for boundary='wrap' and compares against boundary=
 """
 
 import os
+import sys
 import json
 import numpy as np
 
+repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if repo_root not in sys.path:
+    sys.path.insert(0, repo_root)
+
+from src.utils.paths import resolve_reproduction_root
+
+
 def summarize_wrap_ablation():
-    results_dir = r"c:\Researches\Interact\reproduction\results"
+    results_dir = str(resolve_reproduction_root() / "results")
     seeds = [42, 123, 456]
     
     wrap_files = [os.path.join(results_dir, f"ablation_wrap_gridworld_alpha033_seed{s}.json") for s in seeds]
@@ -30,8 +38,9 @@ def summarize_wrap_ablation():
         'alpha': 0.33,
         'boundary': 'wrap',
         'seeds': seeds,
+        'std_ddof': 1,
         'primitiveness_mean': float(np.mean([r['neo_primitiveness'] for r in runs])),
-        'primitiveness_std': float(np.std([r['neo_primitiveness'] for r in runs])),
+        'primitiveness_std': float(np.std([r['neo_primitiveness'] for r in runs], ddof=1)),
         'methods': {}
     }
     
@@ -41,7 +50,7 @@ def summarize_wrap_ablation():
             vals = [r['methods'][m][met] for r in runs if r['methods'][m][met] is not None]
             if vals:
                 summary['methods'][m][f"{met}_mean"] = float(np.mean(vals))
-                summary['methods'][m][f"{met}_std"] = float(np.std(vals))
+                summary['methods'][m][f"{met}_std"] = float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0
             else:
                 summary['methods'][m][f"{met}_mean"] = None
                 summary['methods'][m][f"{met}_std"] = None

@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Experiment E6: Cross-Domain Generalization Beyond $10 \times 10$ GridWorld ($N=10,000$, 3 Seeds).}}
+\label{tab:e6_domains}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccccc}
+\toprule
+\textbf{Domain \& Regime} & \textbf{Val $\overline{\cos}$} & \textbf{Stage-1 Val} & \textbf{ID Transf.} & \textbf{Comp OOD} & \textbf{Len OOD ($K=10$)} \\
+\midrule
+\multicolumn{6}{l}{\textit{Domain 1: $16 \times 16$ Continuous Gaussian Arena (Contiguous $6 \times 6$ Holdout $[5..10]^2$, $\pm 0.20$ Jitter)}} \\
+\addlinespace[2pt]
+Standard CNN (Joint) & $0.468 \pm 0.073$ & $99.07\% \pm 1.60\%$ & $8.33\% \pm 2.32\%$ & $4.72\% \pm 1.50\%$ & $4.67\% \pm 2.85\%$ \\
+Equiv-CNN (Joint) & $0.943 \pm 0.019$ & --- & $66.00\% \pm 18.49\%$ & $9.67\% \pm 4.48\%$ & $21.56\% \pm 6.02\%$ \\
+Equiv-CNN Staged (S1$\to$S2) & $0.943 \pm 0.019$ & \textbf{100.00\%} & $78.06\% \pm 10.00\%$ & $\mathbf{81.50\% \pm 6.36\%}$ & $80.44\% \pm 6.71\%$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Domain 2: OTIB-Arithmetic ($[0..99]$, Ops $\{+1,-1,+4,-4\}$, Contiguous Band $[40..59]$ Holdout)}} \\
+\addlinespace[2pt]
+Standard MLP (Joint) & $0.033 \pm 0.030$ & $8.33\% \pm 6.29\%$ & $8.72\% \pm 1.55\%$ & $4.00\% \pm 1.09\%$ & $4.50\% \pm 1.09\%$ \\
+Equiv-Reg MLP (RF Failure) & $0.038 \pm 0.115$ & $5.42\% \pm 5.05\%$ & --- & --- & --- \\
+EquivLin Staged (Gumbel STE) & $1.000 \pm 0.000$ & \textbf{100.00\%} & $34.89\% \pm 3.85\%$ & $30.78\% \pm 2.51\%$ & $41.28\% \pm 14.03\%$ \\
+NEO-S on Standard MLP & $0.033 \pm 0.030$ & $8.33\% \pm 6.29\%$ & $55.44\% \pm 4.15\%$ & $55.11\% \pm 1.35\%$ & $53.56\% \pm 3.02\%$ \\
+NEO-S on EquivLin (E6-B) & $1.000 \pm 0.000$ & \textbf{100.00\%} & $96.33\% \pm 2.59\%$ & $\mathbf{95.67\% \pm 2.18\%}$ & $95.83\% \pm 2.49\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -4,16 +4,14 @@ Implements Two-Timescale Learning Rate, Cosine Annealing, Gumbel-Softmax Tempera
 and full training iteration loop.
 """
 
-from typing import Dict, Optional, Callable
+from typing import Dict, Optional
 import math
 import torch
-import torch.nn as nn
-import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from ..models.neo import NeuralTheorizer
 from ..models.state_vae import StateVAE
-from .losses import compute_neo_total_loss
+from .losses import compute_grid_cross_entropy, compute_neo_total_loss
 
 
 def pretrain_state_vae(
@@ -21,31 +19,36 @@ def pretrain_state_vae(
     dataloader: Optional[DataLoader] = None,
     num_epochs: int = 80,
     lr: float = 5e-3,
-    device: str = "cpu"
+    device: str = "cpu",
+    grid_size: int = 10,
 ) -> None:
     """
-    Pretrain State VAE on canonical 10x10 grid states to reach 100% reconstruction accuracy.
+    Pretrain State VAE on canonical grid states (and optional dataloader batches) using log-space cross-entropy.
     """
     state_vae.to(device)
     optimizer = torch.optim.AdamW(state_vae.parameters(), lr=lr, weight_decay=1e-2)
     state_vae.train()
 
-    # Canonical 100 grid states
+    # Canonical grid states
     from ..data.gridworld import pos_to_tensor
-    canonical_x = []
-    for r in range(10):
-        for c in range(10):
-            canonical_x.append(pos_to_tensor(r, c))
-    canonical_x = torch.stack(canonical_x, dim=0).to(device)  # (100, 1, 10, 10)
-    target_idx = torch.argmax(canonical_x.view(100, -1), dim=-1)
+    canonical_x = [pos_to_tensor(r, c, grid_size=grid_size) for r in range(grid_size) for c in range(grid_size)]
+    canonical_x = torch.stack(canonical_x, dim=0).to(device)
+    n_cells = canonical_x.size(0)
+    target_idx = torch.argmax(canonical_x.view(n_cells, -1), dim=-1)
 
     print(f"Pretraining State VAE for {num_epochs} epochs on grid state manifold...")
     for epoch in range(num_epochs):
         optimizer.zero_grad()
         z, mu, logvar = state_vae.encoder(canonical_x)
-        rec = state_vae.decoder(mu)
-        rec_flat = rec.view(100, -1)
-        rec_loss = F.nll_loss(torch.log(rec_flat + 1e-8), target_idx)
+        # Decode sampled posterior z so both mu and logvar align with StateVAE.forward
+        if hasattr(state_vae, "decode_logits"):
+            rec_logits = state_vae.decode_logits(z)
+            rec_loss = compute_grid_cross_entropy(rec_logits, canonical_x, is_logits=True, reduction="mean")
+            rec_flat = rec_logits.view(n_cells, -1)
+        else:
+            rec = state_vae.decode(z)
+            rec_loss = compute_grid_cross_entropy(rec, canonical_x, is_logits=False, reduction="mean")
+            rec_flat = rec.view(n_cells, -1)
         kl_loss = -0.5 * torch.mean(1 + logvar - mu.pow(2) - logvar.exp())
         loss = rec_loss + state_vae.beta * kl_loss
         loss.backward()
@@ -73,6 +76,8 @@ class NEOTrainer:
         lambda_rec: float = 1.0,
         lambda_vq: float = 1.0,
         lambda_grounding: float = 0.1,
+        warmup_ratio: float = 0.1,
+        min_lr_ratio: float = 0.1,
         device: str = "cpu"
     ):
         self.model = model.to(device)
@@ -82,6 +87,8 @@ class NEOTrainer:
         self.lambda_rec = lambda_rec
         self.lambda_vq = lambda_vq
         self.lambda_grounding = lambda_grounding
+        self.warmup_ratio = warmup_ratio
+        self.min_lr_ratio = min_lr_ratio
 
         # Two-timescale parameter grouping
         policy_params = list(self.model.programmer.parameters())
@@ -132,11 +139,12 @@ class NEOTrainer:
         batches = 0
 
         total_steps = len(dataloader) * total_epochs
-        warmup_steps = int(0.1 * total_steps)
+        warmup_steps = int(self.warmup_ratio * total_steps)
+        temperature = self.tau_start
 
         for step, batch in enumerate(dataloader):
             global_step = epoch * len(dataloader) + step
-            self.adjust_lr(global_step, total_steps, warmup_steps)
+            self.adjust_lr(global_step, total_steps, warmup_steps, min_ratio=self.min_lr_ratio)
             temperature = self.get_temperature(global_step, total_steps)
 
             x = batch['x'].to(self.device)
@@ -144,16 +152,19 @@ class NEOTrainer:
 
             self.optimizer.zero_grad()
             out = self.model.forward_train(x, y, K=K, temperature=temperature)
+            best_logits = out.get('best_recon_logits')
+            recon_input = best_logits if best_logits is not None else out['best_recon']
 
             loss, rec_l, vq_l, ground_l = compute_neo_total_loss(
-                recon_y=out['best_recon'],
+                recon_y=recon_input,
                 target_y=y,
                 vq_loss=out['vq_loss'],
                 states=out['states'],
                 state_vae=self.model.state_vae,
                 lambda_rec=self.lambda_rec,
                 lambda_vq=self.lambda_vq,
-                lambda_grounding=self.lambda_grounding
+                lambda_grounding=self.lambda_grounding,
+                is_logits=(best_logits is not None),
             )
 
             loss.backward()

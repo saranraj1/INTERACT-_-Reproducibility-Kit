@@ -6,14 +6,16 @@ Executes complete evaluation across:
 - Metrics: Self-Explainability, Transferability, Action Primitiveness, Alignment Matrix
 """
 
-import sys
-import os
 import argparse
-import time
+import copy
 import json
-import yaml
-import numpy as np
+import os
+import sys
+import time
+from typing import Any, Dict, Optional
+
 import torch
+import yaml
 from torch.utils.data import DataLoader
 
 repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -23,21 +25,48 @@ if repo_root not in sys.path:
 from src.data.gridworld import (
     SPLIT_PROGRAMS,
     GridWorldDataset,
-    generate_length_ood_programs
+    generate_length_ood_programs,
 )
-from src.models.state_vae import StateVAE
-from src.models.neo import NeuralTheorizer
-from src.models.baselines import DiscreteMonolithic, ContinuousMonolithic
-from src.training.trainer import pretrain_state_vae, NEOTrainer
-from src.evaluation.evaluator import evaluate_model_on_dataset, evaluate_baseline_on_dataset
+from src.evaluation.evaluator import evaluate_baseline_on_dataset, evaluate_model_on_dataset
 from src.evaluation.metrics import compute_action_primitiveness, compute_code_primitive_alignment
+from src.models.baselines import ContinuousMonolithic, DiscreteMonolithic
+from src.models.neo import NeuralTheorizer
+from src.models.state_vae import StateVAE
+from src.training.trainer import NEOTrainer, pretrain_state_vae
+from src.utils.paths import resolve_reproduction_root
+from src.utils.seeding import set_global_seed
 
 
-def set_seed(seed: int):
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
+REQUIRED_CONFIG_KEYS = {
+    "experiment_name", "seed", "domain", "alpha",
+    "grid_size", "state_dim", "action_dim", "hidden_dim", "ff_dim", "dropout",
+    "codebook_size", "k_train", "k_eval_id", "k_eval_comp", "k_eval_length",
+    "learning_rate", "policy_lr_scale", "transition_lr_scale", "weight_decay",
+    "batch_size", "max_epochs", "warmup_ratio", "min_lr_ratio",
+    "commitment_cost", "gumbel_tau_start", "gumbel_tau_end",
+    "lambda_rec", "lambda_grounding", "lambda_vq", "lambda_mdl",
+    "num_train", "num_id_test", "num_comp_test", "num_length_test",
+    "tts_budget", "tts_temperature",
+}
+
+
+def validate_experiment_config(cfg: Dict[str, Any]) -> None:
+    """Enforce exact config schema so unknown or misnamed YAML keys fail loudly."""
+    unknown = set(cfg.keys()) - REQUIRED_CONFIG_KEYS
+    missing = REQUIRED_CONFIG_KEYS - set(cfg.keys())
+    if unknown:
+        raise ValueError(f"Unknown configuration keys in YAML: {sorted(unknown)}")
+    if missing:
+        raise ValueError(f"Missing required configuration keys in YAML: {sorted(missing)}")
+
+
+def _clone_frozen_vae(state_vae: StateVAE) -> StateVAE:
+    """Create an isolated frozen copy of a pretrained StateVAE so baselines cannot mutate shared state."""
+    cloned = copy.deepcopy(state_vae)
+    cloned.eval()
+    for p in cloned.parameters():
+        p.requires_grad = False
+    return cloned
 
 
 def train_discrete_monolithic(
@@ -90,28 +119,41 @@ def train_continuous_monolithic(
             total_loss += out['loss'].item()
 
 
-def run_experiment(config_path: str, override_epochs: int = None, override_samples: int = None, seed_override: int = None, boundary: str = 'clamp'):
+def run_experiment(
+    config_path: str,
+    override_epochs: Optional[int] = None,
+    override_samples: Optional[int] = None,
+    seed_override: Optional[int] = None,
+    boundary: str = 'clamp',
+    output_dir: Optional[str] = None,
+):
     with open(config_path, 'r') as f:
         cfg = yaml.safe_load(f)
+    validate_experiment_config(cfg)
 
-    seed = seed_override if seed_override is not None else cfg.get('seed', 42)
-    set_seed(seed)
+    seed = seed_override if seed_override is not None else int(cfg['seed'])
+    set_global_seed(seed)
 
     alpha = float(cfg['alpha'])
+    grid_size = int(cfg['grid_size'])
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"=== Starting GridWorld Experiment: alpha={alpha} | Seed={seed} | Boundary={boundary} | Device={device} ===")
 
-    # 1. Dataset generation
+    # 1. Dataset generation with isolated deterministic RNG seeds
     train_progs = SPLIT_PROGRAMS[alpha]['train']
     comp_progs = SPLIT_PROGRAMS[alpha]['comp_ood']
-    length_progs = generate_length_ood_programs(num_programs=100, min_len=4, max_len=8)
+    length_progs = generate_length_ood_programs(num_programs=100, min_len=4, max_len=8, seed=seed + 100)
 
-    n_train = override_samples if override_samples is not None else cfg.get('num_train', 10000)
-    n_id = min(1000, n_train // 5)
-    n_comp = min(1000, n_train // 5) if comp_progs else 0
-    n_len = min(1000, n_train // 5)
+    n_train = override_samples if override_samples is not None else int(cfg['num_train'])
+    if override_samples is not None:
+        n_id = min(int(cfg['num_id_test']), max(1, n_train // 5))
+        n_comp = min(int(cfg['num_comp_test']), max(1, n_train // 5)) if comp_progs else 0
+        n_len = min(int(cfg['num_length_test']), max(1, n_train // 5))
+    else:
+        n_id = int(cfg['num_id_test'])
+        n_comp = int(cfg['num_comp_test']) if comp_progs else 0
+        n_len = int(cfg['num_length_test'])
 
-    # Record actual runtime parameters into cfg to ensure provenance integrity
     cfg['actual_num_train'] = n_train
     cfg['actual_num_id_test'] = n_id
     cfg['actual_num_comp_test'] = n_comp
@@ -119,74 +161,78 @@ def run_experiment(config_path: str, override_epochs: int = None, override_sampl
     cfg['actual_seed'] = seed
     cfg['actual_boundary'] = boundary
 
-    train_ds = GridWorldDataset(train_progs, num_samples=n_train, is_evaluation=False, boundary=boundary)
-    id_test_ds = GridWorldDataset(train_progs, num_samples=n_id, is_evaluation=True, boundary=boundary)
-    comp_test_ds = GridWorldDataset(comp_progs, num_samples=n_comp, is_evaluation=True, boundary=boundary) if comp_progs else None
-    len_test_ds = GridWorldDataset(length_progs, num_samples=n_len, is_evaluation=True, boundary=boundary)
+    train_ds = GridWorldDataset(train_progs, num_samples=n_train, grid_size=grid_size, is_evaluation=False, boundary=boundary, seed=seed)
+    id_test_ds = GridWorldDataset(train_progs, num_samples=n_id, grid_size=grid_size, is_evaluation=True, boundary=boundary, seed=seed + 1)
+    comp_test_ds = GridWorldDataset(comp_progs, num_samples=n_comp, grid_size=grid_size, is_evaluation=True, boundary=boundary, seed=seed + 2) if (comp_progs and n_comp > 0) else None
+    len_test_ds = GridWorldDataset(length_progs, num_samples=n_len, grid_size=grid_size, is_evaluation=True, boundary=boundary, seed=seed + 3)
 
-    batch_size = cfg.get('batch_size', 128)
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
+    batch_size = int(cfg['batch_size'])
+    dl_gen = torch.Generator().manual_seed(seed)
+    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, generator=dl_gen)
     id_loader = DataLoader(id_test_ds, batch_size=64)
     comp_loader = DataLoader(comp_test_ds, batch_size=64) if comp_test_ds else None
     len_loader = DataLoader(len_test_ds, batch_size=64)
 
     # 2. State VAE pretraining
-    state_vae = StateVAE(state_dim=cfg.get('state_dim', 32), beta=1e-5)
+    state_vae = StateVAE(state_dim=int(cfg['state_dim']), beta=1e-5)
     vae_epochs = 50
-    pretrain_state_vae(state_vae, train_loader, num_epochs=vae_epochs, lr=5e-3, device=device)
+    pretrain_state_vae(state_vae, train_loader, num_epochs=vae_epochs, lr=5e-3, device=device, grid_size=grid_size)
 
-    # 3. Model Initializations
-    epochs = override_epochs if override_epochs is not None else cfg.get('max_epochs', 50)
+    # 3. Model Initializations (each baseline receives an isolated frozen copy of state_vae)
+    epochs = override_epochs if override_epochs is not None else int(cfg['max_epochs'])
     cfg['actual_epochs'] = epochs
 
     neo = NeuralTheorizer(
-        state_vae=state_vae,
-        state_dim=cfg.get('state_dim', 32),
-        action_dim=cfg.get('action_dim', 16),
-        hidden_dim=cfg.get('hidden_dim', 32),
-        ff_dim=cfg.get('ff_dim', 128),
-        num_primitives=cfg.get('codebook_size', 6),
-        commitment_cost=cfg.get('commitment_cost', 0.25),
-        lambda_mdl=cfg.get('lambda_mdl', 0.95)
+        state_vae=_clone_frozen_vae(state_vae),
+        state_dim=int(cfg['state_dim']),
+        action_dim=int(cfg['action_dim']),
+        hidden_dim=int(cfg['hidden_dim']),
+        ff_dim=int(cfg['ff_dim']),
+        num_primitives=int(cfg['codebook_size']),
+        commitment_cost=float(cfg['commitment_cost']),
+        lambda_mdl=float(cfg['lambda_mdl']),
     )
 
     disc_mono = DiscreteMonolithic(
-        state_vae=state_vae,
-        state_dim=cfg.get('state_dim', 32),
-        action_dim=cfg.get('action_dim', 16),
-        hidden_dim=cfg.get('hidden_dim', 32),
-        ff_dim=cfg.get('ff_dim', 128),
-        codebook_size=36
+        state_vae=_clone_frozen_vae(state_vae),
+        state_dim=int(cfg['state_dim']),
+        action_dim=int(cfg['action_dim']),
+        hidden_dim=int(cfg['hidden_dim']),
+        ff_dim=int(cfg['ff_dim']),
+        codebook_size=36,
+        commitment_cost=float(cfg['commitment_cost']),
     )
 
     cont_mono = ContinuousMonolithic(
-        state_vae=state_vae,
-        state_dim=cfg.get('state_dim', 32),
-        action_dim=cfg.get('action_dim', 16),
-        hidden_dim=cfg.get('hidden_dim', 32),
-        ff_dim=cfg.get('ff_dim', 128),
-        beta=0.01
+        state_vae=_clone_frozen_vae(state_vae),
+        state_dim=int(cfg['state_dim']),
+        action_dim=int(cfg['action_dim']),
+        hidden_dim=int(cfg['hidden_dim']),
+        ff_dim=int(cfg['ff_dim']),
+        beta=0.01,
     )
 
     # 4. Training NEO
     print(f"\n--- Training NEO for {epochs} epochs ---")
     neo_trainer = NEOTrainer(
         model=neo,
-        lr=cfg.get('learning_rate', 5e-4),
-        policy_lr_scale=cfg.get('policy_lr_scale', 0.25),
-        transition_lr_scale=cfg.get('transition_lr_scale', 1.0),
-        weight_decay=cfg.get('weight_decay', 1e-2),
-        tau_start=cfg.get('gumbel_tau_start', 0.3),
-        tau_end=cfg.get('gumbel_tau_end', 0.1),
-        lambda_rec=cfg.get('lambda_rec', 1.0),
-        lambda_vq=cfg.get('lambda_vq', 1.0),
-        lambda_grounding=cfg.get('lambda_grounding', 0.1),
-        device=device
+        lr=float(cfg['learning_rate']),
+        policy_lr_scale=float(cfg['policy_lr_scale']),
+        transition_lr_scale=float(cfg['transition_lr_scale']),
+        weight_decay=float(cfg['weight_decay']),
+        tau_start=float(cfg['gumbel_tau_start']),
+        tau_end=float(cfg['gumbel_tau_end']),
+        lambda_rec=float(cfg['lambda_rec']),
+        lambda_vq=float(cfg['lambda_vq']),
+        lambda_grounding=float(cfg['lambda_grounding']),
+        warmup_ratio=float(cfg['warmup_ratio']),
+        min_lr_ratio=float(cfg['min_lr_ratio']),
+        device=device,
     )
 
     t0 = time.time()
     for ep in range(epochs):
-        ep_metrics = neo_trainer.train_epoch(train_loader, epoch=ep, total_epochs=epochs, K=cfg.get('k_train', 4))
+        ep_metrics = neo_trainer.train_epoch(train_loader, epoch=ep, total_epochs=epochs, K=int(cfg['k_train']))
         if (ep + 1) % 5 == 0 or ep == epochs - 1:
             print(f"  NEO Epoch {ep+1:02d}/{epochs:02d} | Loss: {ep_metrics['loss']:.5f} | NLL: {ep_metrics['rec_loss']:.5f} | VQ: {ep_metrics['vq_loss']:.5f} | Grounding: {ep_metrics['grounding_loss']:.5f}", flush=True)
     neo_train_time = time.time() - t0
@@ -261,16 +307,19 @@ def run_experiment(config_path: str, override_epochs: int = None, override_sampl
     )
 
     # Evaluate NEO-S (select@B)
-    tts_b = cfg.get('tts_budget', 64)
-    print(f"Evaluating NEO-S (select@{tts_b})...", flush=True)
+    tts_b = int(cfg['tts_budget'])
+    tts_temp = float(cfg['tts_temperature'])
+    print(f"Evaluating NEO-S (select@{tts_b}, T={tts_temp})...", flush=True)
     results['methods']['NEO-S'] = run_all_evals(
         'NEO-S',
-        lambda dl, K: evaluate_model_on_dataset(neo, dl, K=K, device=device, use_tts=True, tts_budget=tts_b)
+        lambda dl, K: evaluate_model_on_dataset(
+            neo, dl, K=K, device=device, use_tts=True, tts_budget=tts_b, tts_temperature=tts_temp
+        )
     )
 
     # Action Primitiveness & Codebook Alignment
-    neo_primitiveness = compute_action_primitiveness(neo, grid_size=10, device=device, boundary=boundary)
-    neo_alignment = compute_code_primitive_alignment(neo, grid_size=10, device=device, boundary=boundary)
+    neo_primitiveness = compute_action_primitiveness(neo, grid_size=grid_size, device=device, boundary=boundary)
+    neo_alignment = compute_code_primitive_alignment(neo, grid_size=grid_size, device=device, boundary=boundary)
     results['neo_primitiveness'] = neo_primitiveness
     results['neo_alignment_matrix'] = neo_alignment.tolist()
 
@@ -283,15 +332,15 @@ def run_experiment(config_path: str, override_epochs: int = None, override_sampl
     print("=" * 50, flush=True)
 
     # Save to JSON
-    os.makedirs(os.path.join(repo_root, 'results'), exist_ok=True)
+    target_dir = output_dir if output_dir else str(resolve_reproduction_root() / 'results')
+    os.makedirs(target_dir, exist_ok=True)
     prefix = f"ablation_{boundary}_" if boundary != 'clamp' else ""
-    out_file = os.path.join(repo_root, 'results', f"{prefix}gridworld_alpha{int(alpha*100):03d}_seed{seed}.json")
+    out_file = os.path.join(target_dir, f"{prefix}gridworld_alpha{int(alpha*100):03d}_seed{seed}.json")
     with open(out_file, 'w') as out_f:
         json.dump(results, out_f, indent=2)
     print(f"Saved results to {out_file}", flush=True)
 
     return results
-
 
 
 if __name__ == '__main__':
@@ -301,6 +350,14 @@ if __name__ == '__main__':
     parser.add_argument('--samples', type=int, default=None, help="Override sample count")
     parser.add_argument('--seed', type=int, default=None, help="Override random seed")
     parser.add_argument('--boundary', type=str, default='clamp', choices=['clamp', 'wrap'], help="Boundary condition")
+    parser.add_argument('--output-dir', type=str, default=None, help="Optional output directory for JSON results")
     args = parser.parse_args()
 
-    run_experiment(args.config, override_epochs=args.epochs, override_samples=args.samples, seed_override=args.seed, boundary=args.boundary)
+    run_experiment(
+        args.config,
+        override_epochs=args.epochs,
+        override_samples=args.samples,
+        seed_override=args.seed,
+        boundary=args.boundary,
+        output_dir=args.output_dir,
+    )

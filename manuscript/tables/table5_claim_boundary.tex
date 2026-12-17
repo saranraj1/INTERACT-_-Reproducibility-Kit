@@ -1,22 +1,21 @@
 \begin{table}[htbp]
 \centering
 \small
-\caption{\textbf{Scientific Evidence and Claim Boundary Matrix.}}
+\caption{\textbf{Verified Scientific Evidence and Claim Boundary Matrix.}}
 \label{tab:evidence_hierarchy}
-\begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.2cm}}
+\begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.1cm}}
 \toprule
-\textbf{\#} & \textbf{Research Question / Claim} & \textbf{Current Empirical Evidence} & \textbf{Status} \\
+\textbf{\#} & \textbf{Research Question / Claim} & \textbf{Verified Empirical Evidence} & \textbf{Status} \\
 \midrule
-1 & Can reproduced NEO substrate recover native OTIB transfer? & 0.00\% accuracy on evaluated OOD compositional transfer; codebook collapse & \textbf{NOT SUPPORTED} \\
-2 & Are implementation defects present in baseline code? & Temperature decay schedule, loss weights, indexing bugs verified & \textbf{SUPPORTED} \\
-3 & Can direct executor supervision learn transitions locally? & High accuracy ($>95\%$) on training coordinates & \textbf{SUPPORTED} \\
-4 & Does E3 direct supervision recover held-out spatial grounding? & Held-out cardinal accuracy = 75.03\% (vs. 98\% target) & \textbf{NOT SUPPORTED} \\
-5 & Does increased sample-pool size resolve the E3 deficit? & Modest gain (+4.20\%); deficit persists at 79.23\% & \textbf{NOT SUPPORTED} \\
-6 & Does increased optimizer exposure resolve the E3 deficit? & No gain (-1.50\% / -0.83\%); deficit persists & \textbf{NOT SUPPORTED} \\
-7 & Is StateVAE non-equivariance the unique cause of failure? & Non-equivariance verified; uniqueness unproven & \textbf{NOT ESTABLISHED} \\
-8 & Is the FiLM-MLP executor universally insufficient? & Evaluated only on frozen StateVAE; universal unproven & \textbf{NOT ESTABLISHED} \\
-9 & Does Stage 2 recover theory induction under grounded executors? & Pre-registered gate blocked execution; unexecuted & \textbf{NOT TESTED} \\
-10 & Has INTERACT identified a unique causal root cause? & Multiple confounded factors; uniqueness unproven & \textbf{HALTED / UNRESOLVED} \\
+1 & Can reproduced NEO recover native OTIB transfer? & Legacy Comp OOD: $2.44\% \pm 0.52\%$; Repaired RDG C2 M4: $6.44\% \pm 2.78\\%$ & \textbf{NOT SUPPORTED} \\
+2 & Were baseline software defects present in legacy code? & Inverted MDL (\texttt{F-01}), zero VQ loss (\texttt{F-02}), clamped softmax (\texttt{F-07}) verified and patched & \textbf{SUPPORTED} \\
+3 & Does repairing VQ/MDL/CE or RDG alone recover transfer? & Repaired V2 Comp OOD: $4.28\% \pm 0.63\%$; RDG C2 M4 stays $6.44\%$ & \textbf{NOT SUPPORTED} \\
+4 & Does E3 direct supervision pass Stage-1 held-out gate? & Held-out cardinal accuracy $= 75.03\% \pm 8.90\%$ (vs.\ $98.0\%$ target; null $= 100.0\%$) & \textbf{NOT SUPPORTED} \\
+5 & Was softmax underflow (\texttt{F-07}) the binding Stage-1 bottleneck? & Log-space CE sensitivity ($N=3$): C1 $= 79.50\%$, C4 $= 78.70\%$ & \textbf{REFUTED} \\
+6 & Does pooling or step scaling resolve E3 deficit ($N=10$)? & C4 mean $= 54.97\% \pm 30.40\%$; pool 95\% CI crosses $0$ & \textbf{NOT SUPPORTED} \\
+7 & Is StateVAE latent geometry a primary causal bottleneck? & $100.00\%$ with 2D shift control; $99.17\%$ FiLM-MLP Stage 1 on learned equiv.\ CNN vs.\ $5.7\text{--}89.0\%$ standard & \textbf{STRONGLY SUPPORTED} \\
+8 & Does Stage-2 induction recover under grounded execution? & Staged E5-A/B reaches $93.94\%$--$98.56\%$ Comp OOD (vs.\ $34.11\%$ joint) & \textbf{SUPPORTED (STAGED)} \\
+9 & Does closure generalize beyond $10 \times 10$ GridWorld? & Arena Staged Comp OOD $= 81.50\%$; Arithmetic Stage 1 $= 100.00\%$, NEO-S $= 95.67\%$ (Amortized STE $= 30.78\%$) & \textbf{SUPPORTED (W/ STE SCOPE)} \\
 \bottomrule
 \end{tabularx}
 \end{table}

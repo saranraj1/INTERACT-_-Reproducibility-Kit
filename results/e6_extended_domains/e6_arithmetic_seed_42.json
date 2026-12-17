@@ -1,0 +1,74 @@
+{
+  "domain": "arithmetic",
+  "seed": 42,
+  "geometry": {
+    "standard_vae": {
+      "recon_acc": 100.0,
+      "val_mean_pairwise_cos": 0.017118857064480453,
+      "val_norm_cv": 0.6188270802607448
+    },
+    "equiv_reg_mlp": {
+      "recon_acc": 100.0,
+      "val_mean_pairwise_cos": -0.024779175451074383,
+      "val_norm_cv": 0.6376717443173823
+    },
+    "equiv_linear": {
+      "recon_acc": 100.0,
+      "val_mean_pairwise_cos": 0.9999999936473997,
+      "val_norm_cv": 0.5999999518125694
+    }
+  },
+  "stage1_film_mlp": {
+    "standard_vae": {
+      "acc_cardinal": 15.000000596046448,
+      "acc_null": 100.0,
+      "acc_rollout3": 98.828125
+    },
+    "equiv_reg_mlp": {
+      "acc_cardinal": 2.500000037252903,
+      "acc_null": 80.0000011920929,
+      "acc_rollout3": 99.609375
+    },
+    "equiv_linear": {
+      "acc_cardinal": 100.0,
+      "acc_null": 100.0,
+      "acc_rollout3": 96.875
+    }
+  },
+  "otib": {
+    "standard_joint": {
+      "id_self_ex": 43.99999976158142,
+      "id_transf": 9.166666865348816,
+      "comp_self_ex": 28.999999165534973,
+      "comp_transf": 2.9999999329447746,
+      "length_self_ex": 41.66666567325592,
+      "length_transf": 3.500000014901161,
+      "primitiveness": 24.61538463830948
+    },
+    "equivariant_staged_amortized": {
+      "id_self_ex": 34.66666638851166,
+      "id_transf": 32.66666531562805,
+      "comp_self_ex": 31.49999976158142,
+      "comp_transf": 31.00000023841858,
+      "length_self_ex": 51.66666507720947,
+      "length_transf": 50.833332538604736,
+      "primitiveness": 100.0
+    },
+    "standard_neo_search": {
+      "id_self_ex": 85.66666841506958,
+      "id_transf": 57.499998807907104,
+      "comp_self_ex": 83.49999785423279,
+      "comp_transf": 56.66666626930237,
+      "length_self_ex": 84.33333039283752,
+      "length_transf": 51.33333206176758
+    },
+    "equivariant_neo_search": {
+      "id_self_ex": 99.50000047683716,
+      "id_transf": 96.16666436195374,
+      "comp_self_ex": 99.00000095367432,
+      "comp_transf": 96.66666388511658,
+      "length_self_ex": 99.6666669845581,
+      "length_transf": 93.00000071525574
+    }
+  }
+}

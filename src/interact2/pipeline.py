@@ -4,13 +4,13 @@ Integrates Detection -> Localization -> Search -> Verification -> Commit/Abstain
 """
 
 from typing import List, Dict, Tuple, Optional, Any
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 
 from .theory import Theory
 from .detection import AnomalyDetector
 from .localization import AbductiveFaultLocalizer
 from .search import AGMHypothesisSearch
-from .verification import VerificationGate, check_contradictory_evidence
+from .verification import VerificationGate, check_contradictory_evidence, evaluate_regression_bank
 
 
 @dataclass
@@ -75,7 +75,8 @@ class TheoryRevisionPipeline:
         regression_bank: List[Dict[str, Any]],
         heldout_test_transitions: List[Dict[str, Any]],
         scenario_name: str = "scenario1_aliased",
-        rollout_stability_programs: Optional[List[Dict[str, Any]]] = None
+        rollout_stability_programs: Optional[List[Dict[str, Any]]] = None,
+        accumulate_cusum: bool = False,
     ) -> RevisionResult:
         """
         Execute the complete autonomous revision cycle.
@@ -117,20 +118,27 @@ class TheoryRevisionPipeline:
         # -------------------------------------------------------------
         # 2. STAGE 1: ANOMALY DETECTION
         # -------------------------------------------------------------
-        anomaly_flag = False
-        first_flagged_step = None
-
-        for trace in observation_traces:
-            prog = trace['program']
-            states = [tuple(s) for s in trace['states']]
-            flag, step, _ = self.detector.monitor_trajectory(prog, states)
-            if flag:
-                anomaly_flag = True
-                first_flagged_step = step
-                break
+        if accumulate_cusum or (
+            observation_traces and all(len(tr.get('program', '')) == 1 for tr in observation_traces)
+        ):
+            anomaly_flag, first_flagged_step, _ = self.detector.monitor_traces_stream(observation_traces)
+        else:
+            anomaly_flag = False
+            first_flagged_step = None
+            for trace in observation_traces:
+                prog = trace['program']
+                states = [tuple(s) for s in trace['states']]
+                flag, step, _ = self.detector.monitor_trajectory(prog, states)
+                if flag:
+                    anomaly_flag = True
+                    first_flagged_step = step
+                    break
 
         if not anomaly_flag:
-            # Stationary inertia: zero anomaly -> commit no-op
+            # Stationary inertia: zero anomaly -> evaluate regression bank honestly and commit no-op
+            acc_base_reg, _, _ = evaluate_regression_bank(
+                self.base_theory, self.base_theory, regression_bank
+            )
             return RevisionResult(
                 seed=seed, scenario=scenario_name, n_adapt=n_adapt,
                 status='COMMIT', outcome_code='OUTCOME_INERTIA_PASS',
@@ -140,7 +148,7 @@ class TheoryRevisionPipeline:
                 localization_posterior={},
                 tier_selected=None, tier_name='NO_OP_INERTIA', param_cost=0, adapt_loss=0.0,
                 verification_passed=True, delta_regress=0.0,
-                acc_generalization=0.0, acc_cand_regress=1.0, acc_base_regress=1.0,
+                acc_generalization=0.0, acc_cand_regress=acc_base_reg, acc_base_regress=acc_base_reg,
                 theory=self.base_theory.clone()
             )
 

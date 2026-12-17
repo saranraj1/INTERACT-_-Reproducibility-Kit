@@ -16,6 +16,10 @@ if repo_root not in sys.path:
 from scripts.run_gridworld_experiment import run_experiment
 
 
+def _sample_std(values: list) -> float:
+    return float(np.std(values, ddof=1)) if len(values) > 1 else 0.0
+
+
 def aggregate_seeds(alpha: float, seeds: list, results_dir: str):
     alpha_tag = f"alpha{int(alpha*100):03d}"
     method_data = {}
@@ -51,7 +55,7 @@ def aggregate_seeds(alpha: float, seeds: list, results_dir: str):
     print("=" * 70)
     if primitiveness_data:
         p_mean = np.mean(primitiveness_data)
-        p_std = np.std(primitiveness_data)
+        p_std = _sample_std(primitiveness_data)
         print(f"Action Primitiveness: {p_mean:.3f} +/- {p_std:.3f}")
 
     print("-" * 70)
@@ -61,8 +65,9 @@ def aggregate_seeds(alpha: float, seeds: list, results_dir: str):
     summary_results = {
         'alpha': alpha,
         'seeds': seeds,
+        'std_ddof': 1,
         'primitiveness_mean': float(np.mean(primitiveness_data)) if primitiveness_data else None,
-        'primitiveness_std': float(np.std(primitiveness_data)) if primitiveness_data else None,
+        'primitiveness_std': _sample_std(primitiveness_data) if primitiveness_data else None,
         'methods': {}
     }
 
@@ -71,13 +76,13 @@ def aggregate_seeds(alpha: float, seeds: list, results_dir: str):
         for k, v in metrics.items():
             if v:
                 m_val = float(np.mean(v))
-                s_val = float(np.std(v))
+                s_val = _sample_std(v)
                 summary_results['methods'][method][f"{k}_mean"] = m_val
                 summary_results['methods'][method][f"{k}_std"] = s_val
 
-        id_t = f"{np.mean(metrics['id_transf']):.3f} +/- {np.std(metrics['id_transf']):.3f}" if metrics['id_transf'] else "N/A"
-        comp_t = f"{np.mean(metrics['comp_transf']):.3f} +/- {np.std(metrics['comp_transf']):.3f}" if metrics['comp_transf'] else "N/A"
-        len_t = f"{np.mean(metrics['length_transf']):.3f} +/- {np.std(metrics['length_transf']):.3f}" if metrics['length_transf'] else "N/A"
+        id_t = f"{np.mean(metrics['id_transf']):.3f} +/- {_sample_std(metrics['id_transf']):.3f}" if metrics['id_transf'] else "N/A"
+        comp_t = f"{np.mean(metrics['comp_transf']):.3f} +/- {_sample_std(metrics['comp_transf']):.3f}" if metrics['comp_transf'] else "N/A"
+        len_t = f"{np.mean(metrics['length_transf']):.3f} +/- {_sample_std(metrics['length_transf']):.3f}" if metrics['length_transf'] else "N/A"
         print(f"{method:15s} | {id_t:16s} | {comp_t:16s} | {len_t:16s}")
 
     print("=" * 70)
@@ -95,8 +100,9 @@ def main():
     parser.add_argument('--seeds', type=int, nargs='+', default=[42, 123, 456])
     parser.add_argument('--epochs', type=int, default=None)
     parser.add_argument('--samples', type=int, default=None)
+    parser.add_argument('--output-dir', type=str, default=None)
     args = parser.parse_args()
-    results_dir = os.path.join(repo_root, 'results')
+    results_dir = args.output_dir if args.output_dir else os.path.join(repo_root, 'results')
     os.makedirs(results_dir, exist_ok=True)
 
     # Load alpha from config
@@ -112,7 +118,13 @@ def main():
             print(f"\n>>> Seed {seed} already computed at {out_file}, skipping execution <<<", flush=True)
             continue
         print(f"\n>>> Running multi-seed iteration: Seed {seed} <<<", flush=True)
-        res = run_experiment(args.config, override_epochs=args.epochs, override_samples=args.samples, seed_override=seed)
+        run_experiment(
+            args.config,
+            override_epochs=args.epochs,
+            override_samples=args.samples,
+            seed_override=seed,
+            output_dir=results_dir,
+        )
 
     aggregate_seeds(alpha, args.seeds, results_dir)
 

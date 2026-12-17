@@ -35,9 +35,11 @@ from src.models.baselines import DiscreteMonolithic, ContinuousMonolithic
 from src.training.trainer import pretrain_state_vae, NEOTrainer
 from src.evaluation.evaluator import evaluate_model_on_dataset
 from src.evaluation.metrics import compute_action_primitiveness, compute_code_primitive_alignment
+from src.utils.seeding import set_global_seed
 
 
 def main():
+    set_global_seed(42)
     print("=" * 60)
     print("STEP 1: Checking imports and PyTorch device...")
     device = "cpu"
@@ -47,14 +49,14 @@ def main():
     print("STEP 2: Generating smoke dataset splits for alpha=0.33...")
     train_progs = SPLIT_PROGRAMS[0.33]['train']
     comp_progs = SPLIT_PROGRAMS[0.33]['comp_ood']
-    length_progs = generate_length_ood_programs(num_programs=10, min_len=4, max_len=6)
+    length_progs = generate_length_ood_programs(num_programs=10, min_len=4, max_len=6, seed=142)
 
-    train_ds = GridWorldDataset(train_progs, num_samples=128, is_evaluation=False)
-    id_eval_ds = GridWorldDataset(train_progs, num_samples=32, is_evaluation=True)
-    comp_eval_ds = GridWorldDataset(comp_progs, num_samples=32, is_evaluation=True)
-    len_eval_ds = GridWorldDataset(length_progs, num_samples=32, is_evaluation=True)
+    train_ds = GridWorldDataset(train_progs, num_samples=128, is_evaluation=False, seed=42)
+    id_eval_ds = GridWorldDataset(train_progs, num_samples=32, is_evaluation=True, seed=43)
+    comp_eval_ds = GridWorldDataset(comp_progs, num_samples=32, is_evaluation=True, seed=44)
+    len_eval_ds = GridWorldDataset(length_progs, num_samples=32, is_evaluation=True, seed=45)
 
-    train_loader = DataLoader(train_ds, batch_size=32, shuffle=True)
+    train_loader = DataLoader(train_ds, batch_size=32, shuffle=True, generator=torch.Generator().manual_seed(42))
     id_loader = DataLoader(id_eval_ds, batch_size=16)
     comp_loader = DataLoader(comp_eval_ds, batch_size=16)
     len_loader = DataLoader(len_eval_ds, batch_size=16)

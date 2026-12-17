@@ -8,15 +8,12 @@ Strictly adheres to Sections 6 & 11 of INTERACT1_IMPLEMENTATION_PLAN.md.
 import random
 import json
 import os
-from typing import List, Dict, Any, Tuple, Optional
+from typing import List, Dict, Any
 
 from src.interact.environment import (
     GRID_SIZE,
-    step_original,
-    step_intervened,
     execute_trajectory_original,
     execute_trajectory_intervened,
-    PRIMITIVE_NAMES,
 )
 
 UNTOUCHED_PRIMITIVES = ['U', 'D', 'L']
@@ -321,6 +318,7 @@ def validate_manifest(manifest: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def save_manifest(manifest: List[Dict[str, Any]], filepath: str):
     """Save manifest to JSON file."""
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    parent = os.path.dirname(os.path.abspath(filepath))
+    os.makedirs(parent, exist_ok=True)
     with open(filepath, 'w') as f:
         json.dump(manifest, f, indent=2)

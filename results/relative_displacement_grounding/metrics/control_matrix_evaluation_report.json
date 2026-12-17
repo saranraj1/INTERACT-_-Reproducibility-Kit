@@ -1,0 +1,1808 @@
+{
+  "aggregates": {
+    "C0": {
+      "M1_token_consistency": {
+        "mean": 32.50000000000001,
+        "std": 13.093679560934905
+      },
+      "M2_translation_stability": {
+        "mean": 22.0,
+        "std": 22.191089302790985
+      },
+      "M3_exact_program_induction": {
+        "mean": 2.0000000000000004,
+        "std": 2.905932629027116
+      },
+      "M4_native_otib_transfer": {
+        "mean": 2.5185185185185186,
+        "std": 1.6972502573910517
+      },
+      "support_explainability": {
+        "mean": 19.333333333333332,
+        "std": 12.23837316712388
+      },
+      "shortcut_gap": {
+        "mean": 16.814814814814813,
+        "std": 10.752739147629068
+      },
+      "decomposition_G0_oracle_executor": {
+        "mean": 3.925925925925926,
+        "std": 3.571722504071465
+      },
+      "decomposition_G3_inferred_symbolic": {
+        "mean": 2.888888888888889,
+        "std": 3.855411460643883
+      }
+    },
+    "C1": {
+      "M1_token_consistency": {
+        "mean": 37.388888888888886,
+        "std": 9.62394775392979
+      },
+      "M2_translation_stability": {
+        "mean": 31.333333333333332,
+        "std": 20.033305601755625
+      },
+      "M3_exact_program_induction": {
+        "mean": 2.6666666666666665,
+        "std": 4.618802153517007
+      },
+      "M4_native_otib_transfer": {
+        "mean": 2.2222222222222223,
+        "std": 0.3849001794597507
+      },
+      "support_explainability": {
+        "mean": 8.0,
+        "std": 4.163331998932265
+      },
+      "shortcut_gap": {
+        "mean": 5.777777777777778,
+        "std": 4.073400617738524
+      },
+      "decomposition_G0_oracle_executor": {
+        "mean": 2.5185185185185186,
+        "std": 0.714344500814293
+      },
+      "decomposition_G3_inferred_symbolic": {
+        "mean": 2.740740740740741,
+        "std": 4.747102213336924
+      }
+    },
+    "C2": {
+      "M1_token_consistency": {
+        "mean": 39.27777777777778,
+        "std": 5.750201284721675
+      },
+      "M2_translation_stability": {
+        "mean": 35.111111111111114,
+        "std": 13.893776917636078
+      },
+      "M3_exact_program_induction": {
+        "mean": 7.111111111111111,
+        "std": 3.2885885748774983
+      },
+      "M4_native_otib_transfer": {
+        "mean": 6.444444444444444,
+        "std": 2.7844364635870376
+      },
+      "support_explainability": {
+        "mean": 18.666666666666668,
+        "std": 12.85820101465727
+      },
+      "shortcut_gap": {
+        "mean": 12.222222222222223,
+        "std": 10.229466032430137
+      },
+      "decomposition_G0_oracle_executor": {
+        "mean": 5.62962962962963,
+        "std": 3.0170980525061184
+      },
+      "decomposition_G3_inferred_symbolic": {
+        "mean": 7.851851851851852,
+        "std": 3.3431952878212616
+      }
+    },
+    "C3": {
+      "M1_token_consistency": {
+        "mean": 35.0,
+        "std": 6.521332515504618
+      },
+      "M2_translation_stability": {
+        "mean": 24.666666666666668,
+        "std": 11.794537341969423
+      },
+      "M3_exact_program_induction": {
+        "mean": 2.6666666666666665,
+        "std": 3.055050463303893
+      },
+      "M4_native_otib_transfer": {
+        "mean": 2.7407407407407405,
+        "std": 0.841319754933374
+      },
+      "support_explainability": {
+        "mean": 9.555555555555555,
+        "std": 5.178302310102685
+      },
+      "shortcut_gap": {
+        "mean": 6.814814814814816,
+        "std": 4.539719539568758
+      },
+      "decomposition_G0_oracle_executor": {
+        "mean": 3.5555555555555554,
+        "std": 2.1198648920376573
+      },
+      "decomposition_G3_inferred_symbolic": {
+        "mean": 3.6296296296296298,
+        "std": 4.345187963277767
+      }
+    }
+  },
+  "pairwise_comparisons": {
+    "C2_minus_C0": {
+      "delta_M1_token_consistency": 6.7777777777777715,
+      "delta_M2_translation_stability": 13.111111111111114,
+      "delta_M3_exact_program_induction": 5.111111111111111,
+      "delta_M4_native_otib_transfer": 3.925925925925925,
+      "delta_shortcut_gap": -4.59259259259259,
+      "delta_G0_oracle_executor": 1.7037037037037037
+    },
+    "C2_minus_C1": {
+      "delta_M1_token_consistency": 1.8888888888888928,
+      "delta_M2_translation_stability": 3.777777777777782,
+      "delta_M3_exact_program_induction": 4.444444444444445,
+      "delta_M4_native_otib_transfer": 4.222222222222221,
+      "delta_shortcut_gap": 6.4444444444444455,
+      "delta_G0_oracle_executor": 3.111111111111111
+    },
+    "C2_minus_C3": {
+      "delta_M1_token_consistency": 4.277777777777779,
+      "delta_M2_translation_stability": 10.444444444444446,
+      "delta_M3_exact_program_induction": 4.444444444444445,
+      "delta_M4_native_otib_transfer": 3.7037037037037033,
+      "delta_shortcut_gap": 5.407407407407407,
+      "delta_G0_oracle_executor": 2.0740740740740744
+    }
+  },
+  "detailed_evaluations": {
+    "C0": {
+      "seed_42": {
+        "condition": "C0",
+        "seed": 42,
+        "token_mapping": {
+          "R": 5,
+          "U": 0,
+          "L": 3,
+          "D": 2
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.18166666666666667,
+          "interior_token_consistency": 0.21875,
+          "boundary_token_consistency": 0.1898148148148148,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.18,
+              "consistency_interior": 0.265625,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.29,
+              "mean_dc": -0.56,
+              "var_dr": 0.8059000000000001,
+              "var_dc": 0.6664000000000001
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.18,
+              "consistency_interior": 0.1875,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                -1
+              ],
+              "mean_dr": 0.04,
+              "mean_dc": -0.02,
+              "var_dr": 0.8383999999999997,
+              "var_dc": 0.8996000000000002
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.18,
+              "consistency_interior": 0.203125,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                -1
+              ],
+              "mean_dr": 0.08,
+              "mean_dc": -0.05,
+              "var_dr": 0.7135999999999997,
+              "var_dc": 0.9275000000000001
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.18,
+              "consistency_interior": 0.203125,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                -1
+              ],
+              "mean_dr": 0.1,
+              "mean_dc": 0.0,
+              "var_dr": 0.75,
+              "var_dc": 0.94
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.17,
+              "consistency_interior": 0.171875,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                1
+              ],
+              "mean_dr": 0.04,
+              "mean_dc": -0.02,
+              "var_dr": 0.8183999999999998,
+              "var_dc": 0.9996000000000003
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.2,
+              "consistency_interior": 0.28125,
+              "consistency_boundary": 0.16666666666666666,
+              "modal_displacement": [
+                0,
+                1
+              ],
+              "mean_dr": 0.09,
+              "mean_dc": 0.12,
+              "var_dr": 0.8219000000000003,
+              "var_dc": 1.0456
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.12666666666666668,
+          "translation_stability_interior": 0.1643835616438356,
+          "translation_stability_boundary": 0.09090909090909091,
+          "mean_token_edit_distance": 1.9666666666666666
+        },
+        "M3_exact_program_induction": 5.333333333333334,
+        "M4_native_otib_transfer": 2.888888888888889,
+        "support_explainability": 28.000000000000004,
+        "shortcut_gap": 25.11111111111111,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 8.0,
+          "G3_inferred_prog_symbolic_executor_pct": 7.333333333333333,
+          "G4_full_neo_pct": 2.888888888888889
+        },
+        "rollout_horizons": {
+          "A_L1": 16.0,
+          "A_L2": 4.0,
+          "A_L3": 6.0,
+          "A_L5": 0.0,
+          "A_L10": 0.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            200,
+            0,
+            21,
+            0,
+            0,
+            105
+          ],
+          "codebook_entropy": 1.2137413959849372,
+          "active_tokens": 3,
+          "dead_tokens": 3
+        }
+      },
+      "seed_123": {
+        "condition": "C0",
+        "seed": 123,
+        "token_mapping": {
+          "U": 2,
+          "L": 1,
+          "R": 3,
+          "D": 4
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.355,
+          "interior_token_consistency": 0.5052083333333334,
+          "boundary_token_consistency": 0.19907407407407407,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.33,
+              "consistency_interior": 0.484375,
+              "consistency_boundary": 0.2222222222222222,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.93,
+              "mean_dc": 0.01,
+              "var_dr": 2.2051,
+              "var_dc": 0.7298999999999998
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.35,
+              "consistency_interior": 0.484375,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.93,
+              "mean_dc": 0.03,
+              "var_dr": 2.1851,
+              "var_dc": 0.6691000000000001
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.37,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.16666666666666666,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.73,
+              "mean_dc": 0.16,
+              "var_dr": 2.2571,
+              "var_dc": 0.5943999999999999
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.37,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.82,
+              "mean_dc": 0.1,
+              "var_dr": 2.2875999999999994,
+              "var_dc": 0.5499999999999999
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.35,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.2222222222222222,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.89,
+              "mean_dc": -0.04,
+              "var_dr": 2.0579,
+              "var_dc": 0.6583999999999998
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.36,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.76,
+              "mean_dc": 0.12,
+              "var_dr": 2.3024,
+              "var_dc": 0.5656000000000001
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.47333333333333333,
+          "translation_stability_interior": 0.5333333333333333,
+          "translation_stability_boundary": 0.38333333333333336,
+          "mean_token_edit_distance": 1.34
+        },
+        "M3_exact_program_induction": 0.6666666666666667,
+        "M4_native_otib_transfer": 0.6666666666666667,
+        "support_explainability": 5.333333333333334,
+        "shortcut_gap": 4.666666666666667,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 1.3333333333333335,
+          "G3_inferred_prog_symbolic_executor_pct": 0.8888888888888888,
+          "G4_full_neo_pct": 0.6666666666666667
+        },
+        "rollout_horizons": {
+          "A_L1": 12.0,
+          "A_L2": 8.0,
+          "A_L3": 2.0,
+          "A_L5": 4.0,
+          "A_L10": 4.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            0,
+            0,
+            300,
+            0,
+            7,
+            0
+          ],
+          "codebook_entropy": 0.1568925925911322,
+          "active_tokens": 2,
+          "dead_tokens": 4
+        }
+      },
+      "seed_456": {
+        "condition": "C0",
+        "seed": 456,
+        "token_mapping": {
+          "U": 0,
+          "D": 1,
+          "L": 2,
+          "R": 4
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.4383333333333334,
+          "interior_token_consistency": 0.5416666666666666,
+          "boundary_token_consistency": 0.2546296296296296,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.46,
+              "consistency_interior": 0.546875,
+              "consistency_boundary": 0.3055555555555556,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.02,
+              "mean_dc": -0.15,
+              "var_dr": 0.5196000000000001,
+              "var_dc": 0.22749999999999995
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.41,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.2222222222222222,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.21,
+              "mean_dc": -0.18,
+              "var_dr": 0.8458999999999999,
+              "var_dc": 0.6476000000000002
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.45,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.12,
+              "mean_dc": -0.14,
+              "var_dr": 0.8256,
+              "var_dc": 0.6003999999999997
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.41,
+              "consistency_interior": 0.5,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.27,
+              "mean_dc": -0.29,
+              "var_dr": 1.4771,
+              "var_dc": 1.2659000000000002
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.45,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.12,
+              "mean_dc": -0.14,
+              "var_dr": 0.8256,
+              "var_dc": 0.6003999999999997
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.45,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.12,
+              "mean_dc": -0.14,
+              "var_dr": 0.8256,
+              "var_dc": 0.6003999999999997
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.06,
+          "translation_stability_interior": 0.044444444444444446,
+          "translation_stability_boundary": 0.08333333333333333,
+          "mean_token_edit_distance": 2.12
+        },
+        "M3_exact_program_induction": 0.0,
+        "M4_native_otib_transfer": 4.0,
+        "support_explainability": 24.666666666666668,
+        "shortcut_gap": 20.666666666666668,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 2.4444444444444446,
+          "G3_inferred_prog_symbolic_executor_pct": 0.4444444444444444,
+          "G4_full_neo_pct": 4.0
+        },
+        "rollout_horizons": {
+          "A_L1": 6.0,
+          "A_L2": 12.0,
+          "A_L3": 2.0,
+          "A_L5": 2.0,
+          "A_L10": 2.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            263,
+            1,
+            0,
+            165,
+            0,
+            0
+          ],
+          "codebook_entropy": 0.9833446544355944,
+          "active_tokens": 3,
+          "dead_tokens": 3
+        }
+      }
+    },
+    "C1": {
+      "seed_42": {
+        "condition": "C1",
+        "seed": 42,
+        "token_mapping": {
+          "U": 2,
+          "R": 3,
+          "L": 0,
+          "D": 1
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.3166666666666667,
+          "interior_token_consistency": 0.3489583333333333,
+          "boundary_token_consistency": 0.25925925925925924,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.34375,
+              "consistency_boundary": 0.2777777777777778,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.08,
+              "mean_dc": -0.06,
+              "var_dr": 2.9536,
+              "var_dc": 1.0564
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.359375,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.08,
+              "mean_dc": -0.07,
+              "var_dr": 2.9936000000000003,
+              "var_dc": 1.0651000000000002
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.33,
+              "consistency_interior": 0.359375,
+              "consistency_boundary": 0.2777777777777778,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.07,
+              "mean_dc": -0.05,
+              "var_dr": 2.965100000000001,
+              "var_dc": 1.0474999999999999
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.31,
+              "consistency_interior": 0.34375,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.08,
+              "mean_dc": -0.09,
+              "var_dr": 2.9536,
+              "var_dc": 1.3219
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.31,
+              "consistency_interior": 0.34375,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.09,
+              "mean_dc": -0.09,
+              "var_dr": 2.9819000000000018,
+              "var_dc": 1.3219
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.31,
+              "consistency_interior": 0.34375,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.09,
+              "mean_dc": -0.09,
+              "var_dr": 2.9819000000000018,
+              "var_dc": 1.3219
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.3,
+          "translation_stability_interior": 0.3013698630136986,
+          "translation_stability_boundary": 0.2987012987012987,
+          "mean_token_edit_distance": 1.3
+        },
+        "M3_exact_program_induction": 0.0,
+        "M4_native_otib_transfer": 2.666666666666667,
+        "support_explainability": 9.333333333333334,
+        "shortcut_gap": 6.666666666666667,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 3.3333333333333335,
+          "G3_inferred_prog_symbolic_executor_pct": 0.0,
+          "G4_full_neo_pct": 2.666666666666667
+        },
+        "rollout_horizons": {
+          "A_L1": 8.0,
+          "A_L2": 4.0,
+          "A_L3": 2.0,
+          "A_L5": 0.0,
+          "A_L10": 2.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            269
+          ],
+          "codebook_entropy": -0.0,
+          "active_tokens": 1,
+          "dead_tokens": 5
+        }
+      },
+      "seed_123": {
+        "condition": "C1",
+        "seed": 123,
+        "token_mapping": {
+          "U": 3,
+          "R": 2,
+          "L": 0,
+          "D": 1
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.32,
+          "interior_token_consistency": 0.453125,
+          "boundary_token_consistency": 0.13888888888888887,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -1.01,
+              "mean_dc": 0.21,
+              "var_dr": 3.469900000000001,
+              "var_dc": 0.6259
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -1.01,
+              "mean_dc": 0.21,
+              "var_dr": 3.469900000000001,
+              "var_dc": 0.6259
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -1.01,
+              "mean_dc": 0.21,
+              "var_dr": 3.469900000000001,
+              "var_dc": 0.6259
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -1.02,
+              "mean_dc": 0.23,
+              "var_dr": 3.5196000000000005,
+              "var_dc": 0.6570999999999999
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -1.01,
+              "mean_dc": 0.21,
+              "var_dr": 3.469900000000001,
+              "var_dc": 0.6259
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -1.02,
+              "mean_dc": 0.21,
+              "var_dr": 3.5196000000000005,
+              "var_dc": 0.6259
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.52,
+          "translation_stability_interior": 0.5333333333333333,
+          "translation_stability_boundary": 0.5,
+          "mean_token_edit_distance": 1.22
+        },
+        "M3_exact_program_induction": 8.0,
+        "M4_native_otib_transfer": 2.0,
+        "support_explainability": 3.3333333333333335,
+        "shortcut_gap": 1.3333333333333333,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 2.0,
+          "G3_inferred_prog_symbolic_executor_pct": 8.222222222222223,
+          "G4_full_neo_pct": 2.0
+        },
+        "rollout_horizons": {
+          "A_L1": 12.0,
+          "A_L2": 8.0,
+          "A_L3": 0.0,
+          "A_L5": 0.0,
+          "A_L10": 2.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            0,
+            255,
+            0,
+            0,
+            0,
+            0
+          ],
+          "codebook_entropy": -0.0,
+          "active_tokens": 1,
+          "dead_tokens": 5
+        }
+      },
+      "seed_456": {
+        "condition": "C1",
+        "seed": 456,
+        "token_mapping": {
+          "U": 2,
+          "D": 1,
+          "L": 5,
+          "R": 3
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.48499999999999993,
+          "interior_token_consistency": 0.5703125,
+          "boundary_token_consistency": 0.3333333333333333,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.51,
+              "consistency_interior": 0.59375,
+              "consistency_boundary": 0.3611111111111111,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.06,
+              "mean_dc": -0.22,
+              "var_dr": 0.5364,
+              "var_dc": 0.3116000000000001
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.48,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.07,
+              "mean_dc": -0.21,
+              "var_dr": 0.4850999999999999,
+              "var_dc": 0.30590000000000006
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.49,
+              "consistency_interior": 0.59375,
+              "consistency_boundary": 0.3055555555555556,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.05,
+              "mean_dc": -0.23,
+              "var_dr": 0.4875,
+              "var_dc": 0.2970999999999999
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.48,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.07,
+              "mean_dc": -0.21,
+              "var_dr": 0.4850999999999999,
+              "var_dc": 0.30590000000000006
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.47,
+              "consistency_interior": 0.546875,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.03,
+              "mean_dc": -0.26,
+              "var_dr": 1.3091,
+              "var_dc": 0.4724000000000001
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.48,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.02,
+              "mean_dc": -0.26,
+              "var_dr": 1.2996,
+              "var_dc": 0.4724000000000001
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.12,
+          "translation_stability_interior": 0.14444444444444443,
+          "translation_stability_boundary": 0.08333333333333333,
+          "mean_token_edit_distance": 2.4133333333333336
+        },
+        "M3_exact_program_induction": 0.0,
+        "M4_native_otib_transfer": 2.0,
+        "support_explainability": 11.333333333333332,
+        "shortcut_gap": 9.333333333333332,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 2.2222222222222223,
+          "G3_inferred_prog_symbolic_executor_pct": 0.0,
+          "G4_full_neo_pct": 2.0
+        },
+        "rollout_horizons": {
+          "A_L1": 8.0,
+          "A_L2": 6.0,
+          "A_L3": 4.0,
+          "A_L5": 8.0,
+          "A_L10": 0.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            212,
+            0,
+            0,
+            0,
+            248,
+            0
+          ],
+          "codebook_entropy": 0.9955773958501507,
+          "active_tokens": 2,
+          "dead_tokens": 4
+        }
+      }
+    },
+    "C2": {
+      "seed_42": {
+        "condition": "C2",
+        "seed": 42,
+        "token_mapping": {
+          "U": 0,
+          "L": 3,
+          "R": 2,
+          "D": 1
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.39333333333333337,
+          "interior_token_consistency": 0.5104166666666666,
+          "boundary_token_consistency": 0.2222222222222222,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.45,
+              "consistency_interior": 0.5625,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.74,
+              "mean_dc": -0.1,
+              "var_dr": 0.5124,
+              "var_dc": 0.6099999999999999
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.44,
+              "consistency_interior": 0.546875,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.69,
+              "mean_dc": -0.1,
+              "var_dr": 0.5338999999999999,
+              "var_dc": 0.6099999999999999
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.43,
+              "consistency_interior": 0.53125,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.65,
+              "mean_dc": -0.12,
+              "var_dr": 0.5275000000000002,
+              "var_dc": 0.6056000000000001
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.5,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.03,
+              "mean_dc": -0.39,
+              "var_dr": 0.6491,
+              "var_dc": 1.4579
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.44,
+              "consistency_interior": 0.546875,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.69,
+              "mean_dc": -0.1,
+              "var_dr": 0.5338999999999999,
+              "var_dc": 0.6099999999999999
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.28,
+              "consistency_interior": 0.375,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.58,
+              "mean_dc": -0.31,
+              "var_dr": 0.6036,
+              "var_dc": 0.7539000000000001
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.38,
+          "translation_stability_interior": 0.4931506849315068,
+          "translation_stability_boundary": 0.2727272727272727,
+          "mean_token_edit_distance": 0.9666666666666667
+        },
+        "M3_exact_program_induction": 8.666666666666668,
+        "M4_native_otib_transfer": 9.333333333333334,
+        "support_explainability": 33.33333333333333,
+        "shortcut_gap": 24.0,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 9.11111111111111,
+          "G3_inferred_prog_symbolic_executor_pct": 10.0,
+          "G4_full_neo_pct": 9.333333333333334
+        },
+        "rollout_horizons": {
+          "A_L1": 18.0,
+          "A_L2": 6.0,
+          "A_L3": 10.0,
+          "A_L5": 2.0,
+          "A_L10": 4.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            201,
+            0,
+            0,
+            292,
+            0,
+            0
+          ],
+          "codebook_entropy": 0.9752812377573644,
+          "active_tokens": 2,
+          "dead_tokens": 4
+        }
+      },
+      "seed_123": {
+        "condition": "C2",
+        "seed": 123,
+        "token_mapping": {
+          "U": 0,
+          "R": 1,
+          "D": 2,
+          "L": 5
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.33499999999999996,
+          "interior_token_consistency": 0.421875,
+          "boundary_token_consistency": 0.2175925925925926,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.36,
+              "consistency_interior": 0.4375,
+              "consistency_boundary": 0.4444444444444444,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.4,
+              "mean_dc": 0.14,
+              "var_dr": 0.6,
+              "var_dc": 1.2403999999999997
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.36,
+              "consistency_interior": 0.4375,
+              "consistency_boundary": 0.2222222222222222,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.63,
+              "mean_dc": 0.2,
+              "var_dr": 2.4131,
+              "var_dc": 0.56
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.3,
+              "consistency_interior": 0.390625,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.81,
+              "mean_dc": 0.24,
+              "var_dr": 4.5539000000000005,
+              "var_dc": 1.4024
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.31,
+              "consistency_interior": 0.40625,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.86,
+              "mean_dc": 0.26,
+              "var_dr": 4.140399999999999,
+              "var_dc": 1.4324
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.38,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.49,
+              "mean_dc": 0.14,
+              "var_dr": 0.9098999999999998,
+              "var_dc": 1.3003999999999996
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.3,
+              "consistency_interior": 0.40625,
+              "consistency_boundary": 0.1111111111111111,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.83,
+              "mean_dc": 0.26,
+              "var_dr": 4.201099999999999,
+              "var_dc": 1.4324
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.47333333333333333,
+          "translation_stability_interior": 0.5333333333333333,
+          "translation_stability_boundary": 0.38333333333333336,
+          "mean_token_edit_distance": 1.1733333333333333
+        },
+        "M3_exact_program_induction": 9.333333333333334,
+        "M4_native_otib_transfer": 3.7777777777777777,
+        "support_explainability": 9.333333333333334,
+        "shortcut_gap": 5.555555555555556,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 4.0,
+          "G3_inferred_prog_symbolic_executor_pct": 9.555555555555555,
+          "G4_full_neo_pct": 3.7777777777777777
+        },
+        "rollout_horizons": {
+          "A_L1": 30.0,
+          "A_L2": 8.0,
+          "A_L3": 0.0,
+          "A_L5": 0.0,
+          "A_L10": 4.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            168,
+            0,
+            94,
+            0,
+            0,
+            0
+          ],
+          "codebook_entropy": 0.9416646844209251,
+          "active_tokens": 2,
+          "dead_tokens": 4
+        }
+      },
+      "seed_456": {
+        "condition": "C2",
+        "seed": 456,
+        "token_mapping": {
+          "U": 3,
+          "D": 4,
+          "R": 5,
+          "L": 2
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.45,
+          "interior_token_consistency": 0.4921875,
+          "boundary_token_consistency": 0.375,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.42,
+              "consistency_interior": 0.4375,
+              "consistency_boundary": 0.3888888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.23,
+              "mean_dc": -0.26,
+              "var_dr": 0.6171000000000001,
+              "var_dc": 0.23239999999999994
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.47,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.3888888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.18,
+              "mean_dc": 0.05,
+              "var_dr": 0.5476000000000001,
+              "var_dc": 0.1475
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.44,
+              "consistency_interior": 0.5,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.03,
+              "mean_dc": -0.14,
+              "var_dr": 0.5890999999999998,
+              "var_dc": 0.2004
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.47,
+              "consistency_interior": 0.484375,
+              "consistency_boundary": 0.4444444444444444,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.29,
+              "mean_dc": 0.13,
+              "var_dr": 0.4659,
+              "var_dc": 0.17310000000000003
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.43,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.2777777777777778,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.04,
+              "mean_dc": -0.09,
+              "var_dr": 0.5983999999999999,
+              "var_dc": 0.20189999999999997
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.47,
+              "consistency_interior": 0.5,
+              "consistency_boundary": 0.4166666666666667,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.27,
+              "mean_dc": 0.09,
+              "var_dr": 0.49709999999999993,
+              "var_dc": 0.1419
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.2,
+          "translation_stability_interior": 0.2111111111111111,
+          "translation_stability_boundary": 0.18333333333333332,
+          "mean_token_edit_distance": 1.4266666666666667
+        },
+        "M3_exact_program_induction": 3.3333333333333335,
+        "M4_native_otib_transfer": 6.222222222222222,
+        "support_explainability": 13.333333333333334,
+        "shortcut_gap": 7.111111111111111,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 3.7777777777777777,
+          "G3_inferred_prog_symbolic_executor_pct": 4.0,
+          "G4_full_neo_pct": 6.222222222222222
+        },
+        "rollout_horizons": {
+          "A_L1": 6.0,
+          "A_L2": 2.0,
+          "A_L3": 2.0,
+          "A_L5": 4.0,
+          "A_L10": 0.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            225,
+            0,
+            0,
+            204,
+            0,
+            0
+          ],
+          "codebook_entropy": 0.9982708123573115,
+          "active_tokens": 2,
+          "dead_tokens": 4
+        }
+      }
+    },
+    "C3": {
+      "seed_42": {
+        "condition": "C3",
+        "seed": 42,
+        "token_mapping": {
+          "U": 2,
+          "R": 3,
+          "L": 4,
+          "D": 5
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.27499999999999997,
+          "interior_token_consistency": 0.3098958333333333,
+          "boundary_token_consistency": 0.23611111111111108,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.31,
+              "consistency_interior": 0.359375,
+              "consistency_boundary": 0.2222222222222222,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.08,
+              "mean_dc": -0.12,
+              "var_dr": 2.2935999999999996,
+              "var_dc": 0.8656000000000003
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.31,
+              "consistency_interior": 0.34375,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.07,
+              "mean_dc": -0.12,
+              "var_dr": 1.9451000000000005,
+              "var_dc": 0.8656000000000003
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.32,
+              "consistency_interior": 0.359375,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.08,
+              "mean_dc": -0.1,
+              "var_dr": 1.9335999999999995,
+              "var_dc": 0.87
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.13,
+              "consistency_interior": 0.171875,
+              "consistency_boundary": 0.19444444444444445,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": 0.21,
+              "mean_dc": -0.06,
+              "var_dr": 1.8659000000000003,
+              "var_dc": 1.1563999999999999
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.3,
+              "consistency_interior": 0.328125,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.05,
+              "mean_dc": -0.09,
+              "var_dr": 2.1075000000000004,
+              "var_dc": 0.7619000000000002
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.28,
+              "consistency_interior": 0.296875,
+              "consistency_boundary": 0.25,
+              "modal_displacement": [
+                -1,
+                0
+              ],
+              "mean_dr": -0.03,
+              "mean_dc": -0.11,
+              "var_dr": 2.1090999999999998,
+              "var_dc": 0.8379000000000003
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.22666666666666666,
+          "translation_stability_interior": 0.3287671232876712,
+          "translation_stability_boundary": 0.12987012987012986,
+          "mean_token_edit_distance": 1.6266666666666667
+        },
+        "M3_exact_program_induction": 6.0,
+        "M4_native_otib_transfer": 3.3333333333333335,
+        "support_explainability": 15.333333333333332,
+        "shortcut_gap": 12.0,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 5.777777777777778,
+          "G3_inferred_prog_symbolic_executor_pct": 8.444444444444445,
+          "G4_full_neo_pct": 3.3333333333333335
+        },
+        "rollout_horizons": {
+          "A_L1": 6.0,
+          "A_L2": 4.0,
+          "A_L3": 2.0,
+          "A_L5": 0.0,
+          "A_L10": 0.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            147,
+            0,
+            1,
+            151,
+            1,
+            1
+          ],
+          "codebook_entropy": 1.0862743268293613,
+          "active_tokens": 5,
+          "dead_tokens": 1
+        }
+      },
+      "seed_123": {
+        "condition": "C3",
+        "seed": 123,
+        "token_mapping": {
+          "U": 1,
+          "R": 2,
+          "D": 0,
+          "L": 4
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.3816666666666666,
+          "interior_token_consistency": 0.5182291666666666,
+          "boundary_token_consistency": 0.18055555555555555,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.38,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.16666666666666666,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.73,
+              "mean_dc": 0.07,
+              "var_dr": 1.5970999999999997,
+              "var_dc": 0.9451000000000002
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.39,
+              "consistency_interior": 0.53125,
+              "consistency_boundary": 0.3055555555555556,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.64,
+              "mean_dc": 0.08,
+              "var_dr": 1.4304000000000006,
+              "var_dc": 0.8936
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.38,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.74,
+              "mean_dc": 0.07,
+              "var_dr": 1.6124,
+              "var_dc": 0.9451000000000002
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.38,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.16666666666666666,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.73,
+              "mean_dc": 0.07,
+              "var_dr": 1.5970999999999997,
+              "var_dc": 0.9451000000000002
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.38,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.16666666666666666,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.73,
+              "mean_dc": 0.07,
+              "var_dr": 1.5970999999999997,
+              "var_dc": 0.9451000000000002
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.38,
+              "consistency_interior": 0.515625,
+              "consistency_boundary": 0.1388888888888889,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.74,
+              "mean_dc": 0.07,
+              "var_dr": 1.6124,
+              "var_dc": 0.9451000000000002
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.37333333333333335,
+          "translation_stability_interior": 0.4222222222222222,
+          "translation_stability_boundary": 0.3,
+          "mean_token_edit_distance": 1.56
+        },
+        "M3_exact_program_induction": 0.0,
+        "M4_native_otib_transfer": 1.7777777777777777,
+        "support_explainability": 5.333333333333334,
+        "shortcut_gap": 3.5555555555555562,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 1.5555555555555556,
+          "G3_inferred_prog_symbolic_executor_pct": 0.0,
+          "G4_full_neo_pct": 1.7777777777777777
+        },
+        "rollout_horizons": {
+          "A_L1": 14.000000000000002,
+          "A_L2": 10.0,
+          "A_L3": 2.0,
+          "A_L5": 2.0,
+          "A_L10": 2.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            0,
+            149,
+            0,
+            0,
+            71,
+            81
+          ],
+          "codebook_entropy": 1.503333944974489,
+          "active_tokens": 3,
+          "dead_tokens": 3
+        }
+      },
+      "seed_456": {
+        "condition": "C3",
+        "seed": 456,
+        "token_mapping": {
+          "U": 0,
+          "D": 1,
+          "L": 3,
+          "R": 4
+        },
+        "M1_token_consistency": {
+          "mean_token_consistency": 0.39333333333333337,
+          "interior_token_consistency": 0.4296875,
+          "boundary_token_consistency": 0.32870370370370366,
+          "tokens": [
+            {
+              "token_id": 0,
+              "consistency_overall": 0.39,
+              "consistency_interior": 0.4375,
+              "consistency_boundary": 0.3055555555555556,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.02,
+              "mean_dc": -0.23,
+              "var_dr": 0.6396,
+              "var_dc": 0.19710000000000005
+            },
+            {
+              "token_id": 1,
+              "consistency_overall": 0.39,
+              "consistency_interior": 0.421875,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.07,
+              "mean_dc": -0.09,
+              "var_dr": 1.3650999999999995,
+              "var_dc": 1.0819
+            },
+            {
+              "token_id": 2,
+              "consistency_overall": 0.41,
+              "consistency_interior": 0.453125,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.0,
+              "mean_dc": -0.17,
+              "var_dr": 0.54,
+              "var_dc": 0.2611
+            },
+            {
+              "token_id": 3,
+              "consistency_overall": 0.39,
+              "consistency_interior": 0.421875,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.07,
+              "mean_dc": -0.09,
+              "var_dr": 1.3650999999999995,
+              "var_dc": 1.0819
+            },
+            {
+              "token_id": 4,
+              "consistency_overall": 0.39,
+              "consistency_interior": 0.421875,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": 0.02,
+              "mean_dc": -0.17,
+              "var_dr": 0.5596,
+              "var_dc": 0.2611
+            },
+            {
+              "token_id": 5,
+              "consistency_overall": 0.39,
+              "consistency_interior": 0.421875,
+              "consistency_boundary": 0.3333333333333333,
+              "modal_displacement": [
+                0,
+                0
+              ],
+              "mean_dr": -0.07,
+              "mean_dc": -0.09,
+              "var_dr": 1.3650999999999995,
+              "var_dc": 1.0819
+            }
+          ]
+        },
+        "M2_translation_stability": {
+          "translation_stability_overall": 0.14,
+          "translation_stability_interior": 0.18888888888888888,
+          "translation_stability_boundary": 0.06666666666666667,
+          "mean_token_edit_distance": 2.12
+        },
+        "M3_exact_program_induction": 2.0,
+        "M4_native_otib_transfer": 3.111111111111111,
+        "support_explainability": 8.0,
+        "shortcut_gap": 4.888888888888889,
+        "decomposition": {
+          "G0_oracle_prog_learned_executor_pct": 3.3333333333333335,
+          "G3_inferred_prog_symbolic_executor_pct": 2.4444444444444446,
+          "G4_full_neo_pct": 3.111111111111111
+        },
+        "rollout_horizons": {
+          "A_L1": 12.0,
+          "A_L2": 4.0,
+          "A_L3": 4.0,
+          "A_L5": 2.0,
+          "A_L10": 0.0
+        },
+        "codebook_stats": {
+          "token_counts": [
+            286,
+            150,
+            0,
+            0,
+            2,
+            0
+          ],
+          "codebook_entropy": 0.9664628452335902,
+          "active_tokens": 3,
+          "dead_tokens": 3
+        }
+      }
+    }
+  }
+}

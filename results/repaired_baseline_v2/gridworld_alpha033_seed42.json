@@ -1,0 +1,131 @@
+{
+  "config": {
+    "experiment_name": "gridworld_alpha033",
+    "seed": 42,
+    "domain": "gridworld",
+    "alpha": 0.33,
+    "grid_size": 10,
+    "state_dim": 32,
+    "action_dim": 16,
+    "hidden_dim": 32,
+    "ff_dim": 128,
+    "dropout": 0.1,
+    "codebook_size": 6,
+    "k_train": 4,
+    "k_eval_id": 4,
+    "k_eval_comp": 4,
+    "k_eval_length": 10,
+    "learning_rate": 0.0005,
+    "policy_lr_scale": 0.25,
+    "transition_lr_scale": 1.0,
+    "weight_decay": 0.01,
+    "batch_size": 128,
+    "max_epochs": 50,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "commitment_cost": 0.25,
+    "gumbel_tau_start": 0.3,
+    "gumbel_tau_end": 0.1,
+    "lambda_rec": 1.0,
+    "lambda_grounding": 0.1,
+    "lambda_vq": 1.0,
+    "lambda_mdl": 0.95,
+    "num_train": 10000,
+    "num_id_test": 1000,
+    "num_comp_test": 1000,
+    "num_length_test": 2000,
+    "tts_budget": 64,
+    "tts_temperature": 1.0,
+    "actual_num_train": 3000,
+    "actual_num_id_test": 600,
+    "actual_num_comp_test": 600,
+    "actual_num_length_test": 600,
+    "actual_seed": 42,
+    "actual_boundary": "clamp",
+    "actual_epochs": 35
+  },
+  "alpha": 0.33,
+  "seed": 42,
+  "neo_train_time": 100.90382719039917,
+  "methods": {
+    "Disc-Mono": {
+      "id_self_ex": 0.10666666666666667,
+      "id_transf": 0.07333333333333333,
+      "comp_self_ex": 0.035,
+      "comp_transf": 0.028333333333333332,
+      "length_self_ex": 0.043333333333333335,
+      "length_transf": 0.02
+    },
+    "Cont-Mono": {
+      "id_self_ex": 0.9416666666666667,
+      "id_transf": 0.013333333333333334,
+      "comp_self_ex": 0.9133333333333333,
+      "comp_transf": 0.006666666666666667,
+      "length_self_ex": 0.8883333333333333,
+      "length_transf": 0.02666666666666667
+    },
+    "Cont-Mono-Opt": {
+      "id_self_ex": 1.0,
+      "id_transf": 0.006666666666666667,
+      "comp_self_ex": 0.9966666666666667,
+      "comp_transf": 0.008333333333333333,
+      "length_self_ex": 0.975,
+      "length_transf": 0.03
+    },
+    "NEO": {
+      "id_self_ex": 0.42333333333333334,
+      "id_transf": 0.07,
+      "comp_self_ex": 0.265,
+      "comp_transf": 0.05,
+      "length_self_ex": 0.30833333333333335,
+      "length_transf": 0.05
+    },
+    "NEO-S": {
+      "id_self_ex": 0.6533333333333333,
+      "id_transf": 0.06666666666666667,
+      "comp_self_ex": 0.4816666666666667,
+      "comp_transf": 0.04833333333333333,
+      "length_self_ex": 0.49,
+      "length_transf": 0.05333333333333334
+    }
+  },
+  "neo_primitiveness": 0.25555555555555554,
+  "neo_alignment_matrix": [
+    [
+      37,
+      1,
+      4,
+      4
+    ],
+    [
+      28,
+      2,
+      3,
+      5
+    ],
+    [
+      30,
+      2,
+      4,
+      5
+    ],
+    [
+      29,
+      2,
+      4,
+      7
+    ],
+    [
+      37,
+      1,
+      4,
+      4
+    ],
+    [
+      15,
+      7,
+      19,
+      7
+    ]
+  ]
+}

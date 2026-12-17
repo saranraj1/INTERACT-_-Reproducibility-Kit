@@ -4,8 +4,7 @@ Implements Step-Conditional Likelihood Ratio (SCLR) credit assignment with
 first-failure masking to isolate anomalous primitive mechanisms without oracle labels.
 """
 
-from typing import List, Dict, Tuple, Optional, Any
-import numpy as np
+from typing import List, Dict, Any
 
 from .theory import Theory
 
@@ -66,6 +65,21 @@ class AbductiveFaultLocalizer:
                 n_total[act] += 1
                 if is_div:
                     n_fail[act] += 1
+
+        total_failures = sum(n_fail.values())
+        if total_failures == 0:
+            # No observed failures: return uniform uninformative posterior (no trial-count bias)
+            uniform = 1.0 / len(self.primitives)
+            return {
+                'culprit': None,
+                'confidence': uniform,
+                'is_confident': False,
+                'posterior': {p: uniform for p in self.primitives},
+                'lambda_scores': {p: 1.0 for p in self.primitives},
+                'counts_fail': n_fail,
+                'counts_total': n_total,
+                'num_traces_analyzed': len(trace_window)
+            }
 
         # Compute Step-Conditional Likelihood Ratios (SCLR)
         lambda_scores = {}

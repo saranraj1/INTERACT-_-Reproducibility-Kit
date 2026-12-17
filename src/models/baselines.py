@@ -14,6 +14,35 @@ import torch.nn.functional as F
 from .state_vae import StateVAE
 from .codebook import VectorQuantizer
 from .networks import TheoryProgrammer, ProgramExecutor
+from ..training.losses import compute_grid_cross_entropy
+
+
+def _decode_and_loss(state_vae: StateVAE, s_next: torch.Tensor, target_y: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Decode latent states to grid probabilities and compute log-space cross-entropy loss."""
+    B = target_y.size(0)
+    if hasattr(state_vae, "decode_logits"):
+        logits = state_vae.decode_logits(s_next)
+        rec_loss = compute_grid_cross_entropy(logits, target_y, is_logits=True, reduction="mean")
+        probs = F.softmax(logits.view(B, logits.shape[1], -1), dim=-1).view_as(logits)
+        return probs, rec_loss
+    probs = state_vae.decode(s_next)
+    rec_loss = compute_grid_cross_entropy(probs, target_y, is_logits=False, reduction="mean")
+    return probs, rec_loss
+
+
+def _compute_transfer_matches(
+    y_hat_s: torch.Tensor,
+    ys: torch.Tensor,
+    y_hat_q: torch.Tensor,
+    yq: torch.Tensor,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Compute boolean support self-explainability and query transferability match vectors."""
+    B = ys.shape[0]
+    pred_s = torch.argmax(y_hat_s.view(B, -1), dim=-1)
+    gt_s = torch.argmax(ys.view(B, -1), dim=-1)
+    pred_q = torch.argmax(y_hat_q.view(B, -1), dim=-1)
+    gt_q = torch.argmax(yq.view(B, -1), dim=-1)
+    return (pred_s == gt_s), (pred_q == gt_q)
 
 
 class DiscreteMonolithic(nn.Module):
@@ -63,12 +92,7 @@ class DiscreteMonolithic(nn.Module):
         logits = self.programmer(s_x, s_y)
         z, indices, vq_loss = self.codebook.forward_from_logits(logits, temperature=temperature, hard=True)
         s_next = self.executor(s_x, z)
-        y_hat = self.state_vae.decode(s_next)
-        B = y.size(0)
-        target_idx = torch.argmax(y.view(B, -1), dim=-1)
-        rec_flat = y_hat.view(B, -1)
-        prob_target = rec_flat[torch.arange(B, device=y.device), target_idx]
-        rec_loss = torch.mean(-torch.log(prob_target + 1e-7))
+        y_hat, rec_loss = _decode_and_loss(self.state_vae, s_next, y)
         total_loss = rec_loss + vq_loss
         return {
             'loss': total_loss,
@@ -99,20 +123,7 @@ class DiscreteMonolithic(nn.Module):
         s_yq_hat = self.executor(s_xq, z)
         y_hat_q = self.state_vae.decode(s_yq_hat)
 
-        B = xs.shape[0]
-        self_correct = torch.zeros(B, dtype=torch.bool, device=xs.device)
-        transf_correct = torch.zeros(B, dtype=torch.bool, device=xs.device)
-
-        for b in range(B):
-            pred_s = (torch.argmax(y_hat_s[b]).item() // 10, torch.argmax(y_hat_s[b]).item() % 10)
-            gt_s = (torch.argmax(ys[b]).item() // 10, torch.argmax(ys[b]).item() % 10)
-            self_correct[b] = (pred_s == gt_s)
-
-            pred_q = (torch.argmax(y_hat_q[b]).item() // 10, torch.argmax(y_hat_q[b]).item() % 10)
-            gt_q = (torch.argmax(yq[b]).item() // 10, torch.argmax(yq[b]).item() % 10)
-            transf_correct[b] = (pred_q == gt_q)
-
-        return self_correct, transf_correct
+        return _compute_transfer_matches(y_hat_s, ys, y_hat_q, yq)
 
 
 class ContinuousMonolithic(nn.Module):
@@ -164,13 +175,7 @@ class ContinuousMonolithic(nn.Module):
         s_y = self.state_vae.encode(y, deterministic=True)
         z, mu, logvar = self.encode_action(s_x, s_y)
         s_next = self.executor(s_x, z)
-        y_hat = self.state_vae.decode(s_next)
-
-        B = y.size(0)
-        target_idx = torch.argmax(y.view(B, -1), dim=-1)
-        rec_flat = y_hat.view(B, -1)
-        prob_target = rec_flat[torch.arange(B, device=y.device), target_idx]
-        rec_loss = torch.mean(-torch.log(prob_target + 1e-7))
+        y_hat, rec_loss = _decode_and_loss(self.state_vae, s_next, y)
 
         kl_loss = -0.5 * torch.mean(1 + logvar - mu.pow(2) - logvar.exp())
         total_loss = rec_loss + self.beta * kl_loss
@@ -202,16 +207,11 @@ class ContinuousMonolithic(nn.Module):
         if optimize_test_time:
             z = z.detach().requires_grad_(True)
             optimizer = torch.optim.Adam([z], lr=opt_lr)
-            B = ys.size(0)
-            target_idx = torch.argmax(ys.view(B, -1), dim=-1)
             with torch.enable_grad():
                 for _ in range(opt_steps):
                     optimizer.zero_grad()
                     s_pred = self.executor(s_xs, z)
-                    y_pred = self.state_vae.decode(s_pred)
-                    flat_pred = y_pred.view(B, -1)
-                    prob_tgt = flat_pred[torch.arange(B, device=ys.device), target_idx]
-                    loss = torch.mean(-torch.log(prob_tgt + 1e-7))
+                    _, loss = _decode_and_loss(self.state_vae, s_pred, ys)
                     loss.backward()
                     optimizer.step()
             z = z.detach()
@@ -225,17 +225,4 @@ class ContinuousMonolithic(nn.Module):
         s_yq_hat = self.executor(s_xq, z)
         y_hat_q = self.state_vae.decode(s_yq_hat)
 
-        B = xs.shape[0]
-        self_correct = torch.zeros(B, dtype=torch.bool, device=xs.device)
-        transf_correct = torch.zeros(B, dtype=torch.bool, device=xs.device)
-
-        for b in range(B):
-            pred_s = (torch.argmax(y_hat_s[b]).item() // 10, torch.argmax(y_hat_s[b]).item() % 10)
-            gt_s = (torch.argmax(ys[b]).item() // 10, torch.argmax(ys[b]).item() % 10)
-            self_correct[b] = (pred_s == gt_s)
-
-            pred_q = (torch.argmax(y_hat_q[b]).item() // 10, torch.argmax(y_hat_q[b]).item() % 10)
-            gt_q = (torch.argmax(yq[b]).item() // 10, torch.argmax(yq[b]).item() % 10)
-            transf_correct[b] = (pred_q == gt_q)
-
-        return self_correct, transf_correct
+        return _compute_transfer_matches(y_hat_s, ys, y_hat_q, yq)

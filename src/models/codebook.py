@@ -6,7 +6,7 @@ Implements Gumbel-Softmax relaxation, discrete code selection, and VQ commitment
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from typing import Tuple, Optional
+from typing import Tuple
 
 
 class VectorQuantizer(nn.Module):
@@ -49,12 +49,15 @@ class VectorQuantizer(nn.Module):
         probs = F.gumbel_softmax(logits, tau=temperature, hard=hard, dim=-1)
         indices = torch.argmax(probs, dim=-1)
 
-        # Quantized vector is matrix multiplication of one-hot/soft weights with codebook
+        # Hard/STE quantized vector via straight-through matrix multiplication
         quantized = torch.matmul(probs, self.embedding.weight)
 
-        # VQ commitment loss
-        # Since logits directly index the codebook, commitment ensures codebook vectors remain stable
-        vq_loss = self.commitment_cost * torch.mean((quantized.detach() - quantized) ** 2)
+        # Continuous soft codebook expectation regularizes both codebook rows and logit sharpness
+        probs_soft = F.softmax(logits / max(1e-4, temperature), dim=-1)
+        z_soft = torch.matmul(probs_soft, self.embedding.weight)
+        loss_codebook = F.mse_loss(quantized, z_soft.detach())
+        loss_commit = F.mse_loss(z_soft, quantized.detach())
+        vq_loss = loss_codebook + self.commitment_cost * loss_commit
 
         return quantized, indices, vq_loss
 
